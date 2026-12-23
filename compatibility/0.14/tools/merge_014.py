@@ -91,7 +91,7 @@ def main():
         print(f"  [LOAD] {label}: {len(data.get('files', []))} files")
         for e in data.get("files", []):
             target = e["target"]
-            if target == "/usr/bin/login":
+            if target == "/usr/bin/login" or target.startswith("/opt/openmac-compat/diagnostics/"):
                 print(f"    [SKIP] {label}: keeping native PureDarwin /usr/bin/login")
                 continue
             fname = e["file"]
@@ -135,10 +135,18 @@ def main():
     ingest_manifest("parallel-ghostty", Path("/workspace/openmacos-work/parallel-ghostty/manifest-fragment.json"), Path("/workspace/openmacos-work/parallel-ghostty"))
     ingest_manifest("parallel-word-swift-real", Path("/workspace/openmacos-work/parallel-word/swift-real/manifest-swift-real.json"), Path("/workspace/openmacos-work/parallel-word/swift-real/out"))
 
-    # Add our Chrome NSStatusItem _update fix!
-    status_fix = Path("/workspace/openmacos-work/overlay-chrome-live/payload/libOpenMacAppKitStatusItemFix.dylib")
+    # Override libOMW_System.dylib with our minimal 1-symbol version (backtrace_image_offsets only)
+    # so it NEVER shadows PureDarwin 2026.12 libSystem.B.dylib (vm_page_mask, mach_msg_overwrite, vm_read, etc.)!
+    min_sys = Path("/workspace/openmacos-work/overlay-014-fixes/libOMW_System.dylib")
+    if min_sys.is_file():
+        standalone["/usr/lib/libOMW_System.dylib"] = (min_sys, "libOMW_System.dylib", "omw-system-minimal")
+
+    # Add our AppKitRuntimeFixes (NSStatusItem _update, NSTitlebarAccessoryViewController identifier, NSToolbarItem bordered/navigational/title)
+    status_fix = Path("/workspace/openmacos-work/overlay-014-fixes/libOpenMacAppKitStatusItemFix.dylib")
+    if not status_fix.is_file():
+        status_fix = Path("/workspace/openmacos-work/overlay-chrome-live/payload/libOpenMacAppKitStatusItemFix.dylib")
     if status_fix.is_file():
-        standalone["/usr/lib/libOpenMacAppKitStatusItemFix.dylib"] = (status_fix, "libOpenMacAppKitStatusItemFix.dylib", "statusitem-fix")
+        standalone["/usr/lib/libOpenMacAppKitStatusItemFix.dylib"] = (status_fix, "libOpenMacAppKitStatusItemFix.dylib", "appkit-runtime-fixes")
         record_reexport("/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit", "/usr/lib/libOpenMacAppKitStatusItemFix.dylib")
 
     # Add PhotosUI from 0.13 (missing in PureDarwin 2026.12)
@@ -195,7 +203,10 @@ def main():
     for target, reexports in sorted(patched_reexports.items()):
         sdk_p = (SDK / target.lstrip("/")).resolve()
         orig_sha = hashlib.sha256(sdk_p.read_bytes()).hexdigest()
-        if target in replaced_binaries:
+        chrome_sys = Path("/workspace/openmacos-work/parallel-chrome/runtime-fixes/out/payload/libSystem.B.dylib")
+        if target == "/usr/lib/libSystem.B.dylib" and chrome_sys.is_file():
+            cur_bytes = chrome_sys.read_bytes()
+        elif target in replaced_binaries:
             cur_bytes = replaced_binaries[target][0].read_bytes()
         else:
             cur_bytes = sdk_p.read_bytes()
@@ -244,6 +255,17 @@ def main():
             subprocess.run(["python3", str(REEXPORT_PY), str(dst), str(tmp), cur_sha, install_id, first_lib], check=True)
             tmp.replace(dst)
             applied = [first_lib + " -> (" + ", ".join(Path(x).name for x in needed[1:]) + ")"]
+        if target == "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI":
+            patch_swiftui = Path("/workspace/openmacos-work/parallel-ghostty/patch-swiftui-vtable-export.py")
+            if patch_swiftui.is_file():
+                subprocess.run(["python3", str(patch_swiftui), str(dst), str(dst)], check=True)
+                print("  [PATCH] SwiftUI export trie: added NSHostingView.init(coder:rootView:)Tq -> 0x123f68")
+        if target == "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit":
+            ab = bytearray(dst.read_bytes())
+            if bytes(ab[0x3e0f0:0x3e0f8]) == bytes.fromhex("554889e54883ec30"):
+                ab[0x3e0f0] = 0xc3  # retq: neutralize unimplemented NSDrawThreePartImage NSException
+                dst.write_bytes(ab)
+                print("  [PATCH] AppKit _NSDrawThreePartImage (0x3e0f0): neutralized unimplemented NSException -> retq")
         print(f"  [CHAIN] {target} (+{len(applied)} reexports: {', '.join(Path(x).name for x in applied)})")
         manifest_files.append({
             "file": out_name,
