@@ -1,0 +1,28 @@
+# OpenMac 0.14 — PureDarwin 2026.12 Compatibility Overlay & Live QEMU Verification
+
+This checkpoint targets **PureDarwin 2026.12** (`Darwin 25.5.0 x86_64`, `puredarwin-full-2026.12.20261212.1945.24f0058-x86_64.img.zst`) and integrates four parallel compatibility workstreams plus an AppKit runtime-selector fix layer:
+
+1. **Shared Runtime Providers** (`parallel-runtime`): 8 re-exported companion libraries clearing missing symbols across `CoreGraphics` (patched at `/usr/lib/libCoreGraphicsObjC.dylib` to preserve framework symlinks), `ImageIO`, `OpenGL`, `Accelerate`, `CFNetwork`, `CoreServices`, `AppKit`, and `MetalPerformanceShaders`, plus GPT-aware VM staging (`stage_puredarwin.py`) with `SWC_WAIT_HW_FB=0`.
+2. **Google Chrome for Testing 158.0.8127.107** (`parallel-chrome` + runtime fixes): `login.framework`, `HIServices`, `ViewBridge`, `AppKit` `-[NSWorkspace URLsForApplicationsWithBundleIdentifier:]`, `libSystem.B.dylib` sandbox-extension compatibility, `SkyLight` `_SLSGetDisplayLink`, and `-[NSStatusItem _update]`.
+3. **Microsoft Word 16.106.26021521** (`parallel-word` + `swift-real`): 57-artifact overlay clearing all 198 Word Mach-O binaries to 0 missing libraries and 0 missing strong symbols (including real SQLite 3.47.2, libxml2 2.13.5, enhanced `MetricKit`, `PhotosUI`, combined `CoreTransferable`, real Swift ABI conformances/witness tables, and `NSToolbarItem` `setBordered:` / `isBordered` / `setNavigational:` / `title`).
+4. **Ghostty 1.4.0** (`parallel-ghostty`): `NSWindowTabGroup`, `+[NSWindow userTabbingPreference]`, CGS/CoreGraphics/IOSurface shims, Swift overlay shims, `SwiftUI` re-export chain, and `-[NSTitlebarAccessoryViewController identifier]` / `setIdentifier:`.
+
+> **Critical regression rule:** PureDarwin 2026.12 already ships newer `libSystem.B.dylib`, `CoreMedia` (with real `_CMAudioFormatDescriptionGetStreamBasicDescription`), `CoreML`, `MetricKit`, and `/usr/bin/login`. OpenMac 0.14 **never** overwrites them with older OpenMac 0.13 copies; all framework extensions are chained sequentially via `append-reexport.py` onto PureDarwin 2026.12's native Mach-O binaries.
+
+## Live QEMU Verification Results (Honest Status)
+
+All tests below were executed in headless `qemu-system-x86_64` (`-machine q35,accel=tcg -cpu EPYC-Rome,check=off -smp 4 -m 4096`) booting PureDarwin 2026.12 with `serial=3`, `SWC_WAIT_HW_FB=0`, and unlocked Argon Wayland desktop (`neuswc` + Mesa 26.1.6 `llvmpipe` OpenGL ES 3.2 / Vulkan 1.4).
+
+| Application | Verified Live in QEMU | Visual Window Rendered? | Remaining Blockers to Full Usable App |
+| --- | --- | --- | --- |
+| **Google Chrome for Testing 158.0.8127.107** | Passes 100% of dyld checks; `--version` exits `0`; `--headless --single-process --no-sandbox --disable-gpu` exits `0`; GUI launch registers Chrome icon in Argon Dock and stays alive 30s+ with `parallel-runtime` + `parallel-chrome` + `StatusItemFix` (screenshot: `evidence/014-chrome-dock.png`). | **No** (Dock icon only; no browser window painted yet) | 1. Multi-process child rendezvous (`bootstrap_look_up com.google.chrome.for.testing.MachPortRendezvousServer.1: Unknown service name (1102)`) & Seatbelt sandbox denials (`/etc/passwd`, `/private/var/db/dslocal/nodes/Default/users`) under default flags.<br>2. `_vm_page_mask` symbol shadow in `libOMW_System.dylib` causes `SIGSEGV` (exit 139) when Chrome runs with the full merged Word overlay.<br>3. Browser window creation / Wayland surface presentation + `SF Pro Text` font fallback. |
+| **Microsoft Word 16.106.26021521** | Passes 100% of dyld checks across all 198 Mach-O binaries; initializes `AIRJITD` Vulkan on `llvmpipe`; registers Word icon in Argon Dock (screenshot: `evidence/014-word-dock.png`); passes `CocoaUI` `-[NSToolbarItem setBordered:]`; exits cleanly (`0`) after ~58s. | **No** (Dock icon only; no document window painted yet) | 1. `open: LaunchServices error -10814` and `monitor: bootstrap_look_up failed (0x44e)` (Office helper / LaunchServices bundle registration).<br>2. Full Office activation/UI presentation & CocoaUI/AppKit window backing store integration. |
+| **Ghostty 1.4.0** | `ghostty-tab-window-fixture` passes (`exit 0`); `ghostty +version` passes (`exit 0`); GUI launch starts `/usr/bin/login`, creates display link, compiles 27 KB of Metal->SPIR-V shaders on Vulkan `llvmpipe`, passes `-[NSTitlebarAccessoryViewController identifier]`, registers Ghostty icon in Argon Dock, and stays alive 35s+ (screenshot: `evidence/014-ghostty-dock.png`). | **No** (Dock icon only; no visible terminal window/tab painted yet) | 1. `surface: error getting env map for surface err=error.OutOfMemory` and `unknown action action=43 / action=22`.<br>2. Metal/CAMetalLayer swapchain presentation into PureDarwin's `neuswc` Wayland compositor. |
+
+## Files
+
+- `providers/AppKitRuntimeFixes.m` — Constructor-injected AppKit runtime selectors discovered live in QEMU (`NSStatusItem _update`, `NSTitlebarAccessoryViewController identifier/setIdentifier:`, `NSToolbarItem isBordered/setBordered:/isNavigational/setNavigational:/title/setTitle:`).
+- `tools/merge_014.py` — Conflict-free overlay merger that chains `LC_REEXPORT_DYLIB` load commands onto PureDarwin 2026.12 SDK binaries, resolves Mach-O header padding limits by chaining companion dylibs, and preserves framework symlinks.
+- `tools/stage_puredarwin.py` — GPT-aware PureDarwin/OpenMac VM staging script (supports both 61 MiB PureDarwin and 65 MiB OpenMac root offsets, `PrivateFrameworks`, and `--fast-argon`).
+- `tools/guest-probe-014.sh` — POSIX `/bin/sh` guest probe (PureDarwin 2026.12 ships `/bin/sh` and `/bin/zsh`, not `/bin/bash`).
+- `evidence/` — Raw QEMU serial logs and QMP framebuffer PNG captures from live runs.
