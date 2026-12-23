@@ -1137,3 +1137,37 @@ static void om_install_catalog_color_guard(void) {
         gOrigColorWithCatalogName = method_setImplementation(m, (IMP)om_color_with_catalog_name);
     }
 }
+
+/* ── NSFileManager macOS compat (Word MRU background thread -[NSFileManager componentsToDisplayForPath:]) ── */
+static NSArray *om_fm_componentsToDisplayForPath(id self, SEL _cmd, NSString *path) {
+    (void)self; (void)_cmd;
+    if (!path) return nil;
+    return [path pathComponents];
+}
+static NSString *om_fm_displayNameAtPath(id self, SEL _cmd, NSString *path) {
+    (void)self; (void)_cmd;
+    if (!path) return nil;
+    return [path lastPathComponent];
+}
+static NSArray *om_fm_mountedVolumeURLs(id self, SEL _cmd, NSArray *keys, NSUInteger opts) {
+    (void)self; (void)_cmd; (void)keys; (void)opts;
+    return @[[NSURL fileURLWithPath:@"/"]];
+}
+static NSURL *om_fm_homeDirectoryForCurrentUser(id self, SEL _cmd) {
+    (void)self; (void)_cmd;
+    return [NSURL fileURLWithPath:NSHomeDirectory() ?: @"/var/root"];
+}
+static NSURL *om_fm_temporaryDirectory(id self, SEL _cmd) {
+    (void)self; (void)_cmd;
+    return [NSURL fileURLWithPath:NSTemporaryDirectory() ?: @"/tmp"];
+}
+__attribute__((constructor))
+static void om_install_filemanager_compat(void) {
+    Class cls = objc_getClass("NSFileManager");
+    if (!cls) return;
+    class_addMethod(cls, sel_registerName("componentsToDisplayForPath:"), (IMP)om_fm_componentsToDisplayForPath, "@@:@");
+    class_addMethod(cls, sel_registerName("displayNameAtPath:"), (IMP)om_fm_displayNameAtPath, "@@:@");
+    class_addMethod(cls, sel_registerName("mountedVolumeURLsIncludingResourceValuesForKeys:options:"), (IMP)om_fm_mountedVolumeURLs, "@@:@Q");
+    class_addMethod(cls, sel_registerName("homeDirectoryForCurrentUser"), (IMP)om_fm_homeDirectoryForCurrentUser, "@@:");
+    class_addMethod(cls, sel_registerName("temporaryDirectory"), (IMP)om_fm_temporaryDirectory, "@@:");
+}
