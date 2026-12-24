@@ -7,6 +7,7 @@
 #include "UiUi/Views/ImageView/ImageView.h"
 #include "UiUi/Views/Label/Label.h"
 #include "UiUi/Views/LiquidLens/LiquidLensView.h"
+#include "UiUi/Events/PointerEvent.h"
 #include "UiUi/Views/Slider/Slider.h"
 #include "UiUi/Views/Switch/Switch.h"
 #include "UiUi/Views/VisualEffectView/VisualEffectView.h"
@@ -26,8 +27,15 @@ public:
     void resize(double width, double height);
     void update(double timestamp);
     void hover(double x, double y);
+    void pointerBegan(double x, double y, double timestamp);
+    void pointerMoved(double x, double y, double timestamp);
+    void pointerEnded(double x, double y, double timestamp);
     void showScene(ShellScene scene);
     ShellScene scene() const { return sceneMode_; }
+    float volumeValue() const;
+    float brightnessValue() const;
+    bool controlCenterVisible() const;
+    bool notificationCenterVisible() const;
 
     std::shared_ptr<uiui::WindowScene> windowScene() const { return scene_; }
     std::shared_ptr<ipr::Layer> rootLayer() const { return scene_->layer(); }
@@ -45,7 +53,9 @@ private:
     void build();
     void layout();
     void applySceneVisibility();
-    void animatePanel(const std::shared_ptr<uiui::View> &panel, bool visible);
+    void animatePanel(const std::shared_ptr<uiui::View> &panel, bool visible, bool &presented);
+    void layoutDock(bool animated);
+    void sendPointer(double x, double y, double timestamp, uiui::PointerPhase phase);
 
     std::string assetRoot_;
     double width_ = 1440;
@@ -73,6 +83,13 @@ private:
     std::shared_ptr<uiui::ImageView> batteryIcon_;
     std::shared_ptr<uiui::ImageView> searchIcon_;
     int hoveredDockIndex_ = -1;
+    double pointerX_ = -1;
+    double pointerY_ = -1;
+    bool pointerDown_ = false;
+    bool controlCenterPresented_ = false;
+    bool notificationPresented_ = false;
+    bool aboutPresented_ = false;
+    bool spotlightPresented_ = false;
 
     std::shared_ptr<uiui::View> desktopIconDisk_;
     std::shared_ptr<uiui::View> desktopIconDocs_;
@@ -93,6 +110,7 @@ private:
     std::shared_ptr<uiui::VisualEffectView> loginPanel_;
     std::shared_ptr<uiui::VisualEffectView> lockPanel_;
     std::shared_ptr<uiui::Switch> wifiSwitch_;
+    std::shared_ptr<uiui::Slider> brightnessSlider_;
     std::shared_ptr<uiui::Slider> volumeSlider_;
     std::shared_ptr<uiui::ImageView> aboutLogo_;
     std::shared_ptr<uiui::ImageView> loginLogo_;

@@ -297,6 +297,13 @@ void DesktopShell::build() {
     volumeSlider_->setValue(0.72f);
     volumeTile->contentView()->addSubview(makeLabel("Sound", 13, rgb(0.10f, 0.10f, 0.12f), true));
     volumeTile->contentView()->addSubview(volumeSlider_);
+    auto displayTile = makeGlass(16, true);
+    displayTile->setBackgroundColor(rgb(1.0f, 1.0f, 1.0f, 0.22f));
+    displayTile->layer()->setShadowOpacity(0);
+    brightnessSlider_ = std::make_shared<uiui::Slider>();
+    brightnessSlider_->setValue(0.64f);
+    displayTile->contentView()->addSubview(makeLabel("Display", 13, rgb(0.10f, 0.10f, 0.12f), true));
+    displayTile->contentView()->addSubview(brightnessSlider_);
     auto appearance = makeGlass(16, true);
     appearance->setBackgroundColor(rgb(1.0f, 1.0f, 1.0f, 0.22f));
     appearance->layer()->setShadowOpacity(0);
@@ -310,6 +317,7 @@ void DesktopShell::build() {
     appearance->contentView()->addSubview(darkMode);
     appearance->contentView()->addSubview(autoMode);
     controlCenter_->contentView()->addSubview(wifiTile);
+    controlCenter_->contentView()->addSubview(displayTile);
     controlCenter_->contentView()->addSubview(volumeTile);
     controlCenter_->contentView()->addSubview(appearance);
 
@@ -394,7 +402,7 @@ void DesktopShell::layout() {
     volumeButton_->setFrame({width_ - 256, 0, 24, 24});
     wifiButton_->setFrame({width_ - 256, 0, 1, 1});
     controlButton_->setFrame({width_ - 228, 0, 1, 1});
-    notifyButton_->setFrame({width_ - 168, 0, 1, 1});
+    notifyButton_->setFrame({width_ - 176, 0, 176, 24});
 
     finderWindow_->setFrame({148, 64, 860, 520});
     auto finderKids = finderWindow_->contentView()->subviews();
@@ -435,16 +443,7 @@ void DesktopShell::layout() {
 
     const double dockW = kDockPad * 2 + dockIcons_.size() * kDockGap + 28 + kDockIcon;
     dock_->setFrame({(width_ - dockW) / 2.0, height_ - 88, dockW, 70});
-    double dockX = kDockPad;
-    for (size_t i = 0; i < dockIcons_.size(); ++i) {
-        dockIcons_[i]->setFrame({dockX, 8, kDockIcon, kDockIcon});
-        dockDots_[i]->setFrame({dockX + 24, 62, 4, 4});
-        dockX += kDockGap;
-    }
-    dockSeparator_->setFrame({dockX + 2, 16, 1, 38});
-    dockTrash_->setFrame({dockX + 14, 8, kDockIcon, kDockIcon});
-    dockHoverGlow_->setFrame({kDockPad - 4, 4, 60, 60});
-    dockLens_->setLensGeometry({kDockPad + 26, 34}, {56, 56}, {78, 78});
+    layoutDock(false);
 
     aboutPanel_->setFrame({(width_ - 400) / 2.0, (height_ - 340) / 2.0, 400, 340});
     aboutLogo_->setFrame({150, 28, 100, 100});
@@ -455,8 +454,8 @@ void DesktopShell::layout() {
         aboutPanel_->contentView()->subviews()[4]->setFrame({130, 262, 140, 38});
     }
 
-    controlCenter_->setFrame({width_ - 360, 32, 340, 320});
-    if (controlCenter_->contentView()->subviews().size() >= 4) {
+    controlCenter_->setFrame({width_ - 360, 32, 340, 404});
+    if (controlCenter_->contentView()->subviews().size() >= 5) {
         controlCenter_->contentView()->subviews()[0]->setFrame({20, 16, 220, 24});
         controlCenter_->contentView()->subviews()[1]->setFrame({16, 52, 308, 78});
         if (auto tile = std::dynamic_pointer_cast<uiui::VisualEffectView>(controlCenter_->contentView()->subviews()[1])) {
@@ -467,21 +466,25 @@ void DesktopShell::layout() {
                 kids[2]->setFrame({230, 22, 60, 32});
             }
         }
-        controlCenter_->contentView()->subviews()[2]->setFrame({16, 142, 308, 88});
-        if (auto tile = std::dynamic_pointer_cast<uiui::VisualEffectView>(controlCenter_->contentView()->subviews()[2])) {
-            auto kids = tile->contentView()->subviews();
-            if (kids.size() >= 2) {
-                kids[0]->setFrame({16, 12, 160, 20});
-                kids[1]->setFrame({16, 42, 276, 32});
+        auto layoutSliderTile = [](const std::shared_ptr<uiui::View> &tileView, double y) {
+            tileView->setFrame({16, y, 308, 88});
+            if (auto tile = std::dynamic_pointer_cast<uiui::VisualEffectView>(tileView)) {
+                auto kids = tile->contentView()->subviews();
+                if (kids.size() >= 2) {
+                    kids[0]->setFrame({16, 12, 160, 20});
+                    kids[1]->setFrame({16, 42, 276, 32});
+                }
             }
-        }
-        controlCenter_->contentView()->subviews()[3]->setFrame({16, 246, 308, 40});
-        if (auto tile = std::dynamic_pointer_cast<uiui::VisualEffectView>(controlCenter_->contentView()->subviews()[3])) {
+        };
+        layoutSliderTile(controlCenter_->contentView()->subviews()[2], 142);
+        layoutSliderTile(controlCenter_->contentView()->subviews()[3], 242);
+        controlCenter_->contentView()->subviews()[4]->setFrame({16, 342, 308, 46});
+        if (auto tile = std::dynamic_pointer_cast<uiui::VisualEffectView>(controlCenter_->contentView()->subviews()[4])) {
             auto kids = tile->contentView()->subviews();
             if (kids.size() >= 3) {
-                kids[0]->setFrame({8, 10, 96, 20});
-                kids[1]->setFrame({106, 10, 96, 20});
-                kids[2]->setFrame({204, 10, 96, 20});
+                kids[0]->setFrame({8, 12, 96, 22});
+                kids[1]->setFrame({106, 12, 96, 22});
+                kids[2]->setFrame({204, 12, 96, 22});
             }
         }
     }
@@ -533,19 +536,37 @@ void DesktopShell::layout() {
     window_->layoutIfNeeded();
 }
 
-void DesktopShell::animatePanel(const std::shared_ptr<uiui::View> &panel, bool visible) {
+uiui::AnimationOptions springFromCurrentState() {
+    return uiui::AnimationOptions(uiui::AnimationCurve::EaseInOut, 1, false, false, false, true);
+}
+
+void DesktopShell::animatePanel(const std::shared_ptr<uiui::View> &panel, bool visible, bool &presented) {
     if (!panel) {
         return;
     }
+    if (presented == visible) {
+        if (!visible) {
+            panel->setHidden(true);
+        }
+        return;
+    }
+    presented = visible;
     if (visible) {
-        panel->setHidden(false);
-        panel->setAlpha(0);
-        uiui::View::animateSpring(0.38, 0.78, 0, 0, uiui::AnimationOptions{}, [panel] {
+        uiui::View::performWithoutAnimation([panel] {
+            panel->setHidden(false);
+            panel->setAlpha(0);
+            panel->setTransform(ipr::Transform3D::translation(16, -22).scaled(0.82, 0.82));
+        });
+        uiui::View::animateSpring(0.48, 0.58, 0.35, 0, springFromCurrentState(), [panel] {
             panel->setAlpha(1);
+            panel->setTransform({});
         });
     } else {
-        panel->setHidden(true);
-        panel->setAlpha(1);
+        uiui::View::performWithoutAnimation([panel] {
+            panel->setHidden(true);
+            panel->setAlpha(1);
+            panel->setTransform({});
+        });
     }
 }
 
@@ -558,24 +579,26 @@ void DesktopShell::applySceneVisibility() {
                               sceneMode_ != ShellScene::Notifications;
     desktopIconDisk_->setHidden(!desktopIcons);
     desktopIconDocs_->setHidden(!desktopIcons);
-    animatePanel(notificationCenter_, sceneMode_ == ShellScene::Notifications);
-    animatePanel(aboutPanel_, sceneMode_ == ShellScene::About);
-    animatePanel(controlCenter_, sceneMode_ == ShellScene::ControlCenter);
-    animatePanel(spotlight_, sceneMode_ == ShellScene::Spotlight);
+    animatePanel(notificationCenter_, sceneMode_ == ShellScene::Notifications, notificationPresented_);
+    animatePanel(aboutPanel_, sceneMode_ == ShellScene::About, aboutPresented_);
+    animatePanel(controlCenter_, sceneMode_ == ShellScene::ControlCenter, controlCenterPresented_);
+    animatePanel(spotlight_, sceneMode_ == ShellScene::Spotlight, spotlightPresented_);
     loginPanel_->setHidden(sceneMode_ != ShellScene::Login);
     lockPanel_->setHidden(sceneMode_ != ShellScene::Lock);
 }
 
-void DesktopShell::hover(double x, double y) {
+void DesktopShell::layoutDock(bool animated) {
     const double dockW = kDockPad * 2 + dockIcons_.size() * kDockGap + 28 + kDockIcon;
     const double dockLeft = (width_ - dockW) / 2.0;
     const double dockTop = height_ - 88;
+    const bool overDock = pointerY_ >= dockTop - 18 && pointerY_ <= dockTop + 78 &&
+                          pointerX_ >= dockLeft - 8 && pointerX_ <= dockLeft + dockW + 8;
     int hovered = -1;
-    if (y >= dockTop && y <= dockTop + 70 && x >= dockLeft && x <= dockLeft + dockW) {
+    if (overDock) {
         double best = 1e9;
         for (size_t i = 0; i < dockIcons_.size(); ++i) {
             const double cx = dockLeft + kDockPad + static_cast<double>(i) * kDockGap + kDockIcon / 2.0;
-            const double dist = std::abs(x - cx);
+            const double dist = std::abs(pointerX_ - cx);
             if (dist < best) {
                 best = dist;
                 hovered = static_cast<int>(i);
@@ -583,33 +606,117 @@ void DesktopShell::hover(double x, double y) {
         }
     }
     hoveredDockIndex_ = hovered;
-    uiui::View::animateSpring(0.42, 0.72, 0, 0, uiui::AnimationOptions{}, [&] {
+
+    auto applyIcons = [&] {
         double dockX = kDockPad;
         for (size_t i = 0; i < dockIcons_.size(); ++i) {
             double scale = 1.0;
-            if (hovered >= 0) {
-                const double dist = std::abs(static_cast<double>(hovered) - static_cast<double>(i));
-                const double falloff = std::max(0.0, 1.0 - dist / 2.4);
-                scale = 1.0 + 0.32 * falloff * falloff;
+            if (overDock) {
+                const double cx = dockLeft + kDockPad + static_cast<double>(i) * kDockGap + kDockIcon / 2.0;
+                const double dist = std::abs(pointerX_ - cx);
+                const double falloff = std::max(0.0, 1.0 - dist / (kDockGap * 2.35));
+                scale = 1.0 + 0.38 * falloff * falloff;
             }
             const double size = kDockIcon * scale;
-            dockIcons_[i]->setFrame({dockX - (size - kDockIcon) / 2.0, 8 - (size - kDockIcon) * 0.85, size, size});
+            dockIcons_[i]->setFrame({dockX - (size - kDockIcon) / 2.0, 8 - (size - kDockIcon) * 0.9, size, size});
             dockX += kDockGap;
         }
-    });
+        dockSeparator_->setFrame({dockX + 2, 16, 1, 38});
+        dockTrash_->setFrame({dockX + 14, 8, kDockIcon, kDockIcon});
+    };
+
+    if (animated) {
+        uiui::View::animateSpring(0.38, 0.70, 0, 0, springFromCurrentState(), applyIcons);
+    } else {
+        uiui::View::performWithoutAnimation(applyIcons);
+    }
+
     if (hovered >= 0) {
         const double cx = kDockPad + hovered * kDockGap + kDockIcon / 2.0;
         dockHoverGlow_->setHidden(false);
-        uiui::View::animateSpring(0.36, 0.80, 0, 0, uiui::AnimationOptions{}, [&] {
-            dockHoverGlow_->setFrame({cx - 30, 4, 60, 60});
+        auto placeGlow = [&] {
+            dockHoverGlow_->setFrame({cx - 32, 2, 64, 64});
             dockHoverGlow_->setAlpha(1);
-        });
-        dockLens_->setLensGeometry({cx, 34}, {56, 56}, {80, 80});
-        dockLens_->setLifted(true, true);
+        };
+        if (animated) {
+            uiui::View::animateSpring(0.34, 0.76, 0, 0, springFromCurrentState(), placeGlow);
+        } else {
+            uiui::View::performWithoutAnimation(placeGlow);
+        }
+        dockLens_->setHidden(false);
+        dockLens_->setLensGeometry({cx, 34}, {58, 58}, {84, 84});
+        dockLens_->setLifted(true, animated);
     } else {
         dockHoverGlow_->setHidden(true);
-        dockLens_->setLifted(false, true);
+        dockLens_->setLensGeometry({kDockPad + 26, 34}, {56, 56}, {78, 78});
+        dockLens_->setLifted(false, animated);
     }
+}
+
+void DesktopShell::hover(double x, double y) {
+    pointerX_ = x;
+    pointerY_ = y;
+    layoutDock(true);
+}
+
+void DesktopShell::sendPointer(double x, double y, double timestamp, uiui::PointerPhase phase) {
+    uiui::TouchesFrame frame;
+    frame.timestamp = timestamp;
+    uiui::TouchContact contact;
+    contact.identifier = 1;
+    contact.location = {x, y};
+    contact.phase = phase;
+    contact.kind = uiui::PointerKind::IndirectPointer;
+    frame.contacts.push_back(contact);
+    frame.buttonMask = phase == uiui::PointerPhase::Ended || phase == uiui::PointerPhase::Cancelled
+                           ? uiui::EventButtonMask::None
+                           : uiui::EventButtonMask::Primary;
+    scene_->sendEvent(frame);
+}
+
+void DesktopShell::pointerBegan(double x, double y, double timestamp) {
+    pointerDown_ = true;
+    pointerX_ = x;
+    pointerY_ = y;
+    sendPointer(x, y, timestamp, uiui::PointerPhase::Began);
+}
+
+void DesktopShell::pointerMoved(double x, double y, double timestamp) {
+    pointerX_ = x;
+    pointerY_ = y;
+    if (pointerDown_) {
+        sendPointer(x, y, timestamp, uiui::PointerPhase::Moved);
+        return;
+    }
+    uiui::HoverFrame hoverFrame;
+    hoverFrame.location = {x, y};
+    hoverFrame.timestamp = timestamp;
+    scene_->dispatchHover(hoverFrame);
+    hover(x, y);
+}
+
+void DesktopShell::pointerEnded(double x, double y, double timestamp) {
+    sendPointer(x, y, timestamp, uiui::PointerPhase::Ended);
+    pointerDown_ = false;
+    pointerX_ = x;
+    pointerY_ = y;
+    hover(x, y);
+}
+
+float DesktopShell::volumeValue() const {
+    return volumeSlider_ ? volumeSlider_->value() : 0;
+}
+
+float DesktopShell::brightnessValue() const {
+    return brightnessSlider_ ? brightnessSlider_->value() : 0;
+}
+
+bool DesktopShell::controlCenterVisible() const {
+    return controlCenter_ && !controlCenter_->isHidden() && controlCenter_->alpha() > 0.95;
+}
+
+bool DesktopShell::notificationCenterVisible() const {
+    return notificationCenter_ && !notificationCenter_->isHidden() && notificationCenter_->alpha() > 0.95;
 }
 
 void DesktopShell::showScene(ShellScene scene) {
