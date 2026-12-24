@@ -40,6 +40,8 @@ Portable C engines (`src/`) cover:
 - `tools/gen_swift_abi.py` exports the inventoried Swift ABI symbols
 - Software layer compositor (`omw_present_layers`) for window presentation
 - Minimal ARM64 libSystem (`translate/libsystem_arm64.c`) and dyld undefined-symbol inspection
+- Real SQLite 3.49 and libxml2 2.13.5 Darwin dylibs, plus an HTTP libcurl subset
+- AppKit launch bridge with `NSHostingView` / `NSHostingController`
 
 Darwin Objective-C wrappers live in `darwin/` and compile to Mach-O dylibs against a
 PureDarwin sysroot.

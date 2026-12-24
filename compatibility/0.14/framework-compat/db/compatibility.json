@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T07:22:36.032123+00:00",
+  "generated_at": "2026-12-24T07:49:58.933597+00:00",
   "status_legend": [
     "missing",
     "placeholder",
@@ -125,7 +125,8 @@
       "tier": 0,
       "pd_exports": null,
       "notes": "",
-      "affected_apps": []
+      "affected_apps": [],
+      "implementation_notes": "Native PureDarwin AppKit loaded in guest. OpenMac Cocoa smoke created an NSWindow with NSHostingView and painted SwiftUI text on the desktop."
     },
     "AppTrackingTransparency": {
       "name": "AppTrackingTransparency",
@@ -662,7 +663,7 @@
     "EventKit": {
       "name": "EventKit",
       "audit_status": "missing",
-      "status": "functionally implemented",
+      "status": "runtime verified",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -678,7 +679,7 @@
         "EKRecurrenceRule",
         "EKParticipant"
       ],
-      "implementation_notes": "Local calendar store."
+      "implementation_notes": "Local calendar store loaded in PureDarwin/QEMU; EKEventStore instantiated and calendars returned."
     },
     "EventKitUI": {
       "name": "EventKitUI",
@@ -1932,7 +1933,7 @@
       "pd_exports": null,
       "notes": "",
       "affected_apps": [],
-      "implementation_notes": "1991 Swift ABI symbols exported (692 metadata, 1299 trampolines). Not a full SwiftUI runtime."
+      "implementation_notes": "Hosting runtime paints view trees. NSHostingView companion displayed in the guest. Native SwiftUI remains the guest framework; ABI exports are not a full SwiftUI runtime."
     },
     "SwiftUICore": {
       "name": "SwiftUICore",
@@ -1944,7 +1945,7 @@
       "affected_apps": [],
       "install_name": "/System/Library/Frameworks/SwiftUICore.framework/Versions/A/SwiftUICore",
       "objc_classes": [],
-      "implementation_notes": "No SwiftUICore imports in the Word/Chrome/Ghostty corpus; ABI still incomplete."
+      "implementation_notes": "Still needs a Swift-built ABI module."
     },
     "Symbols": {
       "name": "Symbols",
@@ -46410,11 +46411,10 @@
     "apps": 2,
     "tests": 14,
     "framework_status": {
-      "missing": 3,
-      "placeholder": 51,
       "partially implemented": 144,
-      "functionally implemented": 1,
-      "runtime verified": 0
+      "placeholder": 51,
+      "runtime verified": 1,
+      "missing": 3
     }
   },
   "translator": {

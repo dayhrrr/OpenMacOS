@@ -2,12 +2,12 @@
   {
     "name": "host_unit_tests",
     "ok": true,
-    "output": "81 passed, 0 failed\nobjc foundation tests ok\nfat=0 x86_64=0 arm64=1 entry=0x470\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=34 x0=34 stdout=\nhello arm64\ntranslate tests ok\nfat=0 x86_64=0 arm64=1 entry=0x290\ntranslated mov x0,#42 -> 17 x86 bytes\nhello arm64\nexit=0 x0=0 stdout=hello arm64\n\nfat=0 x86_64=0 arm64=1 entry=0x2e0\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=55 x0=55 stdout=\nfat=0 x86_64=0 arm64=1 entry=0x350\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=34 x0=34 stdout=\n{\"symbols\": 1991, \"metadata_exports\": 692, \"function_exports\": 1299, \"dylib\": \"build/swift-abi/SwiftUI\"}\n1991\nhost tests ok\n"
+    "output": "85 passed, 0 failed\nobjc foundation tests ok\nfat=0 x86_64=0 arm64=1 entry=0x470\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=34 x0=34 stdout=\nhello arm64\ntranslate tests ok\nfat=0 x86_64=0 arm64=1 entry=0x290\ntranslated mov x0,#42 -> 17 x86 bytes\nhello arm64\nexit=0 x0=0 stdout=hello arm64\n\nfat=0 x86_64=0 arm64=1 entry=0x2e0\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=55 x0=55 stdout=\nfat=0 x86_64=0 arm64=1 entry=0x350\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=34 x0=34 stdout=\nfat=0 x86_64=0 arm64=1 entry=0x328\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=124 x0=124 stdout=\nfat=0 x86_64=0 arm64=1 entry=0x400\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=197 x0=197 stdout=\n{\"symbols\": 1991, \"metadata_exports\": 692, \"function_exports\": 1299, \"dylib\": \"build/swift-abi/SwiftUI\"}\n1991\nhost tests ok\n"
   },
   {
     "name": "darwin_macho_build",
     "ok": true,
-    "output": " S _OBJC_IVAR_$_OMWCALayer._layer\n000000000000e5d8 S _OBJC_IVAR_$_OMWCALayer._subs\n000000000000e5e0 S _OBJC_IVAR_$_OMWCALayer._super\n000000000000e190 S _OBJC_METACLASS_$_OMWCALayer\n== build/darwin/libOMW_RemainingFrameworks.dylib ==\n000000000000eba8 S _OBJC_CLASS_$_ACAccount\n000000000000ebf8 S _OBJC_CLASS_$_ACAccountStore\n000000000000edd8 S _OBJC_CLASS_$_CKContainer\n000000000000ec48 S _OBJC_CLASS_$_CNContact\n000000000000ec98 S _OBJC_CLASS_$_CNContactStore\n000000000000ece8 S _OBJC_CLASS_$_HKHealthStore\n000000000000ed38 S _OBJC_CLASS_$_HMHomeManager\n000000000000ee28 S _OBJC_CLASS_$_NETunnelProviderManager\n000000000000eec8 S _OBJC_CLASS_$_NSFileProviderManager\n000000000000ed88 S _OBJC_CLASS_$_PKPassLibrary\n000000000000ee78 S _OBJC_CLASS_$_SLComposeViewController\n000000000000eb80 S _OBJC_METACLASS_$_ACAccount\n000000000000ebd0 S _OBJC_METACLASS_$_ACAccountStore\n000000000000edb0 S _OBJC_METACLASS_$_CKContainer\n000000000000ec20 S _OBJC_METACLASS_$_CNContact\n000000000000ec70 S _OBJC_METACLASS_$_CNContactStore\n000000000000ecc0 S _OBJC_METACLASS_$_HKHealthStore\n000000000000ed10 S _OBJC_METACLASS_$_HMHomeManager\n000000000000ee00 S _OBJC_METACLASS_$_NETunnelProviderManager\n000000000000eea0 S _OBJC_METACLASS_$_NSFileProviderManager\n== build/darwin/libOMW_UTType.dylib ==\n000000000000d1b0 S _OBJC_CLASS_$_UTType\n000000000000d1d8 S _OBJC_METACLASS_$_UTType\n000000000000c030 S _UTTagClassFilenameExtension\n000000000000c038 S _UTTagClassMIMEType\n== build/darwin/libOMW_WebKitReal.dylib ==\n000000000000e1b8 S _OBJC_CLASS_$_WKBackForwardList\n000000000000e168 S _OBJC_CLASS_$_WKBackForwardListItem\n000000000000e258 S _OBJC_CLASS_$_WKFrameInfo\n000000000000e208 S _OBJC_CLASS_$_WKNavigationAction\n000000000000e960 S _OBJC_IVAR_$_WKBackForwardList._hist\n000000000000e968 S _OBJC_IVAR_$_WKBackForwardList._items\n000000000000e1e0 S _OBJC_METACLASS_$_WKBackForwardList\n000000000000e190 S _OBJC_METACLASS_$_WKBackForwardListItem\n000000000000e280 S _OBJC_METACLASS_$_WKFrameInfo\n000000000000e230 S _OBJC_METACLASS_$_WKNavigationAction\n== build/darwin/MapKit ==\n000000000000d040 S _MKErrorDomain\n0000000000000b10 T _MKMapPointsPerMeterAtLatitude\n000000000000d048 S _MKMapViewDefaultAnnotationViewReuseIdentifier\n000000000000d050 S _MKMapViewDefaultClusterAnnotationViewReuseIdentifier\n0000000000000b20 T _MKMetersPerMapPointAtLatitude\n000000000000ef68 S _OBJC_CLASS_$_MKLocalSearch\n000000000000ef18 S _OBJC_CLASS_$_MKLocalSearchRequest\n000000000000ee28 S _OBJC_CLASS_$_MKMapItem\n000000000000ee50 S _OBJC_CLASS_$_MKMapView\n000000000000edb0 S _OBJC_CLASS_$_MKPlacemark\n000000000000ed88 S _OBJC_CLASS_$_MKPointAnnotation\n000000000000eea0 S _OBJC_CLASS_$_MKUserLocation\n000000000000efc8 S _OBJC_IVAR_$_MKMapView._annotations\n000000000000efd8 S _OBJC_IVAR_$_MKMapView._scrollEnabled\n000000000000efd0 S _OBJC_IVAR_$_MKMapView._zoomEnabled\n000000000000ef40 S _OBJC_METACLASS_$_MKLocalSearch\n000000000000eef0 S _OBJC_METACLASS_$_MKLocalSearchRequest\n000000000000ee00 S _OBJC_METACLASS_$_MKMapItem\n000000000000ee78 S _OBJC_METACLASS_$_MKMapView\n000000000000edd8 S _OBJC_METACLASS_$_MKPlacemark\n== build/darwin/SceneKit ==\n000000000000e2e8 S _OBJC_CLASS_$_SCNBox\n000000000000e400 S _OBJC_CLASS_$_SCNCamera\n000000000000e298 S _OBJC_CLASS_$_SCNGeometry\n000000000000e3d8 S _OBJC_CLASS_$_SCNLight\n000000000000e388 S _OBJC_CLASS_$_SCNMaterial\n000000000000e180 S _OBJC_CLASS_$_SCNNode\n000000000000e1d0 S _OBJC_CLASS_$_SCNScene\n000000000000e338 S _OBJC_CLASS_$_SCNSphere\n000000000000e248 S _OBJC_CLASS_$_SCNView\n000000000000f0a0 S _OBJC_IVAR_$_SCNNode._children\n000000000000f098 S _OBJC_IVAR_$_SCNNode._node\n000000000000e2c0 S _OBJC_METACLASS_$_SCNBox\n000000000000e428 S _OBJC_METACLASS_$_SCNCamera\n000000000000e270 S _OBJC_METACLASS_$_SCNGeometry\n000000000000e3b0 S _OBJC_METACLASS_$_SCNLight\n000000000000e360 S _OBJC_METACLASS_$_SCNMaterial\n000000000000e1a8 S _OBJC_METACLASS_$_SCNNode\n000000000000e1f8 S _OBJC_METACLASS_$_SCNScene\n000000000000e310 S _OBJC_METACLASS_$_SCNSphere\n000000000000e220 S _OBJC_METACLASS_$_SCNView\n"
+    "output": "\n000000000014fa2a T _open$UNIX2003\n000000000014fa2f T _pread$UNIX2003\n000000000014fa34 T _pthread_join$UNIX2003\n000000000014fa39 T _pthread_mutexattr_destroy$UNIX2003\n000000000014fa3e T _pwrite$UNIX2003\n000000000014fa43 T _read$UNIX2003\n000000000000e2b0 T _sqlite3_aggregate_context\n000000000000e4f0 T _sqlite3_aggregate_count\n0000000000013700 T _sqlite3_auto_extension\n000000000001a010 T _sqlite3_autovacuum_pages\n000000000000c0b0 T _sqlite3_backup_finish\n000000000000a440 T _sqlite3_backup_init\n== build/darwin/libxml2.2.dylib ==\n00000000000168c0 T _UTF8ToHtml\n000000000000d2f0 T _UTF8Toisolat1\n0000000000014610 T ___htmlDefaultSAXHandler\n00000000000145d0 T ___oldXMLWDcompatibility\n00000000000143e0 T ___xmlBufferAllocScheme\n0000000000014440 T ___xmlDefaultBufferSize\n0000000000014600 T ___xmlDefaultSAXHandler\n00000000000145f0 T ___xmlDefaultSAXLocator\n0000000000014500 T ___xmlDeregisterNodeDefaultValue\n0000000000014020 T ___xmlDoValidityCheckingDefaultValue\n0000000000013de0 T ___xmlGenericError\n0000000000013e40 T ___xmlGenericErrorContext\n0000000000014080 T ___xmlGetWarningsDefaultValue\n00000000000142c0 T ___xmlIndentTreeOutput\n00000000000140e0 T ___xmlKeepBlanksDefaultValue\n0000000000013bd0 T ___xmlLastError\n0000000000014140 T ___xmlLineNumbersDefaultValue\n00000000000141a0 T ___xmlLoadExtDtdDefaultValue\n0000000000072d10 T ___xmlOutputBufferCreateFilename\n0000000000013fc0 T ___xmlOutputBufferCreateFilenameValue\n== build/darwin/MapKit ==\n000000000000d040 S _MKErrorDomain\n0000000000000b10 T _MKMapPointsPerMeterAtLatitude\n000000000000d048 S _MKMapViewDefaultAnnotationViewReuseIdentifier\n000000000000d050 S _MKMapViewDefaultClusterAnnotationViewReuseIdentifier\n0000000000000b20 T _MKMetersPerMapPointAtLatitude\n000000000000ef68 S _OBJC_CLASS_$_MKLocalSearch\n000000000000ef18 S _OBJC_CLASS_$_MKLocalSearchRequest\n000000000000ee28 S _OBJC_CLASS_$_MKMapItem\n000000000000ee50 S _OBJC_CLASS_$_MKMapView\n000000000000edb0 S _OBJC_CLASS_$_MKPlacemark\n000000000000ed88 S _OBJC_CLASS_$_MKPointAnnotation\n000000000000eea0 S _OBJC_CLASS_$_MKUserLocation\n000000000000efc8 S _OBJC_IVAR_$_MKMapView._annotations\n000000000000efd8 S _OBJC_IVAR_$_MKMapView._scrollEnabled\n000000000000efd0 S _OBJC_IVAR_$_MKMapView._zoomEnabled\n000000000000ef40 S _OBJC_METACLASS_$_MKLocalSearch\n000000000000eef0 S _OBJC_METACLASS_$_MKLocalSearchRequest\n000000000000ee00 S _OBJC_METACLASS_$_MKMapItem\n000000000000ee78 S _OBJC_METACLASS_$_MKMapView\n000000000000edd8 S _OBJC_METACLASS_$_MKPlacemark\n== build/darwin/omw-cocoa-smoke ==\n000000010000e0e8 S _OBJC_CLASS_$_NSHostingController\n000000010000e098 S _OBJC_CLASS_$_NSHostingView\n000000010000e150 S _OBJC_IVAR_$_NSHostingController._hosting\n000000010000e148 S _OBJC_IVAR_$_NSHostingView._host\n000000010000e110 S _OBJC_METACLASS_$_NSHostingController\n000000010000e0c0 S _OBJC_METACLASS_$_NSHostingView\n0000000100000000 T __mh_execute_header\n0000000100000a80 T _main\n0000000100000e70 T _omw_appkit_launch_smoke\n== build/darwin/omw-guest-check ==\n0000000100000000 T __mh_execute_header\n0000000100000560 T _main\n0000000100000b1d T _setenv$UNIX2003\n== build/darwin/SceneKit ==\n000000000000e2e8 S _OBJC_CLASS_$_SCNBox\n000000000000e400 S _OBJC_CLASS_$_SCNCamera\n000000000000e298 S _OBJC_CLASS_$_SCNGeometry\n000000000000e3d8 S _OBJC_CLASS_$_SCNLight\n000000000000e388 S _OBJC_CLASS_$_SCNMaterial\n000000000000e180 S _OBJC_CLASS_$_SCNNode\n000000000000e1d0 S _OBJC_CLASS_$_SCNScene\n000000000000e338 S _OBJC_CLASS_$_SCNSphere\n000000000000e248 S _OBJC_CLASS_$_SCNView\n000000000000f0a0 S _OBJC_IVAR_$_SCNNode._children\n000000000000f098 S _OBJC_IVAR_$_SCNNode._node\n000000000000e2c0 S _OBJC_METACLASS_$_SCNBox\n000000000000e428 S _OBJC_METACLASS_$_SCNCamera\n000000000000e270 S _OBJC_METACLASS_$_SCNGeometry\n000000000000e3b0 S _OBJC_METACLASS_$_SCNLight\n000000000000e360 S _OBJC_METACLASS_$_SCNMaterial\n000000000000e1a8 S _OBJC_METACLASS_$_SCNNode\n000000000000e1f8 S _OBJC_METACLASS_$_SCNScene\n000000000000e310 S _OBJC_METACLASS_$_SCNSphere\n000000000000e220 S _OBJC_METACLASS_$_SCNView\n"
   },
   {
     "name": "abi:EventKit",
@@ -32,6 +32,12 @@
     "ok": true,
     "exports": 9,
     "install_name": "/usr/lib/libOMW_AVFAudioReal.dylib"
+  },
+  {
+    "name": "abi:libOMW_AppKitLaunch.dylib",
+    "ok": true,
+    "exports": 7,
+    "install_name": "/usr/lib/libOMW_AppKitLaunch.dylib"
   },
   {
     "name": "abi:libOMW_FoundationGaps.dylib",
@@ -80,5 +86,35 @@
     "ok": true,
     "exports": 10,
     "install_name": "/usr/lib/libOMW_WebKitReal.dylib"
+  },
+  {
+    "name": "abi:libcurl.4.dylib",
+    "ok": true,
+    "exports": 16,
+    "install_name": "/usr/lib/libcurl.4.dylib"
+  },
+  {
+    "name": "abi:libsqlite3.dylib",
+    "ok": true,
+    "exports": 293,
+    "install_name": "/usr/lib/libsqlite3.dylib"
+  },
+  {
+    "name": "abi:libxml2.2.dylib",
+    "ok": true,
+    "exports": 1590,
+    "install_name": "/usr/lib/libxml2.2.dylib"
+  },
+  {
+    "name": "abi:omw-cocoa-smoke",
+    "ok": true,
+    "exports": 9,
+    "install_name": null
+  },
+  {
+    "name": "abi:omw-guest-check",
+    "ok": true,
+    "exports": 3,
+    "install_name": null
   }
 ]

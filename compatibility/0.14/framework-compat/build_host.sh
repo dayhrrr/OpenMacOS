@@ -63,11 +63,36 @@ int main(void) {
   return s;
 }
 EOF
+cat > build/a64/isa.c <<'EOF'
+volatile int threshold = 3;
+static int sel(int x) { return x > threshold ? x * 2 : x + 7; }
+int main(void) {
+  int s = 0;
+  for (int i = 0; i < 8; i++) s += sel(i);
+  unsigned u = 0xF0F0u;
+  u = (u >> 4) | ((u & 0xFu) << 12);
+  double d = 1.5;
+  for (int i = 0; i < 4; i++) d = d * 2.0 + 0.5;
+  return s + (int)d + (int)(u & 0xFF);
+}
+EOF
+cat > build/a64/heap.c <<'EOF'
+extern void *malloc(unsigned long);
+extern void *memcpy(void *, const void *, unsigned long);
+int main(void) {
+  char *p = malloc(8);
+  memcpy(p, "abcd", 5);
+  return p[0] + p[3];
+}
+EOF
 clang-19 -target arm64-apple-macos26.5 -O0 -fno-stack-protector -c build/a64/more.c -o build/a64/more.o
+clang-19 -target arm64-apple-macos26.5 -O2 -fno-stack-protector -ffreestanding -c build/a64/isa.c -o build/a64/isa.o
+clang-19 -target arm64-apple-macos26.5 -O0 -fno-stack-protector -ffreestanding -c build/a64/heap.c -o build/a64/heap.o
 ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main -o build/a64/ret42 build/a64/ret42.o
 ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main -o build/a64/hello build/a64/hello.o
 ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main -o build/a64/sum build/a64/sum.o
 ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main -o build/a64/more build/a64/more.o
+ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main -o build/a64/isa build/a64/isa.o
 # dyld-linked ARM64 binary that needs chained fixups + libSystem
 clang-19 -target arm64-apple-macos26.5 -O2 -fPIC -ffreestanding -c translate/libsystem_arm64.c -o build/a64/libsystem_arm64.o
 ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -dylib -install_name /usr/lib/libSystem.B.dylib \
@@ -75,6 +100,8 @@ ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -dylib -install_name /
 clang-19 -target arm64-apple-macos26.5 -O0 -c build/a64/more.c -o build/a64/more_dyld.o
 ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main \
   build/a64/more_dyld.o build/a64/libSystem.B.dylib -o build/a64/more_dyld
+ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main \
+  build/a64/heap.o build/a64/libSystem.B.dylib -o build/a64/heap
 set +e
 ./build/host/omw-run build/a64/more_dyld | tee /tmp/omw-dyld.out
 dyld_rc=${PIPESTATUS[0]}
@@ -93,6 +120,16 @@ grep -q 'exit=55' /tmp/omw-sum.out
 [[ "$sum_rc" -eq 55 ]]
 grep -q 'exit=34' /tmp/omw-more.out
 [[ "$more_rc" -eq 34 ]]
+set +e
+./build/host/omw-run build/a64/isa | tee /tmp/omw-isa.out
+isa_rc=${PIPESTATUS[0]}
+./build/host/omw-run build/a64/heap | tee /tmp/omw-heap.out
+heap_rc=${PIPESTATUS[0]}
+set -e
+grep -q 'exit=124' /tmp/omw-isa.out
+[[ "$isa_rc" -eq 124 ]]
+grep -q 'exit=197' /tmp/omw-heap.out
+[[ "$heap_rc" -eq 197 ]]
 
 # Swift ABI exports for the 1,979 imported SwiftUI symbols
 python3 tools/gen_swift_abi.py \

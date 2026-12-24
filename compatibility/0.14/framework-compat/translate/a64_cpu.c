@@ -26,6 +26,7 @@ struct omw_a64_cpu {
     size_t out_len;
     uint8_t *image_rw;
     size_t image_len;
+    uint64_t heap_ptr;
 };
 
 static uint32_t bits(uint32_t v, int hi, int lo) {
@@ -108,6 +109,107 @@ static int cond_holds(uint32_t nzcv, int cond) {
     case 13: return z || n != v;
     default: return 1;
     }
+}
+
+static uint64_t apply_shift(uint64_t v, int shift, int amount, int sf) {
+    int width = sf ? 64 : 32;
+    if (!sf) v &= 0xFFFFFFFFu;
+    amount &= width - 1;
+    if (shift == 0) v <<= amount;
+    else if (shift == 1) v >>= amount;
+    else if (shift == 2) v = (uint64_t)((sf ? (int64_t)v : (int32_t)v) >> amount);
+    else if (amount) {
+        if (sf) v = (v >> amount) | (v << (64 - amount));
+        else v = ((v >> amount) | (v << (32 - amount))) & 0xFFFFFFFFu;
+    }
+    if (!sf) v &= 0xFFFFFFFFu;
+    return v;
+}
+
+static int decode_bitmask(int immN, int imms, int immr, int sf, uint64_t *out) {
+    unsigned combined = ((unsigned)immN << 6) | ((~(unsigned)imms) & 0x3fu);
+    if (!combined) return 0;
+    int len = 31 - __builtin_clz(combined);
+    if (len < 1) return 0;
+    if (!sf && immN) return 0;
+    unsigned levels = (1u << len) - 1u;
+    if (((unsigned)imms & levels) == levels) return 0;
+    unsigned S = (unsigned)imms & levels;
+    unsigned R = (unsigned)immr & levels;
+    unsigned esize = 1u << len;
+    uint64_t welem = (S + 1u >= 64u) ? ~0ULL : ((1ULL << (S + 1u)) - 1ULL);
+    uint64_t emask = (esize == 64) ? ~0ULL : ((1ULL << esize) - 1ULL);
+    welem &= emask;
+    if (R) welem = ((welem >> R) | (welem << (esize - R))) & emask;
+    uint64_t val = 0;
+    for (unsigned i = 0; i < 64; i += esize) val |= welem << i;
+    if (!sf) val &= 0xFFFFFFFFu;
+    *out = val;
+    return 1;
+}
+
+static double q_get_d(omw_a64_cpu *c, int r) {
+    double d;
+    memcpy(&d, c->q[r], 8);
+    return d;
+}
+static float q_get_s(omw_a64_cpu *c, int r) {
+    float f;
+    memcpy(&f, c->q[r], 4);
+    return f;
+}
+static void q_set_d(omw_a64_cpu *c, int r, double d) {
+    memset(c->q[r], 0, 16);
+    memcpy(c->q[r], &d, 8);
+}
+static void q_set_s(omw_a64_cpu *c, int r, float f) {
+    memset(c->q[r], 0, 16);
+    memcpy(c->q[r], &f, 4);
+}
+
+static int handle_libsystem(omw_a64_cpu *c) {
+    uint64_t base = c->mem_base + 0x800000;
+    if (c->pc < base || c->pc > base + 0x80) return 0;
+    if (c->pc == base + 16) {
+        c->exited = 1;
+        c->exit_code = 134;
+        return 1;
+    }
+    if (c->pc == base + 32) { /* malloc */
+        uint64_t n = (c->x[0] + 15) & ~15ULL;
+        if (!c->heap_ptr) c->heap_ptr = c->mem_base + 0x900000;
+        if (c->heap_ptr + n >= c->mem_base + MEM_SIZE - 0x20000) c->x[0] = 0;
+        else {
+            c->x[0] = c->heap_ptr;
+            c->heap_ptr += n;
+        }
+        c->pc = c->x[30];
+        return 1;
+    }
+    if (c->pc == base + 48) { /* memcpy / memmove */
+        uint64_t dst = c->x[0], src = c->x[1], n = c->x[2];
+        if (n > (1u << 20)) n = 1u << 20;
+        if (mem_ok(c, dst, (size_t)n) && mem_ok(c, src, (size_t)n)) {
+            memmove(c->mem + (dst - c->mem_base), c->mem + (src - c->mem_base), (size_t)n);
+        }
+        c->pc = c->x[30];
+        return 1;
+    }
+    if (c->pc == base + 64) { /* memset */
+        uint64_t dst = c->x[0], n = c->x[2];
+        if (n > (1u << 20)) n = 1u << 20;
+        if (mem_ok(c, dst, (size_t)n)) {
+            memset(c->mem + (dst - c->mem_base), (int)c->x[1], (size_t)n);
+        }
+        c->x[0] = dst;
+        c->pc = c->x[30];
+        return 1;
+    }
+    if (c->pc == base + 80) { /* free */
+        c->pc = c->x[30];
+        return 1;
+    }
+    return 0;
 }
 
 typedef struct {
@@ -216,6 +318,7 @@ static int step(omw_a64_cpu *c) {
         c->exit_code = (int)c->x[0];
         return 1;
     }
+    if (handle_libsystem(c)) return c->exited;
     uint32_t insn = (uint32_t)mem_read(c, c->pc, 4);
     uint64_t pc = c->pc;
     c->pc += 4;
@@ -355,14 +458,20 @@ static int step(omw_a64_cpu *c) {
         return 0;
     }
 
-    /* Logical shifted register: AND/ORR/EOR ANDS */
+    /* Logical shifted register: AND/BIC/ORR/ORN/EOR/EON/ANDS/BICS */
     if ((insn & 0x1F000000) == 0x0A000000) {
         int sf = (int)bits(insn, 31, 31);
         int opc = (int)bits(insn, 30, 29);
+        int shift = (int)bits(insn, 23, 22);
+        int N = (int)bits(insn, 21, 21);
         int rm = (int)bits(insn, 20, 16);
+        int amount = (int)bits(insn, 15, 10);
         int rn = (int)bits(insn, 9, 5);
         int rd = (int)bits(insn, 4, 0);
-        uint64_t a = rd_reg(c, rn, 0), b = rd_reg(c, rm, 0), r = 0;
+        uint64_t a = rd_reg(c, rn, 0);
+        uint64_t b = apply_shift(rd_reg(c, rm, 0), shift, amount, sf);
+        if (N) b = sf ? ~b : (~b & 0xFFFFFFFFu);
+        uint64_t r = 0;
         if (opc == 0 || opc == 3) r = a & b;
         else if (opc == 1) r = a | b;
         else r = a ^ b;
@@ -463,6 +572,328 @@ static int step(omw_a64_cpu *c) {
         return 0;
     }
 
+    /* TBZ / TBNZ */
+    if ((insn & 0x7E000000) == 0x36000000) {
+        int rt = (int)bits(insn, 4, 0);
+        int bit = (int)((bits(insn, 31, 31) << 5) | bits(insn, 23, 19));
+        int64_t imm = sign_extend(bits(insn, 18, 5), 14) << 2;
+        uint64_t v = rd_reg(c, rt, 0);
+        int set = (int)((v >> bit) & 1);
+        int is_tbnz = (int)bits(insn, 24, 24);
+        if (set == is_tbnz) c->pc = pc + (uint64_t)imm;
+        return 0;
+    }
+
+    /* Logical immediate */
+    if ((insn & 0x1F800000) == 0x12000000) {
+        int sf = (int)bits(insn, 31, 31);
+        int opc = (int)bits(insn, 30, 29);
+        int N = (int)bits(insn, 22, 22);
+        int immr = (int)bits(insn, 21, 16);
+        int imms = (int)bits(insn, 15, 10);
+        int rn = (int)bits(insn, 9, 5);
+        int rd = (int)bits(insn, 4, 0);
+        uint64_t imm = 0;
+        if (!decode_bitmask(N, imms, immr, sf, &imm)) goto unimplemented;
+        uint64_t a = rd_reg(c, rn, opc != 3);
+        uint64_t r = 0;
+        if (opc == 0 || opc == 3) r = a & imm;
+        else if (opc == 1) r = a | imm;
+        else r = a ^ imm;
+        if (opc == 3) set_nz(c, r, sf);
+        wr_reg(c, rd, r, opc != 3, sf);
+        return 0;
+    }
+
+    /* Bitfield SBFM / BFM / UBFM */
+    if ((insn & 0x1F800000) == 0x13000000) {
+        int sf = (int)bits(insn, 31, 31);
+        int opc = (int)bits(insn, 30, 29);
+        int immr = (int)bits(insn, 21, 16);
+        int imms = (int)bits(insn, 15, 10);
+        int rn = (int)bits(insn, 9, 5);
+        int rd = (int)bits(insn, 4, 0);
+        int width = sf ? 64 : 32;
+        uint64_t src = rd_reg(c, rn, 0);
+        if (!sf) src &= 0xFFFFFFFFu;
+        uint64_t dst = rd_reg(c, rd, 0);
+        uint64_t wmask = 0, tmask = 0;
+        if (!decode_bitmask(sf, imms, immr, sf, &wmask)) goto unimplemented;
+        decode_bitmask(sf, imms, 0, sf, &tmask);
+        uint64_t bot = apply_shift(src, 1, immr, sf);
+        uint64_t result;
+        if (opc == 1) { /* BFM */
+            result = (dst & ~wmask) | (bot & wmask);
+        } else {
+            result = bot & wmask;
+            if (opc == 0 && ((src >> imms) & 1)) { /* SBFM sign extend */
+                result |= ~tmask;
+                if (!sf) result &= 0xFFFFFFFFu;
+            }
+        }
+        (void)width;
+        wr_reg(c, rd, result, 0, sf);
+        return 0;
+    }
+
+    /* EXTR */
+    if ((insn & 0x1F800000) == 0x13800000) {
+        int sf = (int)bits(insn, 31, 31);
+        int rm = (int)bits(insn, 20, 16);
+        int lsb = (int)bits(insn, 15, 10);
+        int rn = (int)bits(insn, 9, 5);
+        int rd = (int)bits(insn, 4, 0);
+        uint64_t hi = rd_reg(c, rn, 0), lo = rd_reg(c, rm, 0);
+        uint64_t r;
+        if (!sf) {
+            uint64_t pair = ((hi & 0xFFFFFFFFu) << 32) | (lo & 0xFFFFFFFFu);
+            r = (pair >> lsb) & 0xFFFFFFFFu;
+        } else if (lsb == 0) r = lo;
+        else r = (lo >> lsb) | (hi << (64 - lsb));
+        wr_reg(c, rd, r, 0, sf);
+        return 0;
+    }
+
+    /* Conditional select CSEL/CSINC/CSINV/CSNEG */
+    if ((insn & 0x1FE00000) == 0x1A800000) {
+        int sf = (int)bits(insn, 31, 31);
+        int op = (int)bits(insn, 30, 30);
+        int rm = (int)bits(insn, 20, 16);
+        int cond = (int)bits(insn, 15, 12);
+        int op2 = (int)bits(insn, 10, 10);
+        int rn = (int)bits(insn, 9, 5);
+        int rd = (int)bits(insn, 4, 0);
+        uint64_t a = rd_reg(c, rn, 0), b = rd_reg(c, rm, 0), r;
+        if (cond_holds(c->nzcv, cond)) r = a;
+        else if (!op && !op2) r = b;
+        else if (!op && op2) r = b + 1;
+        else if (op && !op2) r = ~b;
+        else r = (~b) + 1;
+        wr_reg(c, rd, r, 0, sf);
+        return 0;
+    }
+
+    /* ADD/SUB extended register */
+    if ((insn & 0x1FE00000) == 0x0B200000) {
+        int sf = (int)bits(insn, 31, 31);
+        int op = (int)bits(insn, 30, 30);
+        int S = (int)bits(insn, 29, 29);
+        int rm = (int)bits(insn, 20, 16);
+        int option = (int)bits(insn, 15, 13);
+        int imm3 = (int)bits(insn, 12, 10);
+        int rn = (int)bits(insn, 9, 5);
+        int rd = (int)bits(insn, 4, 0);
+        uint64_t b = rd_reg(c, rm, 0);
+        if (option == 0) b = (uint64_t)(int64_t)(int8_t)b;
+        else if (option == 1) b = (uint64_t)(int64_t)(int16_t)b;
+        else if (option == 2) b = (uint64_t)(int64_t)(int32_t)b;
+        else if (option == 3) { /* SXTX / UXTX */ }
+        else if (option == 4) b &= 0xFF;
+        else if (option == 5) b &= 0xFFFF;
+        else if (option == 6) b &= 0xFFFFFFFFu;
+        b <<= imm3;
+        uint64_t a = rd_reg(c, rn, 1);
+        uint64_t r = op ? a - b : a + b;
+        if (S) set_nzcv_add(c, a, b, r, sf, op);
+        wr_reg(c, rd, r, !S, sf);
+        return 0;
+    }
+
+    /* ADC / SBC */
+    if ((insn & 0x1FE0FC00) == 0x1A000000) {
+        int sf = (int)bits(insn, 31, 31);
+        int op = (int)bits(insn, 30, 30);
+        int S = (int)bits(insn, 29, 29);
+        int rm = (int)bits(insn, 20, 16);
+        int rn = (int)bits(insn, 9, 5);
+        int rd = (int)bits(insn, 4, 0);
+        uint64_t a = rd_reg(c, rn, 0), b = rd_reg(c, rm, 0);
+        uint64_t carry = (c->nzcv >> 1) & 1;
+        if (op) b = ~b;
+        uint64_t r = a + b + carry;
+        if (S) set_nzcv_add(c, a, b, r, sf, 0);
+        wr_reg(c, rd, r, 0, sf);
+        return 0;
+    }
+
+    /* UDIV / SDIV / LSLV / LSRV / ASRV / RORV */
+    if ((insn & 0x1FE00000) == 0x1AC00000) {
+        int sf = (int)bits(insn, 31, 31);
+        int rm = (int)bits(insn, 20, 16);
+        int opcode = (int)bits(insn, 15, 10);
+        int rn = (int)bits(insn, 9, 5);
+        int rd = (int)bits(insn, 4, 0);
+        uint64_t a = rd_reg(c, rn, 0), b = rd_reg(c, rm, 0), r = 0;
+        if (!sf) { a &= 0xFFFFFFFFu; b &= 0xFFFFFFFFu; }
+        if (opcode == 2) r = b ? a / b : 0;
+        else if (opcode == 3) {
+            if (!b) r = 0;
+            else if (sf) r = (uint64_t)((int64_t)a / (int64_t)b);
+            else r = (uint64_t)(uint32_t)((int32_t)a / (int32_t)b);
+        } else if (opcode == 8) r = apply_shift(a, 0, (int)b, sf);
+        else if (opcode == 9) r = apply_shift(a, 1, (int)b, sf);
+        else if (opcode == 10) r = apply_shift(a, 2, (int)b, sf);
+        else if (opcode == 11) r = apply_shift(a, 3, (int)b, sf);
+        else goto unimplemented;
+        wr_reg(c, rd, r, 0, sf);
+        return 0;
+    }
+
+    /* CCMP / CCMN */
+    if ((insn & 0x1FE00000) == 0x1A400000 && (insn & 0x00000410) == 0) {
+        int sf = (int)bits(insn, 31, 31);
+        int op = (int)bits(insn, 30, 30);
+        int rm = (int)bits(insn, 20, 16);
+        int cond = (int)bits(insn, 15, 12);
+        int imm = (int)bits(insn, 10, 10);
+        int rn = (int)bits(insn, 9, 5);
+        int nzcv = (int)bits(insn, 3, 0);
+        if (cond_holds(c->nzcv, cond)) {
+            uint64_t a = rd_reg(c, rn, 0);
+            uint64_t b = imm ? (uint64_t)rm : rd_reg(c, rm, 0);
+            uint64_t r = op ? a - b : a + b;
+            set_nzcv_add(c, a, b, r, sf, op);
+        } else {
+            c->nzcv = (uint32_t)nzcv;
+        }
+        return 0;
+    }
+
+    /* Pre/post index LDR/STR */
+    if ((insn & 0x3B200000) == 0x38000000 && ((insn & 0xC00) == 0x400 || (insn & 0xC00) == 0xC00)) {
+        int size = (int)bits(insn, 31, 30);
+        int opc = (int)bits(insn, 23, 22);
+        int64_t imm = sign_extend(bits(insn, 20, 12), 9);
+        int pre = (insn & 0xC00) == 0xC00;
+        int rn = (int)bits(insn, 9, 5);
+        int rt = (int)bits(insn, 4, 0);
+        int bytes = 1 << size;
+        uint64_t base = rd_reg(c, rn, 1);
+        uint64_t addr = pre ? base + (uint64_t)imm : base;
+        if (opc == 0) mem_write(c, addr, rd_reg(c, rt, 0), bytes);
+        else wr_reg(c, rt, mem_read(c, addr, bytes), 0, size == 3 || opc == 2);
+        wr_reg(c, rn, base + (uint64_t)imm, 1, 1);
+        return 0;
+    }
+
+    /* FP scalar FMOV / FADD / FSUB / FMUL / FDIV / FCMP (single and double) */
+    if ((insn & 0x5F200C00) == 0x1E200800 || (insn & 0x5F200C00) == 0x1E200800) {
+        /* handled below with broader masks */
+    }
+    if ((insn & 0xFF20FC00) == 0x1E204000 || (insn & 0xFF20FC00) == 0x1E604000) { /* FMOV Sd/Dd, Rn? no */
+    }
+    /* FMOV register */
+    if ((insn & 0xFFFFFC00) == 0x1E204000 || (insn & 0xFFFFFC00) == 0x1E604000) {
+        int rd = (int)bits(insn, 4, 0), rn = (int)bits(insn, 9, 5);
+        memcpy(c->q[rd], c->q[rn], (insn & 0x00400000) ? 8 : 4);
+        if (!(insn & 0x00400000)) memset(c->q[rd] + 4, 0, 12);
+        else memset(c->q[rd] + 8, 0, 8);
+        return 0;
+    }
+    /* FADD FSUB FMUL FDIV */
+    if ((insn & 0xFF20FC00) == 0x1E202800 || (insn & 0xFF20FC00) == 0x1E203800 ||
+        (insn & 0xFF20FC00) == 0x1E200800 || (insn & 0xFF20FC00) == 0x1E201800) {
+        int dbl = (int)bits(insn, 22, 22);
+        int opcode = (int)bits(insn, 15, 12);
+        int rm = (int)bits(insn, 20, 16);
+        int rn = (int)bits(insn, 9, 5);
+        int rd = (int)bits(insn, 4, 0);
+        if (dbl) {
+            double a = q_get_d(c, rn), b = q_get_d(c, rm), r = 0;
+            if (opcode == 2) r = a + b;
+            else if (opcode == 3) r = a - b;
+            else if (opcode == 0) r = a * b;
+            else r = a / b;
+            q_set_d(c, rd, r);
+        } else {
+            float a = q_get_s(c, rn), b = q_get_s(c, rm), r = 0;
+            if (opcode == 2) r = a + b;
+            else if (opcode == 3) r = a - b;
+            else if (opcode == 0) r = a * b;
+            else r = a / b;
+            q_set_s(c, rd, r);
+        }
+        return 0;
+    }
+    /* FCMP / FCMPE */
+    if ((insn & 0xFF20FC1F) == 0x1E202000 || (insn & 0xFF20FC1F) == 0x1E202010) {
+        int dbl = (int)bits(insn, 22, 22);
+        int rm = (int)bits(insn, 20, 16);
+        int rn = (int)bits(insn, 9, 5);
+        double a = dbl ? q_get_d(c, rn) : (double)q_get_s(c, rn);
+        double b = dbl ? q_get_d(c, rm) : (double)q_get_s(c, rm);
+        c->nzcv = 0;
+        if (a == b) c->nzcv = 6;
+        else if (a < b) c->nzcv = 8;
+        else if (a > b) c->nzcv = 2;
+        else c->nzcv = 3;
+        return 0;
+    }
+    /* FMOV Sd, Wn / Dd, Xn and reverse */
+    if ((insn & 0x7F3FFC00) == 0x1E270000) {
+        int sf = (int)bits(insn, 31, 31);
+        int rd = (int)bits(insn, 4, 0), rn = (int)bits(insn, 9, 5);
+        if (sf) q_set_d(c, rd, 0), memcpy(c->q[rd], &c->x[rn], 8);
+        else {
+            uint32_t w = (uint32_t)c->x[rn];
+            q_set_s(c, rd, 0);
+            memcpy(c->q[rd], &w, 4);
+        }
+        return 0;
+    }
+    if ((insn & 0x7F3FFC00) == 0x1E260000) {
+        int sf = (int)bits(insn, 31, 31);
+        int rd = (int)bits(insn, 4, 0), rn = (int)bits(insn, 9, 5);
+        if (sf) {
+            uint64_t v;
+            memcpy(&v, c->q[rn], 8);
+            wr_reg(c, rd, v, 0, 1);
+        } else {
+            uint32_t v;
+            memcpy(&v, c->q[rn], 4);
+            wr_reg(c, rd, v, 0, 0);
+        }
+        return 0;
+    }
+    /* SCVTF / UCVTF / FCVTZS */
+    if ((insn & 0x7F3FFC00) == 0x1E220000 || (insn & 0x7F3FFC00) == 0x1E230000 ||
+        (insn & 0x7F3FFC00) == 0x1E380000) {
+        int sf = (int)bits(insn, 31, 31);
+        int dbl = (int)bits(insn, 22, 22);
+        int rd = (int)bits(insn, 4, 0), rn = (int)bits(insn, 9, 5);
+        uint32_t kind = insn & 0x7F3FFC00;
+        if (kind == 0x1E380000) {
+            double v = dbl ? q_get_d(c, rn) : (double)q_get_s(c, rn);
+            wr_reg(c, rd, (uint64_t)(int64_t)v, 0, sf);
+        } else {
+            int64_t iv = sf ? (int64_t)c->x[rn] : (int64_t)(int32_t)c->x[rn];
+            if (kind == 0x1E230000) iv = sf ? (int64_t)c->x[rn] : (int64_t)(uint32_t)c->x[rn];
+            if (dbl) q_set_d(c, rd, (double)iv);
+            else q_set_s(c, rd, (float)iv);
+        }
+        return 0;
+    }
+
+    /* LDR/STR SIMD 32/64-bit unsigned immediate */
+    if ((insn & 0xBF800000) == 0xBD000000 || (insn & 0xBF800000) == 0xFD000000) {
+        int size = (insn & 0x40000000) ? 3 : 2;
+        int load = (int)bits(insn, 22, 22);
+        uint64_t imm = bits(insn, 21, 10);
+        int rn = (int)bits(insn, 9, 5);
+        int rt = (int)bits(insn, 4, 0);
+        int bytes = 1 << size;
+        uint64_t addr = rd_reg(c, rn, 1) + (imm << size);
+        if (!mem_ok(c, addr, (size_t)bytes)) return 0;
+        if (load) {
+            memset(c->q[rt], 0, 16);
+            memcpy(c->q[rt], c->mem + (addr - c->mem_base), (size_t)bytes);
+        } else {
+            memcpy(c->mem + (addr - c->mem_base), c->q[rt], (size_t)bytes);
+        }
+        return 0;
+    }
+
+unimplemented:
     /* Unimplemented: stop with diagnostic in x0 */
     fprintf(stderr, "omw-a64: unimplemented insn 0x%08x at 0x%llx\n", insn, (unsigned long long)pc);
     c->exited = 1;
@@ -479,7 +910,9 @@ static uint64_t libsystem_resolve(const char *name, void *ctx) {
     if (!strcmp(name, "___stack_chk_fail") || !strcmp(name, "__stack_chk_fail"))
         return base + 16;
     if (!strcmp(name, "_malloc")) return base + 32;
-    if (!strcmp(name, "_memcpy")) return base + 48;
+    if (!strcmp(name, "_memcpy") || !strcmp(name, "_memmove")) return base + 48;
+    if (!strcmp(name, "_memset")) return base + 64;
+    if (!strcmp(name, "_free")) return base + 80;
     return 0;
 }
 

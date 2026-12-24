@@ -166,3 +166,20 @@ void omw_view_destroy(omw_view *view) {
     for (int i = 0; i < view->nchild; i++) omw_view_destroy(view->children[i]);
     free(view);
 }
+
+omw_view_kind omw_view_kind_of(const omw_view *view) {
+    return view ? view->kind : 0;
+}
+
+const char *omw_view_text_value(const omw_view *view) {
+    return view ? view->text : "";
+}
+
+int omw_view_child_count(const omw_view *view) {
+    return view ? view->nchild : 0;
+}
+
+omw_view *omw_view_child_at(omw_view *view, int index) {
+    if (!view || index < 0 || index >= view->nchild) return NULL;
+    return view->children[index];
+}

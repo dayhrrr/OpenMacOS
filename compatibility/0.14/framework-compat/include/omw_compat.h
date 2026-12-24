@@ -196,6 +196,17 @@ void omw_view_layout(omw_view *root, omw_rect bounds);
 omw_size omw_view_fitting_size(omw_view *root, omw_size proposed);
 omw_rect omw_view_frame_rect(const omw_view *view);
 void omw_view_destroy(omw_view *view);
+omw_view_kind omw_view_kind_of(const omw_view *view);
+const char *omw_view_text_value(const omw_view *view);
+int omw_view_child_count(const omw_view *view);
+omw_view *omw_view_child_at(omw_view *view, int index);
+
+/* SwiftUI-style State holding one integer. */
+typedef struct omw_state omw_state;
+omw_state *omw_state_i64(int64_t value);
+int64_t omw_state_get(const omw_state *state);
+void omw_state_set(omw_state *state, int64_t value);
+void omw_state_destroy(omw_state *state);
 
 /* ---------- Observation ---------- */
 typedef struct omw_observable omw_observable;

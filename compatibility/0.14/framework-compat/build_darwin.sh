@@ -107,6 +107,32 @@ compile_objc darwin/RemainingFrameworks.m "$OBJ/RemainingFrameworks.o"
 link_dylib "$OUT/libOMW_RemainingFrameworks.dylib" /usr/lib/libOMW_RemainingFrameworks.dylib \
   "$OBJ/RemainingFrameworks.o" "${ENGINE_OBJS[@]}" "$SDK/usr/lib/libobjc.A.dylib" "$SDK/usr/lib/libFoundation.dylib"
 
+# AppKit launch bridge: NSHostingView / NSHostingController and a Cocoa smoke entry.
+compile_objc darwin/AppKitLaunch.m "$OBJ/AppKitLaunch.o"
+link_dylib "$OUT/libOMW_AppKitLaunch.dylib" /usr/lib/libOMW_AppKitLaunch.dylib \
+  "$OBJ/AppKitLaunch.o" "${ENGINE_OBJS[@]}" "$SDK/usr/lib/libobjc.A.dylib" "$SDK/usr/lib/libFoundation.dylib" \
+  "$SDK/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit"
+
+# Cocoa smoke executable and guest load check
+clang-19 -target x86_64-apple-macos10.13 -isysroot "$SDK" -F "$SDK/System/Library/Frameworks" \
+  -fobjc-arc -fblocks -c darwin/cocoa_smoke.m -o "$OBJ/cocoa_smoke.o"
+ld64.lld-19 -arch x86_64 -platform_version macos 26.5 26.5 -e _main -syslibroot "$SDK" \
+  "$OBJ/cocoa_smoke.o" "$OBJ/AppKitLaunch.o" "${ENGINE_OBJS[@]}" \
+  "$SDK/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit" \
+  "$SDK/usr/lib/libFoundation.dylib" "$SDK/usr/lib/libobjc.A.dylib" \
+  "$SDK/usr/lib/libz.dylib" "$SDK/usr/lib/libSystem.B.dylib" -o "$OUT/omw-cocoa-smoke"
+
+clang-19 -target x86_64-apple-macos10.13 -isysroot "$SDK" -O2 \
+  -c tools/omw_guest_check.c -o "$OBJ/omw_guest_check.o"
+printf '%s\n' '.text' '.globl "_setenv$UNIX2003"' '"_setenv$UNIX2003":' '    jmp _setenv' > "$OBJ/setenv_tramp.s"
+clang-19 -target x86_64-apple-macos10.13 -isysroot "$SDK" -c "$OBJ/setenv_tramp.s" -o "$OBJ/setenv_tramp.o"
+ld64.lld-19 -arch x86_64 -platform_version macos 26.5 26.5 -e _main -syslibroot "$SDK" \
+  "$OBJ/omw_guest_check.o" "$OBJ/setenv_tramp.o" \
+  "$SDK/usr/lib/libobjc.A.dylib" "$SDK/usr/lib/libSystem.B.dylib" \
+  -o "$OUT/omw-guest-check"
+
+bash tools/build_posix.sh
+
 echo "darwin builds:"
 ls -l "$OUT"
 for b in "$OUT"/*; do

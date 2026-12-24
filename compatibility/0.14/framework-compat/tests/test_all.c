@@ -144,7 +144,14 @@ int main(void) {
     CHECK(fit.height > 20, "swiftui vstack height");
     omw_view_layout(stack, omw_rect_make(0, 0, 200, 200));
     CHECK(omw_view_frame_rect(stack).size.width == 200, "swiftui layout width");
+    CHECK(omw_view_child_count(stack) == 2, "swiftui child count");
+    CHECK(omw_view_kind_of(omw_view_child_at(stack, 0)) == OMW_VIEW_TEXT, "swiftui child kind");
     omw_view_destroy(stack);
+
+    omw_state *st = omw_state_i64(1);
+    omw_state_set(st, 9);
+    CHECK(omw_state_get(st) == 9, "swiftui state");
+    omw_state_destroy(st);
 
     /* Observation */
     omw_observable *ob = omw_observable_create();
@@ -313,6 +320,10 @@ int main(void) {
     omw_view_add_child(swiftstack, omw_view_text("SwiftUI", 10));
     omw_swiftui_host_set_root(host, swiftstack);
     CHECK(omw_swiftui_host_render(host) == 0, "swiftui runtime render");
+    uint8_t *spx = omw_cg_bitmap_pixels(omw_swiftui_host_framebuffer(host));
+    int painted = 0;
+    for (int i = 0; i < 80 * 40; i++) if (spx[i * 4] < 250) { painted = 1; break; }
+    CHECK(painted, "swiftui paints text pixels");
     uint8_t *gp = NULL; size_t glen = 0;
     CHECK(omw_gpu_present(omw_swiftui_host_framebuffer(host), &gp, &glen) == 0 && glen > 16, "gpu present");
     free(gp);

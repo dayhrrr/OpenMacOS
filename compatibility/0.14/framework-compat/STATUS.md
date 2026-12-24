@@ -2,13 +2,13 @@
 
 Baseline from the 0.14 audit (`2c163c4`): 179 standard frameworks, 72 missing, 74 compile-verified stubs, 1,979 SwiftUI imports across 249 Word/Chrome/Ghostty binaries.
 
-This tree implements real local behaviour for high-impact APIs and an ARM64 Mach-O runtime. Nothing is marked `runtime verified` until it has been loaded in PureDarwin/QEMU.
+This tree implements real local behaviour for high-impact APIs and an ARM64 Mach-O runtime. A framework is marked `runtime verified` only after it has been loaded in PureDarwin/QEMU.
 
 ## Frameworks with real behaviour
 
 | Framework | Status | What works now |
 |---|---|---|
-| EventKit | functionally implemented | Local calendar store: save, fetch, remove, notifications |
+| EventKit | runtime verified | Local calendar store loaded in the guest; `EKEventStore` returned calendars |
 | MapKit | partially implemented | Map-point math, annotations, regions |
 | SceneKit | partially implemented | Node tree, names, child lookup |
 | PDFKit | partially implemented | Parse, text extract, page render to bitmap |
@@ -44,8 +44,12 @@ Verified on this host:
 - Swift ABI dylib exports all 1,991 inventoried Swift symbols (1,979 SwiftUI plus other modules)
 - Software layer compositor writes a PPM framebuffer
 - ARM64 dyld-linked binary with chained fixups and stack protector returns 34
+- ARM64 `-O2` CSEL/CSINC program returns 124
+- ARM64 dyld-linked malloc/memcpy program returns 197
 - SwiftUI hosting runtime lays out and paints a view tree
 - QEMU boots PureDarwin to userspace: launchd, desktop, Terminal, and a GLES llvmpipe triangle
+- Guest load check passed for SQLite, libxml2, EventKit, AppKit, and a Cocoa `NSWindow` hosting `NSHostingView`
+- Screenshot `evidence/qemu-cocoa-window.png` shows the OpenMac Cocoa window on the PureDarwin desktop
 
 All 74 missing-framework stubs from the 0.14 audit now compile as x86_64 Darwin dylibs against the PureDarwin SDK. Local stores cover Accounts, Contacts, HealthKit, HomeKit, and PassKit. Apple online services report unavailable.
 
@@ -53,12 +57,16 @@ This is a translator/runtime for ARM64 Darwin binaries. Full Apple Silicon apps 
 
 ## Verification
 
-- Host unit tests: 68 C checks + GNUstep smoke tests + ARM64 translator tests
-- Darwin Mach-O: EventKit, MapKit, SceneKit, and companions including `libOMW_MoreFrameworks.dylib`
+- Host unit tests: 85 C checks + GNUstep smoke tests + ARM64 translator tests
+- Darwin Mach-O: EventKit, MapKit, SceneKit, companions, SQLite, libxml2, libcurl, AppKit launch bridge
 - Regression: host + Darwin ABI checks
+- Guest: `/var/log/omw-guest-check.log` ended with `fail=0`
 
 ## Limits
 
 - SwiftUI/SwiftUICore still need Swift-built ABI modules for the 1,979 imported Swift symbols
 - CloudKit, Apple Maps search, APNs, and other Apple online services stay unavailable
-- The AArch64 runtime does not yet implement every instruction or dyld/libSystem
+- The AArch64 runtime does not yet implement every instruction or a full dyld/libSystem
+- The Cocoa smoke window is visible, and NSApplication is still retrying the menu bar server
+- HTTPS is not implemented in the libcurl subset; plain HTTP is
+- Real Mac apps such as Word and Chrome are still not launched end to end

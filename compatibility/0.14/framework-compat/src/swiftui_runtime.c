@@ -33,15 +33,18 @@ void omw_swiftui_host_set_root(omw_swiftui_host *h, omw_view *root) {
 static void paint_view(omw_view *v, omw_cgctx *fb) {
     if (!v) return;
     omw_rect f = omw_view_frame_rect(v);
-    /* View internals stay in the layout engine; paint the laid-out frame. */
-    if (f.size.width > 0 && f.size.height > 0 && f.size.height < 24) {
-        omw_cg_set_rgb(fb, 0.1f, 0.1f, 0.1f);
-        omw_cg_draw_text(fb, "SwiftUI", f.origin.x, f.origin.y, 10);
+    omw_view_kind kind = omw_view_kind_of(v);
+    if (kind == OMW_VIEW_TEXT) {
+        omw_cg_set_rgb(fb, 0.08f, 0.08f, 0.10f);
+        omw_cg_draw_text(fb, omw_view_text_value(v), f.origin.x, f.origin.y, 10);
+    } else if (kind == OMW_VIEW_SPACER) {
+        /* Spacers occupy layout space and do not paint. */
     } else {
         omw_cg_set_rgb(fb, 0.85f, 0.88f, 0.92f);
         omw_cg_stroke_rect(fb, f);
     }
-    /* children are painted by walking known layout nodes through fitting frames */
+    int n = omw_view_child_count(v);
+    for (int i = 0; i < n; i++) paint_view(omw_view_child_at(v, i), fb);
 }
 
 int omw_swiftui_host_render(omw_swiftui_host *h) {
@@ -50,8 +53,6 @@ int omw_swiftui_host_render(omw_swiftui_host *h) {
     omw_cg_fill_rect(h->fb, omw_rect_make(0, 0, h->width, h->height));
     omw_view_layout(h->root, omw_rect_make(0, 0, h->width, h->height));
     paint_view(h->root, h->fb);
-    /* Paint text children if this is a stack: re-layout already stored frames on root only.
-       Walk by rendering each descendant using fitting sizes stacked vertically as a fallback. */
     return 0;
 }
 
