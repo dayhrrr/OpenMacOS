@@ -40,6 +40,10 @@ Verified on this host:
 - ARM64 `main` returning 42 runs and exits 42
 - ARM64 `hello` writes `hello arm64` through Darwin `svc #0x80`
 - ARM64 `-O0` loop summing 1..10 returns 55
+- ARM64 helper/array program returns 34
+- Swift ABI dylib exports all 1,991 inventoried Swift symbols (1,979 SwiftUI plus other modules)
+- Software layer compositor writes a PPM framebuffer
+- QEMU boots PureDarwin through ExitBootServices and the kernel jump; userspace was not reached on serial in the time available
 
 All 74 missing-framework stubs from the 0.14 audit now compile as x86_64 Darwin dylibs against the PureDarwin SDK. Local stores cover Accounts, Contacts, HealthKit, HomeKit, and PassKit. Apple online services report unavailable.
 

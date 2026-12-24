@@ -42,6 +42,8 @@ int omw_a64_translate_insn(uint32_t insn, uint64_t pc, uint8_t *out, size_t cap)
 /* Run by translating basic blocks to x86_64 when the host is x86_64; otherwise interpret. */
 int omw_a64_run_translated(omw_a64_cpu *cpu, uint64_t max_steps);
 
+int omw_dyld_list_undefined(const uint8_t *data, size_t len, char *out, size_t cap);
+
 #ifdef __cplusplus
 }
 #endif

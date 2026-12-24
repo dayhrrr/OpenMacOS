@@ -298,6 +298,18 @@ int main(void) {
     char fp[64];
     CHECK(omw_fileprovider_list("/tmp", fp, sizeof(fp)) == 0 && strstr(fp, "local:"), "fileprovider");
 
+    omw_layer *layerwin = omw_layer_create();
+    omw_layer_set_name(layerwin, "Win");
+    omw_layer_set_bounds(layerwin, omw_rect_make(0, 0, 40, 20));
+    omw_layer_set_position(layerwin, omw_point_make(20, 10));
+    omw_cgctx *fb = omw_cg_bitmap_create(64, 32);
+    CHECK(omw_present_layers(layerwin, fb) == 0, "present layers");
+    uint8_t *ppm = NULL; size_t ppmlen = 0;
+    CHECK(omw_present_ppm_bytes(fb, &ppm, &ppmlen) == 0 && ppmlen > 16 && ppm[0] == 'P', "present ppm");
+    free(ppm);
+    omw_cg_bitmap_destroy(fb);
+    omw_layer_destroy(layerwin);
+
     printf("%d passed, %d failed\n", g_pass, g_fail);
     return g_fail ? 1 : 0;
 }

@@ -414,6 +414,10 @@ int omw_multipeer_available(void);
 int omw_replaykit_available(void);
 int omw_screencapture_allowed(void);
 
+/* ---------- Software window / GPU presentation ---------- */
+int omw_present_layers(omw_layer *root, omw_cgctx *fb);
+int omw_present_ppm_bytes(omw_cgctx *fb, uint8_t **out, size_t *len);
+
 #ifdef __cplusplus
 }
 #endif

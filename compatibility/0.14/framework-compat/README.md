@@ -37,6 +37,9 @@ Portable C engines (`src/`) cover:
 - Local stores for Accounts, Contacts, HealthKit, HomeKit, PassKit, Social, FileProvider
 - ARM64 Mach-O loading, AArch64 interpretation, and x86_64 translation (`translate/`)
 - `build_missing_frameworks.sh` compiles all 74 audit stubs as Darwin dylibs
+- `tools/gen_swift_abi.py` exports the inventoried Swift ABI symbols
+- Software layer compositor (`omw_present_layers`) for window presentation
+- Minimal ARM64 libSystem (`translate/libsystem_arm64.c`) and dyld undefined-symbol inspection
 
 Darwin Objective-C wrappers live in `darwin/` and compile to Mach-O dylibs against a
 PureDarwin sysroot.

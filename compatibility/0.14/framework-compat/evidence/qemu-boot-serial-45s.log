@@ -1,0 +1,135 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x2,0x0)
+SERIAL TEST COM1 (xnu-loader)
+boot-args.txt: using "-v debug=0x210 -nogzalloc_mode keepsyms=1 gopconsole=1 -noprogress csr-active-config=0x23 dtrace_kernel_symbol_mode=1 fbsdkpi_debug=1 pdnouveau=1"
+boot-args.txt: using "-v debug=0x210 -nogzalloc_mode keepsyms=1 gopconsole=1 -noprogress csr-active-config=0x23 dtrace_kernel_symbol_mode=1 fbsdkpi_debug=1 pdnouveau=1"
+XNU EFI loader start
+XNU EFI loader start
+loader image base=0x7E359000 size=0x3C000
+loader image base=0x7E359000 size=0x3C000
+kernel size: 37122048 bytes
+kernel size: 37122048 bytes
+Mach-O 64-bit
+Mach-O 64-bit
+  ncmds: 88
+  ncmds: 88
+  sizeofcmds: 9240
+  sizeofcmds: 9240
+  flags: 0x80200001
+  flags: 0x80200001
+segment           __TEXT vm=0xFFFFFF8000200000 vmsz=0xA00000 fileoff=0x0 filesz=0xA00000
+segment           __TEXT vm=0xFFFFFF8000200000 vmsz=0xA00000 fileoff=0x0 filesz=0xA00000
+segment           __DATA vm=0xFFFFFF8000C00000 vmsz=0x2C9000 fileoff=0xA00000 filesz=0x2C9000
+segment           __DATA vm=0xFFFFFF8000C00000 vmsz=0x2C9000 fileoff=0xA00000 filesz=0x2C9000
+segment     __DATA_CONST vm=0xFFFFFF8000EC9000 vmsz=0x111000 fileoff=0xCC9000 filesz=0xD4000
+segment     __DATA_CONST vm=0xFFFFFF8000EC9000 vmsz=0x111000 fileoff=0xCC9000 filesz=0xD4000
+segment        __KLDDATA vm=0xFFFFFF8000F9D000 vmsz=0x39000 fileoff=0xD9D000 filesz=0x39000
+segment        __KLDDATA vm=0xFFFFFF8000F9D000 vmsz=0x39000 fileoff=0xD9D000 filesz=0x39000
+segment            __HIB vm=0xFFFFFF8000100000 vmsz=0xB3000 fileoff=0xDD6000 filesz=0xB3000
+segment            __HIB vm=0xFFFFFF8000100000 vmsz=0xB3000 fileoff=0xDD6000 filesz=0xB3000
+segment        __VECTORS vm=0xFFFFFF8000FD6000 vmsz=0x1000 fileoff=0xE89000 filesz=0x1000
+segment        __VECTORS vm=0xFFFFFF8000FD6000 vmsz=0x1000 fileoff=0xE89000 filesz=0x1000
+segment            __KLD vm=0xFFFFFF8000FD7000 vmsz=0x2000 fileoff=0xE8A000 filesz=0x2000
+segment            __KLD vm=0xFFFFFF8000FD7000 vmsz=0x2000 fileoff=0xE8A000 filesz=0x2000
+segment __LASTDATA_CONST vm=0xFFFFFF8000FD9000 vmsz=0x1000 fileoff=0xE8C000 filesz=0x1000
+segment __LASTDATA_CONST vm=0xFFFFFF8000FD9000 vmsz=0x1000 fileoff=0xE8C000 filesz=0x1000
+segment           __LAST vm=0xFFFFFF8000FDA000 vmsz=0x0 fileoff=0xE8D000 filesz=0x0
+segment           __LAST vm=0xFFFFFF8000FDA000 vmsz=0x0 fileoff=0xE8D000 filesz=0x0
+segment   __PRELINK_TEXT vm=0xFFFFFF8001200000 vmsz=0x124F000 fileoff=0x10E8000 filesz=0x124F000
+segment   __PRELINK_TEXT vm=0xFFFFFF8001200000 vmsz=0x124F000 fileoff=0x10E8000 filesz=0x124F000
+segment   __PRELINK_INFO vm=0xFFFFFF8002450000 vmsz=0x30000 fileoff=0x2337000 filesz=0x2F4F0
+segment   __PRELINK_INFO vm=0xFFFFFF8002450000 vmsz=0x30000 fileoff=0x2337000 filesz=0x2F4F0
+segment       __LINKEDIT vm=0xFFFFFF8002480000 vmsz=0x14A0488 fileoff=0xEC6068 filesz=0x14A0488
+segment       __LINKEDIT vm=0xFFFFFF8002480000 vmsz=0x14A0488 fileoff=0xEC6068 filesz=0x14A0488
+segment            __CTF vm=0xFFFFFF8000FDA000 vmsz=0x0 fileoff=0xE8D000 filesz=0x39064
+segment            __CTF vm=0xFFFFFF8000FDA000 vmsz=0x0 fileoff=0xE8D000 filesz=0x39064
+segment   __PRELINK_DATA vm=0xFFFFFF800244F000 vmsz=0x1000 fileoff=0x0 filesz=0x0
+segment   __PRELINK_DATA vm=0xFFFFFF800244F000 vmsz=0x1000 fileoff=0x0 filesz=0x0
+KASLR: disabled, kslide=0
+KASLR: disabled, kslide=0
+phys_base=0x100000 kslide=0x0 span=0x3820488
+phys_base=0x100000 kslide=0x0 span=0x3820488
+boot-info guard: reserved 0x4000000 - 0x4020000
+boot-info guard: reserved 0x4000000 - 0x4020000
+kernel staging: 0x7874C000 - 0x7BF6D000 (14369 pages)
+kernel staging: 0x7874C000 - 0x7BF6D000 (14369 pages)
+loaded            __TEXT vm=0xFFFFFF8000200000 phys=0x7884C000 pages=2560
+loaded            __TEXT vm=0xFFFFFF8000200000 phys=0x7884C000 pages=2560
+loaded            __DATA vm=0xFFFFFF8000C00000 phys=0x7924C000 pages=713
+loaded            __DATA vm=0xFFFFFF8000C00000 phys=0x7924C000 pages=713
+loaded      __DATA_CONST vm=0xFFFFFF8000EC9000 phys=0x79515000 pages=273
+loaded      __DATA_CONST vm=0xFFFFFF8000EC9000 phys=0x79515000 pages=273
+loaded         __KLDDATA vm=0xFFFFFF8000F9D000 phys=0x795E9000 pages=57
+loaded         __KLDDATA vm=0xFFFFFF8000F9D000 phys=0x795E9000 pages=57
+loaded             __HIB vm=0xFFFFFF8000100000 phys=0x7874C000 pages=179
+loaded             __HIB vm=0xFFFFFF8000100000 phys=0x7874C000 pages=179
+loaded         __VECTORS vm=0xFFFFFF8000FD6000 phys=0x79622000 pages=1
+loaded         __VECTORS vm=0xFFFFFF8000FD6000 phys=0x79622000 pages=1
+loaded             __KLD vm=0xFFFFFF8000FD7000 phys=0x79623000 pages=2
+loaded             __KLD vm=0xFFFFFF8000FD7000 phys=0x79623000 pages=2
+loaded  __LASTDATA_CONST vm=0xFFFFFF8000FD9000 phys=0x79625000 pages=1
+loaded  __LASTDATA_CONST vm=0xFFFFFF8000FD9000 phys=0x79625000 pages=1
+loaded    __PRELINK_TEXT vm=0xFFFFFF8001200000 phys=0x7984C000 pages=4687
+loaded    __PRELINK_TEXT vm=0xFFFFFF8001200000 phys=0x7984C000 pages=4687
+loaded    __PRELINK_INFO vm=0xFFFFFF8002450000 phys=0x7AA9C000 pages=48
+loaded    __PRELINK_INFO vm=0xFFFFFF8002450000 phys=0x7AA9C000 pages=48
+loaded        __LINKEDIT vm=0xFFFFFF8002480000 phys=0x7AACC000 pages=5281
+loaded        __LINKEDIT vm=0xFFFFFF8002480000 phys=0x7AACC000 pages=5281
+loaded    __PRELINK_DATA vm=0xFFFFFF800244F000 phys=0x7AA9B000 pages=1
+loaded    __PRELINK_DATA vm=0xFFFFFF800244F000 phys=0x7AA9B000 pages=1
+loaded image phys_base=0x7874C000 vm_low=0xFFFFFF8000100000 span=0x3820488 segments=12
+loaded image phys_base=0x7874C000 vm_low=0xFFFFFF8000100000 span=0x3820488 segments=12
+entry vm=0xFFFFFF8000101000 -> host=0x7874D000
+entry vm=0xFFFFFF8000101000 -> host=0x7874D000
+no ramdisk.img found (Not Found); continuing without RAMDisk
+no ramdisk.img found (Not Found); continuing without RAMDisk
+boot-info guard: released for boot_build_args
+boot-info guard: released for boot_build_args
+EFI config table: 11 entries copied to 0x4001400
+EFI config table: 11 entries copied to 0x4001400
+EFI_SYSTEM_TABLE CRC32 recomputed: 0x8B9ED2A
+EFI_SYSTEM_TABLE CRC32 recomputed: 0x8B9ED2A
+EFI tables copied to 0x4001000 (st) / 0x4001200 (rt)
+EFI tables copied to 0x4001000 (st) / 0x4001200 (rt)
+DT: found ext4 boot UUID 07476778-491A-4EC7-A2CE-5BC1DEDFE4B6 at GPT LBA 124928
+DT: found ext4 boot UUID 07476778-491A-4EC7-A2CE-5BC1DEDFE4B6 at GPT LBA 124928
+DT: ext4 root found on boot disk
+DT: ext4 root found on boot disk
+TSC: initial=0x1A16FFC8A estimated frequency=2403364400 Hz
+TSC: initial=0x1A16FFC8A estimated frequency=2403364400 Hz
+DT: config-table loop (11 entries)
+DT: config-table loop (11 entries)
+DT: config-table done
+DT: config-table done
+DT: flattening into 32768-byte buffer
+DT: flattening into 32768-byte buffer
+DT: built 13384 bytes
+DT: built 13384 bytes
+MCFG: PCI base=0xE0000000 bus=0-255
+MCFG: PCI base=0xE0000000 bus=0-255
+[EBS] attempt 0 (irqs enabled)
+[EBS] ExitBootServices returned SUCCESS
+[EBS] SVAM va_base    0x3200000
+[EBS] SVAM va_cursor  0x3945000
+[EBS] SVAM new_kend   0x4200000
+[EBS] SVAM ksize      0x4100000
+[EBS] calling SetVirtualAddressMap
+[EBS] SetVirtualAddressMap returned  0x0
+[EBS] exit_boot_services returned
+[EBS] mmap src    0x7E3CD000
+[EBS] mmap dst    0x4010000
+[EBS] mmap bytes  0x18F0
+[EBS] mmap dsz    0x30
+[EBS] mmap in     0x85
+[EBS] mmap out    0x15
+[EBS] boot_args   0x4000000
+[EBS] entry       0x101000
+[EBS] stack_top   0x7E3C5FF0
+[EBS] firmware sp 0x7FE815D0
+[EBS] copy src    0x7874C000
+[EBS] copy dst    0x100000
+[EBS] copy end    0x3920488
+[EBS] loader sp   0x7E3C5FC8
+[EBS] copy verified
+[EBS] jumping to kernel
+qemu-system-x86_64: terminating on signal 15 from pid 11331 (timeout)

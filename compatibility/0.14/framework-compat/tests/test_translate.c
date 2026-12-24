@@ -63,6 +63,9 @@ int main(int argc, char **argv) {
             CHECK(rc == 55, "arm64 loop sums 1..10");
             omw_a64_destroy(cpu);
         }
+        char binds[2048];
+        int undef = omw_dyld_list_undefined(img, n, binds, sizeof(binds));
+        CHECK(undef >= 0, "dyld inspect sum");
         free(img);
     }
     if (fail) { fprintf(stderr, "%d translate checks failed\n", fail); return 1; }

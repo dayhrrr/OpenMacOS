@@ -18,6 +18,7 @@ struct omw_a64_cpu {
     uint64_t pc;
     uint32_t nzcv;
     uint8_t *mem;
+    uint8_t q[32][16];
     uint64_t mem_base;
     int exited;
     int exit_code;
@@ -320,10 +321,30 @@ static int step(omw_a64_cpu *c) {
         int rm = (int)bits(insn, 20, 16);
         int rn = (int)bits(insn, 9, 5);
         int rd = (int)bits(insn, 4, 0);
+        int shift = (int)bits(insn, 23, 22);
+        int amount = (int)bits(insn, 15, 10);
         uint64_t a = rd_reg(c, rn, 0);
         uint64_t b = rd_reg(c, rm, 0);
+        if (!sf) { a &= 0xFFFFFFFFu; b &= 0xFFFFFFFFu; }
+        if (shift == 0) b <<= amount;
+        else if (shift == 1) b >>= amount;
+        else if (shift == 2) b = (uint64_t)((sf ? (int64_t)b : (int32_t)b) >> amount);
+        if (!sf) b &= 0xFFFFFFFFu;
         uint64_t r = op ? a - b : a + b;
         if (S) set_nzcv_add(c, a, b, r, sf, op);
+        wr_reg(c, rd, r, 0, sf);
+        return 0;
+    }
+
+    /* MADD / MSUB */
+    if ((insn & 0x1F000000) == 0x1B000000) {
+        int sf = (int)bits(insn, 31, 31);
+        int rm = (int)bits(insn, 20, 16);
+        int ra = (int)bits(insn, 14, 10);
+        int rn = (int)bits(insn, 9, 5);
+        int rd = (int)bits(insn, 4, 0);
+        int sub = (int)bits(insn, 15, 15);
+        uint64_t r = rd_reg(c, ra, 0) + (sub ? -1 : 1) * rd_reg(c, rn, 0) * rd_reg(c, rm, 0);
         wr_reg(c, rd, r, 0, sf);
         return 0;
     }
@@ -345,7 +366,7 @@ static int step(omw_a64_cpu *c) {
     }
 
     /* LDR/STR unsigned immediate */
-    if ((insn & 0x3B000000) == 0x39000000) {
+    if ((insn & 0x3B000000) == 0x39000000 && (insn & 0x04000000) == 0) {
         int size = (int)bits(insn, 31, 30);
         int opc = (int)bits(insn, 23, 22);
         uint64_t imm = bits(insn, 21, 10);
@@ -375,6 +396,64 @@ static int step(omw_a64_cpu *c) {
             mem_write(c, addr, rd_reg(c, rt, 0), bytes);
             mem_write(c, addr + (uint64_t)bytes, rd_reg(c, rt2, 0), bytes);
         }
+        return 0;
+    }
+
+    /* LDUR / STUR unscaled immediate */
+    if ((insn & 0x3B200C00) == 0x38000000) {
+        int size = (int)bits(insn, 31, 30);
+        int opc = (int)bits(insn, 23, 22);
+        int64_t imm = sign_extend(bits(insn, 20, 12), 9);
+        int rn = (int)bits(insn, 9, 5);
+        int rt = (int)bits(insn, 4, 0);
+        int bytes = 1 << size;
+        uint64_t addr = rd_reg(c, rn, 1) + (uint64_t)imm;
+        if (opc == 0) mem_write(c, addr, rd_reg(c, rt, 0), bytes);
+        else wr_reg(c, rt, mem_read(c, addr, bytes), 0, size == 3 || opc == 2);
+        return 0;
+    }
+
+    /* LDRSW unsigned immediate */
+    if ((insn & 0xFFC00000) == 0xB9800000) {
+        uint64_t imm = bits(insn, 21, 10);
+        int rn = (int)bits(insn, 9, 5);
+        int rt = (int)bits(insn, 4, 0);
+        uint64_t addr = rd_reg(c, rn, 1) + (imm << 2);
+        int32_t v = (int32_t)mem_read(c, addr, 4);
+        wr_reg(c, rt, (uint64_t)(int64_t)v, 0, 1);
+        return 0;
+    }
+
+    /* LDR/STR register offset */
+    if ((insn & 0x3B200C00) == 0x38200800) {
+        int size = (int)bits(insn, 31, 30);
+        int opc = (int)bits(insn, 23, 22);
+        int rm = (int)bits(insn, 20, 16);
+        int option = (int)bits(insn, 15, 13);
+        int S = (int)bits(insn, 12, 12);
+        int rn = (int)bits(insn, 9, 5);
+        int rt = (int)bits(insn, 4, 0);
+        uint64_t idx = rd_reg(c, rm, 0);
+        if (option == 2 || option == 6) idx &= 0xFFFFFFFFu; /* W-form */
+        if (option == 6) idx = (uint64_t)(int64_t)(int32_t)idx;
+        if (S) idx <<= size;
+        uint64_t addr = rd_reg(c, rn, 1) + idx;
+        int bytes = 1 << size;
+        if (opc == 0) mem_write(c, addr, rd_reg(c, rt, 0), bytes);
+        else wr_reg(c, rt, mem_read(c, addr, bytes), 0, size == 3);
+        return 0;
+    }
+
+    /* SIMD/FP 128-bit LDR/STR unsigned immediate */
+    if ((insn & 0xFFC00000) == 0x3DC00000 || (insn & 0xFFC00000) == 0x3D800000) {
+        int load = (insn & 0x00400000) != 0;
+        uint64_t imm = bits(insn, 21, 10);
+        int rn = (int)bits(insn, 9, 5);
+        int rt = (int)bits(insn, 4, 0);
+        uint64_t addr = rd_reg(c, rn, 1) + (imm << 4);
+        if (!mem_ok(c, addr, 16)) return 0;
+        if (load) memcpy(c->q[rt], c->mem + (addr - c->mem_base), 16);
+        else memcpy(c->mem + (addr - c->mem_base), c->q[rt], 16);
         return 0;
     }
 
