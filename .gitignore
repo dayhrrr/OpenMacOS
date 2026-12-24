@@ -20,3 +20,7 @@ compatibility/0.14/hardware/mt7902/src-build/shim-include/IOKit/
 *.o
 *.a
 *.so
+
+# OpenMacOS Liquid Glass desktop UI build tree and fetched UiUi/IPR sources
+desktop-ui/.build/
+desktop-ui/external/

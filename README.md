@@ -14,6 +14,8 @@ It also includes the clean-room macOS framework and symbol audit in [`compatibil
 
 The [checkpoint index](docs/checkpoints.md) links to the runtime updates, source patches, fixtures, test evidence and Acer work. The [compatibility kits](builds/) and [0.13 Chrome and Word tests](compatibility/0.13/) document the VM and its build inputs.
 
+The Liquid Glass desktop shell, OpenMacOS logo assets, and UiUi integration live in [`desktop-ui/`](desktop-ui/README.md). That tree is separate from the Word AppKit runtime fixes, hardware drivers, and compatibility audit.
+
 ## Current application compatibility
 
 The table summarizes developer reports and saved VM results. The [0.11 test report](compatibility/0.11/RESULTS.md) describes the test environment and remaining work.

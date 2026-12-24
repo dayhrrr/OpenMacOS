@@ -1,0 +1,59 @@
+# OpenMacOS Liquid Glass Desktop UI
+
+This directory is the OpenMacOS desktop shell. It is independent of the Word AppKit runtime fixes, MT7902/hardware work, and the Apple compatibility audit.
+
+The shell is built with [UiUi](https://github.com/ktiays/UiUi) (MIT), a UIKit-style C++20 UI framework. UiUi uses [IPR](https://github.com/ktiays/IPR) for the layer tree. Liquid Glass surfaces use UiUi `VisualEffectView`, `GlassEffect`, and `LiquidLensView`.
+
+## What is here
+
+- Official OpenMacOS Liquid Glass logo assets: PNG sizes 16–512 plus 1024, SVG, iconset, and `.icns`
+- Logo placement on the menu bar, Dock, About panel, login screen, and lock screen
+- Global menu bar, Dock with LiquidLens, Finder-style glass window chrome, Control Center, Notification Center, Spotlight, About, login, and lock scenes
+- Linux/PureDarwin host with a software IPR compositor fallback, plus an SDL2 window when a display is available
+- CMake FetchContent of pinned UiUi and IPR commits, with MIT attribution
+
+UiUi's GPU backends currently target Metal, Android Vulkan, WebGPU, and WebGL 2. This host probes for a display and always keeps the software compositor so the desktop can render on PureDarwin, QEMU `llvmpipe`, and x86_64 machines without a working IPR GPU backend.
+
+## Build
+
+Debian/Ubuntu packages:
+
+```sh
+sudo apt-get install -y g++ cmake python3 python3-pil libpng-dev libfreetype-dev libsdl2-dev
+```
+
+```sh
+python3 desktop-ui/scripts/generate_logo_assets.py --root desktop-ui
+bash desktop-ui/scripts/build.sh
+```
+
+Manual configure:
+
+```sh
+cmake -S desktop-ui -B desktop-ui/.build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++
+cmake --build desktop-ui/.build -j
+ctest --test-dir desktop-ui/.build --output-on-failure
+desktop-ui/.build/openmacos-desktop --headless --scene desktop --screenshot /tmp/openmacos-desktop.png
+```
+
+Interactive preview, when a display is available:
+
+```sh
+desktop-ui/.build/openmacos-desktop
+```
+
+## Branding map
+
+| Surface | Asset |
+| --- | --- |
+| Menu bar system button | `assets/logo/png/openmacos-32.png` / 256 source |
+| Dock launcher and About badge | `assets/logo/png/openmacos-256.png` |
+| About OpenMacOS | `assets/logo/png/openmacos-256.png` |
+| Login, boot, and lock screens | `assets/logo/png/openmacos-256.png` |
+| App icon / iconset | `assets/logo/icns/OpenMacOS.icns` |
+
+See `assets/manifest.json` for the full asset list.
+
+## License
+
+OpenMacOS desktop UI code in this directory is part of the OpenMacOS project. UiUi and IPR remain under the MIT License; see `THIRD_PARTY_NOTICES.md`.
