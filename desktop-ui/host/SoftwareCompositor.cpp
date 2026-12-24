@@ -1,7 +1,5 @@
 #include "host/SoftwareCompositor.h"
 
-#include "Scene/BackdropLayer.h"
-#include "Scene/BlurFilter.h"
 #include "Scene/GradientLayer.h"
 #include "Scene/ImageContent.h"
 
@@ -11,16 +9,10 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <vector>
 
 namespace openmacos {
 namespace {
-
-struct RectI {
-    int x = 0;
-    int y = 0;
-    int w = 0;
-    int h = 0;
-};
 
 uint8_t clampByte(double value) {
     return static_cast<uint8_t>(std::lround(std::clamp(value, 0.0, 255.0)));
@@ -90,6 +82,26 @@ void fillRounded(
     }
 }
 
+void sampleBilinear(const std::vector<uint8_t> &src, int srcW, int srcH, double u, double v, double out[4]) {
+    const double x = std::clamp(u * (srcW - 1), 0.0, static_cast<double>(srcW - 1));
+    const double y = std::clamp(v * (srcH - 1), 0.0, static_cast<double>(srcH - 1));
+    const int x0 = static_cast<int>(std::floor(x));
+    const int y0 = static_cast<int>(std::floor(y));
+    const int x1 = std::min(srcW - 1, x0 + 1);
+    const int y1 = std::min(srcH - 1, y0 + 1);
+    const double tx = x - x0;
+    const double ty = y - y0;
+    const uint8_t *p00 = &src[(static_cast<size_t>(y0) * srcW + x0) * 4];
+    const uint8_t *p10 = &src[(static_cast<size_t>(y0) * srcW + x1) * 4];
+    const uint8_t *p01 = &src[(static_cast<size_t>(y1) * srcW + x0) * 4];
+    const uint8_t *p11 = &src[(static_cast<size_t>(y1) * srcW + x1) * 4];
+    for (int c = 0; c < 4; ++c) {
+        const double a = p00[c] + (p10[c] - p00[c]) * tx;
+        const double b = p01[c] + (p11[c] - p01[c]) * tx;
+        out[c] = a + (b - a) * ty;
+    }
+}
+
 void blitImage(
     Framebuffer &fb,
     double x,
@@ -110,55 +122,79 @@ void blitImage(
     const int maxX = std::min(fb.width, static_cast<int>(std::ceil(x + w)));
     const int maxY = std::min(fb.height, static_cast<int>(std::ceil(y + h)));
     for (int py = minY; py < maxY; ++py) {
-        const double v = ((py + 0.5) - y) / h;
-        const int sy = std::clamp(static_cast<int>(v * srcH), 0, srcH - 1);
+        const double v = h > 1 ? ((py + 0.5) - y) / h : 0;
         for (int px = minX; px < maxX; ++px) {
-            const double coverage = roundedCoverage(px + 0.5, py + 0.5, x, y, w, h, radius);
+            const double coverage = radius > 0.5 ? roundedCoverage(px + 0.5, py + 0.5, x, y, w, h, radius) : 1.0;
             if (coverage <= 0) {
                 continue;
             }
-            const double u = ((px + 0.5) - x) / w;
-            const int sx = std::clamp(static_cast<int>(u * srcW), 0, srcW - 1);
-            const uint8_t *sp = &src[(static_cast<size_t>(sy) * srcW + sx) * 4];
-            const double a = (sp[3] / 255.0) * opacity * coverage;
+            const double u = w > 1 ? ((px + 0.5) - x) / w : 0;
+            double sample[4];
+            sampleBilinear(src, srcW, srcH, u, v, sample);
+            const double a = (sample[3] / 255.0) * opacity * coverage;
             if (a <= 0) {
                 continue;
             }
-            // Source is premultiplied BGRA.
             uint8_t *dst = &fb.bgra[(static_cast<size_t>(py) * fb.width + px) * 4];
             const double inv = 1.0 - a;
-            dst[0] = clampByte(sp[0] * opacity * coverage + dst[0] * inv);
-            dst[1] = clampByte(sp[1] * opacity * coverage + dst[1] * inv);
-            dst[2] = clampByte(sp[2] * opacity * coverage + dst[2] * inv);
-            dst[3] = clampByte(sp[3] * opacity * coverage + dst[3] * inv);
+            dst[0] = clampByte(sample[0] * opacity * coverage + dst[0] * inv);
+            dst[1] = clampByte(sample[1] * opacity * coverage + dst[1] * inv);
+            dst[2] = clampByte(sample[2] * opacity * coverage + dst[2] * inv);
+            dst[3] = clampByte(sample[3] * opacity * coverage + dst[3] * inv);
         }
     }
 }
 
-void boxBlur(Framebuffer &fb, int radius) {
-    if (radius <= 0) {
+void blurRegion(Framebuffer &fb, int x, int y, int w, int h, int radius) {
+    if (radius <= 0 || w <= 0 || h <= 0) {
         return;
     }
-    Framebuffer tmp = fb;
-    const int w = fb.width;
-    const int h = fb.height;
-    for (int y = 0; y < h; ++y) {
-        for (int x = 0; x < w; ++x) {
+    const int x0 = std::max(0, x);
+    const int y0 = std::max(0, y);
+    const int x1 = std::min(fb.width, x + w);
+    const int y1 = std::min(fb.height, y + h);
+    if (x1 <= x0 || y1 <= y0) {
+        return;
+    }
+    std::vector<uint8_t> tmp = fb.bgra;
+    auto at = [&](int px, int py) -> uint8_t * {
+        px = std::clamp(px, 0, fb.width - 1);
+        py = std::clamp(py, 0, fb.height - 1);
+        return &tmp[(static_cast<size_t>(py) * fb.width + px) * 4];
+    };
+    for (int py = y0; py < y1; ++py) {
+        for (int px = x0; px < x1; ++px) {
+            int sum[4] = {0, 0, 0, 0};
+            int count = 0;
+            for (int ox = -radius; ox <= radius; ++ox) {
+                const uint8_t *p = at(px + ox, py);
+                sum[0] += p[0];
+                sum[1] += p[1];
+                sum[2] += p[2];
+                sum[3] += p[3];
+                ++count;
+            }
+            uint8_t *d = &fb.bgra[(static_cast<size_t>(py) * fb.width + px) * 4];
+            d[0] = static_cast<uint8_t>(sum[0] / count);
+            d[1] = static_cast<uint8_t>(sum[1] / count);
+            d[2] = static_cast<uint8_t>(sum[2] / count);
+            d[3] = static_cast<uint8_t>(sum[3] / count);
+        }
+    }
+    tmp = fb.bgra;
+    for (int py = y0; py < y1; ++py) {
+        for (int px = x0; px < x1; ++px) {
             int sum[4] = {0, 0, 0, 0};
             int count = 0;
             for (int oy = -radius; oy <= radius; ++oy) {
-                const int yy = std::clamp(y + oy, 0, h - 1);
-                for (int ox = -radius; ox <= radius; ++ox) {
-                    const int xx = std::clamp(x + ox, 0, w - 1);
-                    const uint8_t *p = &tmp.bgra[(static_cast<size_t>(yy) * w + xx) * 4];
-                    sum[0] += p[0];
-                    sum[1] += p[1];
-                    sum[2] += p[2];
-                    sum[3] += p[3];
-                    ++count;
-                }
+                const uint8_t *p = at(px, py + oy);
+                sum[0] += p[0];
+                sum[1] += p[1];
+                sum[2] += p[2];
+                sum[3] += p[3];
+                ++count;
             }
-            uint8_t *d = &fb.bgra[(static_cast<size_t>(y) * w + x) * 4];
+            uint8_t *d = &fb.bgra[(static_cast<size_t>(py) * fb.width + px) * 4];
             d[0] = static_cast<uint8_t>(sum[0] / count);
             d[1] = static_cast<uint8_t>(sum[1] / count);
             d[2] = static_cast<uint8_t>(sum[2] / count);
@@ -167,9 +203,22 @@ void boxBlur(Framebuffer &fb, int radius) {
     }
 }
 
-void applyBackdrop(Framebuffer &fb, double x, double y, double w, double h, double radius, double opacity) {
-    Framebuffer captured = fb;
-    boxBlur(captured, 8);
+void drawShadow(Framebuffer &fb, double x, double y, double w, double h, double radius, double opacity) {
+    const double spread = 18;
+    fillRounded(fb, x - 2, y + 8, w + 4, h + 4, radius + 4, ipr::Color{0, 0, 0, 0.28f}, opacity);
+    (void)spread;
+}
+
+void applyGlass(Framebuffer &fb, double x, double y, double w, double h, double radius, double opacity) {
+    const int pad = 16;
+    blurRegion(
+        fb,
+        static_cast<int>(std::floor(x)) - pad,
+        static_cast<int>(std::floor(y)) - pad,
+        static_cast<int>(std::ceil(w)) + pad * 2,
+        static_cast<int>(std::ceil(h)) + pad * 2,
+        10
+    );
     const int minX = std::max(0, static_cast<int>(std::floor(x)));
     const int minY = std::max(0, static_cast<int>(std::floor(y)));
     const int maxX = std::min(fb.width, static_cast<int>(std::ceil(x + w)));
@@ -180,19 +229,19 @@ void applyBackdrop(Framebuffer &fb, double x, double y, double w, double h, doub
             if (coverage <= 0) {
                 continue;
             }
-            const uint8_t *src = &captured.bgra[(static_cast<size_t>(py) * fb.width + px) * 4];
             uint8_t *dst = &fb.bgra[(static_cast<size_t>(py) * fb.width + px) * 4];
-            const double inv = 1.0 - coverage;
-            dst[0] = clampByte(src[0] * coverage + dst[0] * inv);
-            dst[1] = clampByte(src[1] * coverage + dst[1] * inv);
-            dst[2] = clampByte(src[2] * coverage + dst[2] * inv);
-            dst[3] = 255;
-            // Glass tint
-            blendPixel(dst, 0.86, 0.92, 0.98, 0.18 * coverage);
-            // Specular rim
-            const double edge = 1.0 - roundedCoverage(px + 0.5, py + 0.5, x + 1.2, y + 1.2, w - 2.4, h - 2.4, std::max(0.0, radius - 1.2));
-            if (edge > 0) {
-                blendPixel(dst, 1, 1, 1, 0.22 * edge * coverage);
+            // Frosted lift without a hard rectangular rim.
+            blendPixel(dst, 0.94, 0.97, 1.0, 0.16 * coverage);
+            const double top = std::clamp(1.0 - ((py + 0.5) - y) / std::max(16.0, h * 0.18), 0.0, 1.0);
+            if (top > 0) {
+                blendPixel(dst, 1, 1, 1, 0.10 * top * coverage);
+            }
+            const double inner = roundedCoverage(
+                px + 0.5, py + 0.5, x + 1.4, y + 1.4, w - 2.8, h - 2.8, std::max(0.0, radius - 1.4)
+            );
+            const double rim = std::clamp(coverage - inner, 0.0, 1.0);
+            if (rim > 0) {
+                blendPixel(dst, 1, 1, 1, 0.18 * rim * coverage);
             }
         }
     }
@@ -242,9 +291,42 @@ struct World {
     double y = 0;
 };
 
-void compositeLayer(Framebuffer &fb, const ipr::Layer &layer, World parent, double opacity, double scale, bool isRoot);
+struct Clip {
+    bool enabled = false;
+    double x = 0;
+    double y = 0;
+    double w = 0;
+    double h = 0;
+    double radius = 0;
+};
 
-void compositeLayer(Framebuffer &fb, const ipr::Layer &layer, World parent, double opacity, double scale, bool isRoot) {
+void compositeLayer(
+    Framebuffer &fb,
+    const ipr::Layer &layer,
+    World parent,
+    double opacity,
+    double scale,
+    bool isRoot,
+    Clip clip
+);
+
+bool looksLikeGlass(const ipr::Layer &layer) {
+    const auto bg = layer.backgroundColor();
+    const auto size = layer.bounds().size;
+    const bool panel = layer.cornerRadius() >= 10 && size.width > 48 && size.height > 28;
+    const bool menuBar = size.width > 400 && size.height <= 36 && size.height >= 20;
+    return (panel || menuBar) && bg.alpha > 0.08 && bg.alpha < 0.72;
+}
+
+void compositeLayer(
+    Framebuffer &fb,
+    const ipr::Layer &layer,
+    World parent,
+    double opacity,
+    double scale,
+    bool isRoot,
+    Clip clip
+) {
     if ((!isRoot && !layer.compositesInParent()) || layer.opacity() <= 0) {
         return;
     }
@@ -254,16 +336,28 @@ void compositeLayer(Framebuffer &fb, const ipr::Layer &layer, World parent, doub
     const auto anchor = layer.anchorPoint();
     const double w = bounds.size.width * scale;
     const double h = bounds.size.height * scale;
-    // UiUi's scene root uses a top-left origin. Child layers use the Core Animation
-    // convention: position is the anchor point in the superlayer.
     const double originX = isRoot ? 0.0 : (position.x - bounds.size.width * anchor.x);
     const double originY = isRoot ? 0.0 : (position.y - bounds.size.height * anchor.y);
     const double x = parent.x + (originX - bounds.origin.x) * scale;
     const double y = parent.y + (originY - bounds.origin.y) * scale;
     const double radius = layer.cornerRadius() * scale;
 
-    if (layer.capturesBackdrop()) {
-        applyBackdrop(fb, x, y, w, h, radius, layerOpacity);
+    if (clip.enabled) {
+        const double cx = x + w * 0.5;
+        const double cy = y + h * 0.5;
+        if (roundedCoverage(cx, cy, clip.x, clip.y, clip.w, clip.h, clip.radius) <= 0 &&
+            (x + w < clip.x || y + h < clip.y || x > clip.x + clip.w || y > clip.y + clip.h)) {
+            return;
+        }
+    }
+
+    if (layer.shadowOpacity() > 0.01f && w > 8 && h > 8) {
+        drawShadow(fb, x, y, w, h, radius, layerOpacity * layer.shadowOpacity());
+    }
+
+    const bool glass = looksLikeGlass(layer) || layer.capturesBackdrop();
+    if (glass && w > 4 && h > 4) {
+        applyGlass(fb, x, y, w, h, std::max(radius, 8.0), layerOpacity);
     }
 
     const auto bg = layer.backgroundColor();
@@ -287,20 +381,18 @@ void compositeLayer(Framebuffer &fb, const ipr::Layer &layer, World parent, doub
         }
     }
 
-    for (const auto &filter : layer.filters()) {
-        if (std::dynamic_pointer_cast<ipr::BlurFilter>(filter)) {
-            applyBackdrop(fb, x, y, w, h, radius, layerOpacity * 0.85);
-        }
-    }
-
     World child{parent.x + originX * scale, parent.y + originY * scale};
-    // Sublayer coordinates are in the layer's bounds space, whose origin is bounds.origin.
     child.x -= bounds.origin.x * scale;
     child.y -= bounds.origin.y * scale;
 
+    Clip childClip = clip;
+    if (layer.clipToBounds() && w > 40 && h > 40) {
+        childClip = Clip{true, x, y, w, h, radius};
+    }
+
     layer.forEachRenderedSublayer([&](const std::shared_ptr<ipr::Layer> &sublayer) {
         if (sublayer) {
-            compositeLayer(fb, *sublayer, child, layerOpacity, scale, false);
+            compositeLayer(fb, *sublayer, child, layerOpacity, scale, false, childClip);
         }
     });
 }
@@ -315,7 +407,7 @@ Framebuffer SoftwareCompositor::render(const std::shared_ptr<ipr::Layer> &root, 
     if (!root) {
         return fb;
     }
-    compositeLayer(fb, *root, World{0, 0}, 1.0, scale, true);
+    compositeLayer(fb, *root, World{0, 0}, 1.0, scale, true, Clip{});
     return fb;
 }
 

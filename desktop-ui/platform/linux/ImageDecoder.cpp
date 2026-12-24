@@ -68,6 +68,14 @@ std::shared_ptr<const ipr::ImageSource> decodeImage(std::span<const uint8_t> dat
         return nullptr;
     }
     const bool opaque = (image.format & PNG_FORMAT_FLAG_ALPHA) == 0;
+    if (!opaque) {
+        for (size_t i = 0; i < pixels.size(); i += 4) {
+            const uint8_t a = pixels[i + 3];
+            pixels[i + 0] = static_cast<uint8_t>((pixels[i + 0] * a + 127) / 255);
+            pixels[i + 1] = static_cast<uint8_t>((pixels[i + 1] * a + 127) / 255);
+            pixels[i + 2] = static_cast<uint8_t>((pixels[i + 2] * a + 127) / 255);
+        }
+    }
     auto source = std::make_shared<BitmapSource>(image.width, image.height, std::move(pixels), opaque);
     png_image_free(&image);
     return source;

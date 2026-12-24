@@ -39,6 +39,7 @@ openmacos::ShellScene parseScene(const std::string &name) {
     if (name == "about") return openmacos::ShellScene::About;
     if (name == "control") return openmacos::ShellScene::ControlCenter;
     if (name == "spotlight") return openmacos::ShellScene::Spotlight;
+    if (name == "notifications") return openmacos::ShellScene::Notifications;
     if (name == "lock") return openmacos::ShellScene::Lock;
     return openmacos::ShellScene::Desktop;
 }
@@ -81,7 +82,13 @@ int main(int argc, char **argv) {
     }
     shell.resize(width, height);
     shell.showScene(parseScene(sceneName));
-    for (int i = 0; i < 8; ++i) {
+    if (sceneName == "desktop") {
+        shell.hover(547, 845);
+        for (int i = 0; i < 20; ++i) {
+            shell.update(nowSeconds());
+        }
+    }
+    for (int i = 0; i < 12; ++i) {
         shell.update(nowSeconds());
     }
 
@@ -132,6 +139,7 @@ int main(int argc, char **argv) {
                 hover.location = {static_cast<double>(event.motion.x), static_cast<double>(event.motion.y)};
                 hover.timestamp = nowSeconds();
                 shell.windowScene()->dispatchHover(hover);
+                shell.hover(hover.location.x, hover.location.y);
             } else if (event.type == SDL_MOUSEBUTTONDOWN || event.type == SDL_MOUSEBUTTONUP) {
                 mouseDown = event.type == SDL_MOUSEBUTTONDOWN;
                 uiui::TouchesFrame frame;

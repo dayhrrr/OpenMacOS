@@ -17,7 +17,7 @@
 
 namespace openmacos {
 
-enum class ShellScene { Login, Desktop, About, ControlCenter, Spotlight, Lock };
+enum class ShellScene { Login, Desktop, About, ControlCenter, Spotlight, Notifications, Lock };
 
 class DesktopShell {
 public:
@@ -25,6 +25,7 @@ public:
 
     void resize(double width, double height);
     void update(double timestamp);
+    void hover(double x, double y);
     void showScene(ShellScene scene);
     ShellScene scene() const { return sceneMode_; }
 
@@ -35,9 +36,12 @@ public:
     const std::string &assetRoot() const { return assetRoot_; }
 
 private:
-    std::shared_ptr<uiui::Label> makeLabel(const std::string &text, double size, uiui::Color color);
+    std::shared_ptr<uiui::Label> makeLabel(const std::string &text, double size, uiui::Color color, bool bold = false);
     std::shared_ptr<uiui::Button> makeButton(const std::string &title, std::function<void()> action, bool filled = false);
     std::shared_ptr<uiui::VisualEffectView> makeGlass(double radius);
+    std::shared_ptr<uiui::ImageView> makeIcon(const std::string &name);
+    std::shared_ptr<const uiui::Image> loadImage(const std::string &relative);
+    void stylePanel(const std::shared_ptr<uiui::View> &view, double radius);
     void build();
     void layout();
     void applySceneVisibility();
@@ -55,18 +59,27 @@ private:
     std::shared_ptr<uiui::ImageView> wallpaper_;
     std::shared_ptr<uiui::VisualEffectView> menuBar_;
     std::shared_ptr<uiui::ImageView> menuLogo_;
-    std::shared_ptr<uiui::Button> menuButton_;
+    std::shared_ptr<uiui::Label> menuTitle_;
     std::vector<std::shared_ptr<uiui::Label>> menuItems_;
     std::shared_ptr<uiui::Label> clockLabel_;
     std::shared_ptr<uiui::Button> controlButton_;
     std::shared_ptr<uiui::Button> wifiButton_;
     std::shared_ptr<uiui::Button> volumeButton_;
     std::shared_ptr<uiui::Button> batteryButton_;
+    std::shared_ptr<uiui::Button> spotlightButton_;
+    std::shared_ptr<uiui::Button> notifyButton_;
+    int hoveredDockIndex_ = -1;
+
+    std::shared_ptr<uiui::View> desktopIconDisk_;
+    std::shared_ptr<uiui::View> desktopIconDocs_;
 
     std::shared_ptr<uiui::VisualEffectView> dock_;
     std::shared_ptr<uiui::LiquidLensView> dockLens_;
-    std::vector<std::shared_ptr<uiui::View>> dockIcons_;
+    std::vector<std::shared_ptr<uiui::ImageView>> dockIcons_;
     std::shared_ptr<uiui::ImageView> dockLogo_;
+    std::shared_ptr<uiui::View> dockSeparator_;
+    std::shared_ptr<uiui::ImageView> dockTrash_;
+    std::vector<std::shared_ptr<uiui::View>> dockDots_;
 
     std::shared_ptr<uiui::VisualEffectView> finderWindow_;
     std::shared_ptr<uiui::VisualEffectView> aboutPanel_;
