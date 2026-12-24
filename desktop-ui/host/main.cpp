@@ -1,4 +1,5 @@
 #include "host/SoftwareCompositor.h"
+#include "host/UiUiRenderer.h"
 #include "shell/DesktopShell.h"
 
 #include <SDL.h>
@@ -76,6 +77,13 @@ int main(int argc, char **argv) {
         }
     }
 
+    openmacos::UiUiRenderer uiuiRenderer;
+    std::string rendererError;
+    if (!uiuiRenderer.initialize(&rendererError)) {
+        std::cerr << "UiUi renderer failed: " << rendererError << "\n";
+        return 1;
+    }
+
     openmacos::DesktopShell shell(findAssetRoot(argv[0]));
     if (!shell.loadLogo()) {
         std::cerr << "warning: OpenMacOS logo failed to load from " << shell.assetRoot() << "\n";
@@ -97,7 +105,7 @@ int main(int argc, char **argv) {
         tick();
     }
 
-    auto framebuffer = openmacos::SoftwareCompositor::render(shell.rootLayer(), width, height, 1.0);
+    auto framebuffer = uiuiRenderer.render(shell.rootLayer(), width, height, 1.0);
     if (!screenshot.empty()) {
         if (!openmacos::SoftwareCompositor::writePNG(framebuffer, screenshot)) {
             std::cerr << "failed to write " << screenshot << "\n";
@@ -160,7 +168,7 @@ int main(int argc, char **argv) {
             }
         }
         shell.update(nowSeconds());
-        framebuffer = openmacos::SoftwareCompositor::render(shell.rootLayer(), width, height, 1.0);
+        framebuffer = uiuiRenderer.render(shell.rootLayer(), width, height, 1.0);
         std::vector<uint8_t> argb(framebuffer.bgra.size());
         for (size_t i = 0; i < framebuffer.bgra.size(); i += 4) {
             argb[i + 0] = framebuffer.bgra[i + 3];

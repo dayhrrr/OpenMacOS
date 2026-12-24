@@ -10,17 +10,17 @@ The shell is built with [UiUi](https://github.com/ktiays/UiUi) (MIT), a UIKit-st
 - Logo placement on the menu bar, Dock, About panel, login screen, and lock screen
 - Original OpenMacOS desktop layout from the GitHub VM screenshots: salmon wallpaper, light menu bar, classic Finder window, and original-style Dock icons, with Liquid Glass added to the chrome
 - Dock with LiquidLens, Control Center, Notification Center, Spotlight, About, login, and lock scenes
-- Linux/PureDarwin host with a software IPR compositor fallback, plus an SDL2 window when a display is available
+- Linux host that renders the UiUi scene with IPR's WebGPU backend, plus an SDL2 window when a display is available
 - CMake FetchContent of pinned UiUi and IPR commits, with MIT attribution
 
-UiUi's GPU backends currently target Metal, Android Vulkan, WebGPU, and WebGL 2. This host probes for a display and always keeps the software compositor so the desktop can render on PureDarwin, QEMU `llvmpipe`, and x86_64 machines without a working IPR GPU backend.
+The desktop is drawn by the UiUi renderer: IPR builds the frame from the UiUi layer tree, and the WebGPU backend executes Liquid Glass, Liquid Lens, blur, and portals. On Linux that backend runs through Dawn and Vulkan, including Mesa lavapipe when no GPU is present.
 
 ## Build
 
 Debian/Ubuntu packages:
 
 ```sh
-sudo apt-get install -y g++ cmake python3 python3-pil libpng-dev libfreetype-dev libsdl2-dev
+sudo apt-get install -y g++ cmake python3 python3-pil libpng-dev libfreetype-dev libsdl2-dev libvulkan1 mesa-vulkan-drivers
 ```
 
 ```sh
