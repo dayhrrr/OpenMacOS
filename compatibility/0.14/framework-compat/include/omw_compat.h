@@ -388,6 +388,32 @@ int omw_notify_post(const char *title, const char *body);
 int omw_notify_count(void);
 const char *omw_notify_title_at(int index);
 
+/* ---------- Local stores for offline frameworks ---------- */
+int omw_account_add(const char *username, const char *type);
+int omw_account_count(void);
+const char *omw_account_username_at(int i);
+int omw_contact_add(const char *given, const char *family);
+int omw_contact_count(void);
+const char *omw_contact_name_at(int i);
+int omw_health_add_sample(const char *type, double value);
+int omw_health_count(void);
+int omw_home_add_accessory(const char *name);
+int omw_home_count(void);
+int omw_pass_add(const char *serial, const char *desc);
+int omw_pass_count(void);
+int omw_cloudkit_available(void);
+int omw_pushkit_available(void);
+int omw_storekit_available(void);
+int omw_networkext_status(char *out, size_t cap);
+int omw_social_compose(const char *service, const char *text);
+int omw_shazam_available(void);
+int omw_musickit_available(void);
+int omw_translation_available(void);
+int omw_fileprovider_list(const char *path, char *out, size_t cap);
+int omw_multipeer_available(void);
+int omw_replaykit_available(void);
+int omw_screencapture_allowed(void);
+
 #ifdef __cplusplus
 }
 #endif

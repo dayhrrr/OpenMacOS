@@ -39,6 +39,9 @@ This tree implements real local behaviour for high-impact APIs and an ARM64 Mach
 Verified on this host:
 - ARM64 `main` returning 42 runs and exits 42
 - ARM64 `hello` writes `hello arm64` through Darwin `svc #0x80`
+- ARM64 `-O0` loop summing 1..10 returns 55
+
+All 74 missing-framework stubs from the 0.14 audit now compile as x86_64 Darwin dylibs against the PureDarwin SDK. Local stores cover Accounts, Contacts, HealthKit, HomeKit, and PassKit. Apple online services report unavailable.
 
 This is a translator/runtime for ARM64 Darwin binaries. Full Apple Silicon apps still need a larger instruction set, dyld binding, and the x86_64 framework stack.
 

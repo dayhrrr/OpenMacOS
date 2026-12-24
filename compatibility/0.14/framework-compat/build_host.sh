@@ -49,8 +49,19 @@ msg:
 EOF
 clang-19 -target arm64-apple-macos26.5 -c build/a64/ret42.c -o build/a64/ret42.o
 clang-19 -target arm64-apple-macos26.5 -c build/a64/hello.s -o build/a64/hello.o
+cat > build/a64/sum.c <<'EOF'
+int main(void) { int s = 0; for (int i = 1; i <= 10; i++) s += i; return s; }
+EOF
+clang-19 -target arm64-apple-macos26.5 -O0 -c build/a64/sum.c -o build/a64/sum.o
 ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main -o build/a64/ret42 build/a64/ret42.o
 ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main -o build/a64/hello build/a64/hello.o
+ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main -o build/a64/sum build/a64/sum.o
 ./build/host/test_translate build/a64/ret42 build/a64/hello
 ./build/host/omw-run build/a64/hello
+set +e
+./build/host/omw-run build/a64/sum | tee /tmp/omw-sum.out
+sum_rc=${PIPESTATUS[0]}
+set -e
+grep -q 'exit=55' /tmp/omw-sum.out
+[[ "$sum_rc" -eq 55 ]]
 echo "host tests ok"

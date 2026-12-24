@@ -103,6 +103,10 @@ compile_objc darwin/MoreFrameworks.m "$OBJ/MoreFrameworks.o"
 link_dylib "$OUT/libOMW_MoreFrameworks.dylib" /usr/lib/libOMW_MoreFrameworks.dylib \
   "$OBJ/MoreFrameworks.o" "${ENGINE_OBJS[@]}" "$SDK/usr/lib/libobjc.A.dylib" "$SDK/usr/lib/libFoundation.dylib"
 
+compile_objc darwin/RemainingFrameworks.m "$OBJ/RemainingFrameworks.o"
+link_dylib "$OUT/libOMW_RemainingFrameworks.dylib" /usr/lib/libOMW_RemainingFrameworks.dylib \
+  "$OBJ/RemainingFrameworks.o" "${ENGINE_OBJS[@]}" "$SDK/usr/lib/libobjc.A.dylib" "$SDK/usr/lib/libFoundation.dylib"
+
 echo "darwin builds:"
 ls -l "$OUT"
 for b in "$OUT"/*; do

@@ -286,6 +286,18 @@ int main(void) {
     CHECK(omw_bgtask_begin("refresh", &tok) == 0 && omw_bgtask_end(tok) == 0, "bgtask");
     CHECK(omw_notify_post("Hi", "Body") == 0 && omw_notify_count() >= 1, "notify");
 
+    CHECK(omw_account_add("ada", "local") == 0 && omw_account_count() >= 1, "accounts");
+    CHECK(omw_contact_add("Alan", "Turing") == 0 && strstr(omw_contact_name_at(0), "Turing"), "contacts");
+    CHECK(omw_health_add_sample("HKQuantityTypeIdentifierStepCount", 1200) == 0 && omw_health_count() >= 1, "health");
+    CHECK(omw_home_add_accessory("Lamp") == 0 && omw_home_count() >= 1, "home");
+    CHECK(omw_pass_add("ABC", "Ticket") == 0 && omw_pass_count() >= 1, "passes");
+    CHECK(omw_cloudkit_available() == 0 && omw_pushkit_available() == 0, "apple services offline");
+    char nestat[64];
+    CHECK(omw_networkext_status(nestat, sizeof(nestat)) == 0 && strstr(nestat, "satisfied="), "ne status");
+    CHECK(omw_social_compose("local", "hello") == 0, "social compose");
+    char fp[64];
+    CHECK(omw_fileprovider_list("/tmp", fp, sizeof(fp)) == 0 && strstr(fp, "local:"), "fileprovider");
+
     printf("%d passed, %d failed\n", g_pass, g_fail);
     return g_fail ? 1 : 0;
 }

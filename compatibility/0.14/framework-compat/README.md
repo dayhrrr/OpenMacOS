@@ -34,7 +34,9 @@ Portable C engines (`src/`) cover:
 - CoreGraphics bitmap contexts and PDF page rendering
 - HTML parsing, NaturalLanguage, DataDetection, QuickLook thumbnails, ColorSync ICC
 - CoreMotion/CoreTelephony honest hardware status, notifications, GameplayKit RNG
+- Local stores for Accounts, Contacts, HealthKit, HomeKit, PassKit, Social, FileProvider
 - ARM64 Mach-O loading, AArch64 interpretation, and x86_64 translation (`translate/`)
+- `build_missing_frameworks.sh` compiles all 74 audit stubs as Darwin dylibs
 
 Darwin Objective-C wrappers live in `darwin/` and compile to Mach-O dylibs against a
 PureDarwin sysroot.

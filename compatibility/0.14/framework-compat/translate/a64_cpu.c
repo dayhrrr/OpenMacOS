@@ -64,11 +64,49 @@ static void mem_write(omw_a64_cpu *c, uint64_t addr, uint64_t v, int bytes) {
     memcpy(c->mem + (addr - c->mem_base), &v, (size_t)bytes);
 }
 
-static void set_nz(omw_a64_cpu *c, uint64_t v, int sf) {
-    if (!sf) v &= 0xFFFFFFFFu;
+static void set_nzcv_add(omw_a64_cpu *c, uint64_t a, uint64_t b, uint64_t r, int sf, int sub) {
+    if (!sf) { a &= 0xFFFFFFFFu; b &= 0xFFFFFFFFu; r &= 0xFFFFFFFFu; }
     c->nzcv = 0;
-    if (sf ? (int64_t)v < 0 : (int32_t)v < 0) c->nzcv |= 8;
-    if (v == 0) c->nzcv |= 4;
+    if (sf ? (int64_t)r < 0 : (int32_t)r < 0) c->nzcv |= 8;
+    if (r == 0) c->nzcv |= 4;
+    if (sub) {
+        if (a >= b) c->nzcv |= 2; /* C = no borrow */
+        int sa = sf ? ((int64_t)a < 0) : ((int32_t)a < 0);
+        int sb = sf ? ((int64_t)b < 0) : ((int32_t)b < 0);
+        int sr = sf ? ((int64_t)r < 0) : ((int32_t)r < 0);
+        if (sa != sb && sa != sr) c->nzcv |= 1;
+    } else {
+        if (r < a) c->nzcv |= 2;
+        int sa = sf ? ((int64_t)a < 0) : ((int32_t)a < 0);
+        int sb = sf ? ((int64_t)b < 0) : ((int32_t)b < 0);
+        int sr = sf ? ((int64_t)r < 0) : ((int32_t)r < 0);
+        if (sa == sb && sa != sr) c->nzcv |= 1;
+    }
+}
+
+static void set_nz(omw_a64_cpu *c, uint64_t v, int sf) {
+    set_nzcv_add(c, v, 0, v, sf, 0);
+}
+
+static int cond_holds(uint32_t nzcv, int cond) {
+    int n = (nzcv >> 3) & 1, z = (nzcv >> 2) & 1, C = (nzcv >> 1) & 1, v = nzcv & 1;
+    switch (cond) {
+    case 0: return z;
+    case 1: return !z;
+    case 2: return C;
+    case 3: return !C;
+    case 4: return n;
+    case 5: return !n;
+    case 6: return v;
+    case 7: return !v;
+    case 8: return C && !z;
+    case 9: return !C || z;
+    case 10: return n == v;
+    case 11: return n != v;
+    case 12: return !z && n == v;
+    case 13: return z || n != v;
+    default: return 1;
+    }
 }
 
 typedef struct {
@@ -131,6 +169,14 @@ static int handle_svc(omw_a64_cpu *c) {
         c->exited = 1;
         c->exit_code = (int)c->x[0];
         return 1;
+    }
+    if (nr == 3) { /* read: stdin only */
+        c->x[0] = 0;
+        return 0;
+    }
+    if (nr == 5 || nr == 6) { /* open/close: report failure honestly */
+        c->x[0] = (uint64_t)-1;
+        return 0;
     }
     if (nr == 4) { /* write */
         int fd = (int)c->x[0];
@@ -203,18 +249,7 @@ static int step(omw_a64_cpu *c) {
     if ((insn & 0xFF000010) == 0x54000000) {
         int64_t imm = sign_extend(bits(insn, 23, 5), 19) << 2;
         int cond = (int)bits(insn, 3, 0);
-        int n = (c->nzcv >> 3) & 1, z = (c->nzcv >> 2) & 1;
-        int take = 0;
-        switch (cond) {
-        case 0: take = z; break;
-        case 1: take = !z; break;
-        case 10: take = n == 0; break; /* GE simplified */
-        case 11: take = n; break;
-        case 12: take = !z && 1; break;
-        case 13: take = z || n; break;
-        default: take = 0; break;
-        }
-        if (take) c->pc = pc + (uint64_t)imm;
+        if (cond_holds(c->nzcv, cond)) c->pc = pc + (uint64_t)imm;
         return 0;
     }
 
@@ -272,7 +307,7 @@ static int step(omw_a64_cpu *c) {
         int rd = (int)bits(insn, 4, 0);
         uint64_t a = rd_reg(c, rn, 1);
         uint64_t r = op ? a - imm : a + imm;
-        if (S) set_nz(c, r, sf);
+        if (S) set_nzcv_add(c, a, imm, r, sf, op);
         wr_reg(c, rd, r, !S, sf);
         return 0;
     }
@@ -288,7 +323,7 @@ static int step(omw_a64_cpu *c) {
         uint64_t a = rd_reg(c, rn, 0);
         uint64_t b = rd_reg(c, rm, 0);
         uint64_t r = op ? a - b : a + b;
-        if (S) set_nz(c, r, sf);
+        if (S) set_nzcv_add(c, a, b, r, sf, op);
         wr_reg(c, rd, r, 0, sf);
         return 0;
     }

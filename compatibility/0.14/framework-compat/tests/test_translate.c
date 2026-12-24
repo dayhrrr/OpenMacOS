@@ -53,6 +53,18 @@ int main(int argc, char **argv) {
     uint8_t x86[32];
     int tn = omw_a64_translate_insn(0xD2800540, 0, x86, sizeof(x86));
     CHECK(tn > 0, "translate movz");
+    const char *sum = argc > 3 ? argv[3] : "build/a64/sum";
+    img = read_file(sum, &n);
+    if (img) {
+        omw_a64_cpu *cpu = omw_a64_load(img, n);
+        CHECK(cpu != NULL, "load sum");
+        if (cpu) {
+            int rc = omw_a64_run(cpu, 10000);
+            CHECK(rc == 55, "arm64 loop sums 1..10");
+            omw_a64_destroy(cpu);
+        }
+        free(img);
+    }
     if (fail) { fprintf(stderr, "%d translate checks failed\n", fail); return 1; }
     printf("translate tests ok\n");
     return 0;

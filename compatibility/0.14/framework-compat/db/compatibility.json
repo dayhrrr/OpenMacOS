@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T07:01:24.808768+00:00",
+  "generated_at": "2026-12-24T07:04:36.514532+00:00",
   "status_legend": [
     "missing",
     "placeholder",
@@ -60,7 +60,7 @@
     "Accounts": {
       "name": "Accounts",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -71,7 +71,8 @@
         "ACAccount",
         "ACAccountType",
         "ACAccountCredential"
-      ]
+      ],
+      "implementation_notes": "Local account store with add/list."
     },
     "AdServices": {
       "name": "AdServices",
@@ -255,12 +256,12 @@
     "CloudKit": {
       "name": "CloudKit",
       "audit_status": "present-partial/shimmed",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "Only CKContainer, CKDatabase + 2 constants (6 symbols). Requires Apple iCloud servers/accounts; cannot be functional with stubs.",
       "affected_apps": [],
-      "implementation_notes": "Requires Apple iCloud servers; remains error/offline stub."
+      "implementation_notes": "Reports unavailable without Apple iCloud."
     },
     "Cocoa": {
       "name": "Cocoa",
@@ -317,7 +318,7 @@
     "ContactsUI": {
       "name": "ContactsUI",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -328,7 +329,8 @@
         "CNContactViewController",
         "CNContactPickerViewController",
         "CNAvatarView"
-      ]
+      ],
+      "implementation_notes": "Local contact store; picker UI is still thin."
     },
     "CoreAnimation": {
       "name": "CoreAnimation",
@@ -681,7 +683,7 @@
     "EventKitUI": {
       "name": "EventKitUI",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -691,7 +693,8 @@
         "EKEventViewController",
         "EKEventEditViewController",
         "EKCalendarChooser"
-      ]
+      ],
+      "implementation_notes": "UI controllers over the local EventKit store."
     },
     "ExceptionHandling": {
       "name": "ExceptionHandling",
@@ -755,7 +758,7 @@
     "FileProvider": {
       "name": "FileProvider",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -765,7 +768,8 @@
         "NSFileProviderManager",
         "NSFileProviderDomain",
         "NSFileProviderExtension"
-      ]
+      ],
+      "implementation_notes": "Local path listing."
     },
     "FinderSync": {
       "name": "FinderSync",
@@ -876,7 +880,7 @@
     "HealthKit": {
       "name": "HealthKit",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -895,12 +899,13 @@
         "HKObserverQuery",
         "HKQuantity",
         "HKUnit"
-      ]
+      ],
+      "implementation_notes": "Local sample store; no Health database daemon."
     },
     "HomeKit": {
       "name": "HomeKit",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -913,7 +918,8 @@
         "HMRoom",
         "HMService",
         "HMCharacteristic"
-      ]
+      ],
+      "implementation_notes": "Local accessory list; no HomeKit daemon."
     },
     "IOBluetooth": {
       "name": "IOBluetooth",
@@ -1318,7 +1324,7 @@
     "MusicKit": {
       "name": "MusicKit",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -1326,7 +1332,8 @@
       "install_name": "/System/Library/Frameworks/MusicKit.framework/Versions/A/MusicKit",
       "objc_classes": [
         "MusicAuthorization"
-      ]
+      ],
+      "implementation_notes": "Reports unavailable without Apple Music."
     },
     "NaturalLanguage": {
       "name": "NaturalLanguage",
@@ -1385,7 +1392,7 @@
     "NetworkExtension": {
       "name": "NetworkExtension",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -1406,7 +1413,8 @@
         "NEHotspotConfigurationManager",
         "NEAppProxyProvider",
         "NEPacketTunnelProvider"
-      ]
+      ],
+      "implementation_notes": "Reports local path status."
     },
     "NotificationCenter": {
       "name": "NotificationCenter",
@@ -1547,7 +1555,7 @@
     "PassKit": {
       "name": "PassKit",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -1560,7 +1568,8 @@
         "PKPaymentRequest",
         "PKPaymentButton",
         "PKAddPassButton"
-      ]
+      ],
+      "implementation_notes": "Local pass store; no Apple Wallet services."
     },
     "PencilKit": {
       "name": "PencilKit",
@@ -1602,7 +1611,7 @@
     "PushKit": {
       "name": "PushKit",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -1612,7 +1621,8 @@
         "PKPushRegistry",
         "PKPushCredentials",
         "PKPushPayload"
-      ]
+      ],
+      "implementation_notes": "Reports unavailable without APNs."
     },
     "QTKit": {
       "name": "QTKit",
@@ -1825,7 +1835,7 @@
     "ShazamKit": {
       "name": "ShazamKit",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -1840,12 +1850,13 @@
         "SHMatch",
         "SHMatchedMediaItem",
         "SHMediaItem"
-      ]
+      ],
+      "implementation_notes": "Reports unavailable without catalogue."
     },
     "Social": {
       "name": "Social",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -1855,7 +1866,8 @@
         "SLComposeViewController",
         "SLRequest",
         "SLComposeServiceViewController"
-      ]
+      ],
+      "implementation_notes": "Local compose succeeds; no social network posting."
     },
     "SoundAnalysis": {
       "name": "SoundAnalysis",
@@ -2010,13 +2022,14 @@
     "Translation": {
       "name": "Translation",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
       "affected_apps": [],
       "install_name": "/System/Library/Frameworks/Translation.framework/Versions/A/Translation",
-      "objc_classes": []
+      "objc_classes": [],
+      "implementation_notes": "Reports unavailable without Apple translation service."
     },
     "UniformTypeIdentifiers": {
       "name": "UniformTypeIdentifiers",
@@ -46309,12 +46322,12 @@
     {
       "name": "host_unit_tests",
       "ok": true,
-      "output": "68 passed, 0 failed\nobjc foundation tests ok\nhello arm64\ntranslate tests ok\nfat=0 x86_64=0 arm64=1 entry=0x290\ntranslated mov x0,#42 -> 17 x86 bytes\nhello arm64\nexit=0 x0=0 stdout=hello arm64\n\nhost tests ok\n"
+      "output": "77 passed, 0 failed\nobjc foundation tests ok\nhello arm64\ntranslate tests ok\nfat=0 x86_64=0 arm64=1 entry=0x290\ntranslated mov x0,#42 -> 17 x86 bytes\nhello arm64\nexit=0 x0=0 stdout=hello arm64\n\nfat=0 x86_64=0 arm64=1 entry=0x2e0\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=55 x0=55 stdout=\nhost tests ok\n"
     },
     {
       "name": "darwin_macho_build",
       "ok": true,
-      "output": "00000dca0 S _OBJC_CLASS_$_QLThumbnailGenerator\n000000000000dcf0 S _OBJC_CLASS_$_UNMutableNotificationContent\n000000000000dd40 S _OBJC_CLASS_$_UNUserNotificationCenter\n000000000000dbd8 S _OBJC_METACLASS_$_CMMotionManager\n000000000000dc28 S _OBJC_METACLASS_$_CTTelephonyNetworkInfo\n000000000000dd90 S _OBJC_METACLASS_$_GKARC4RandomSource\n000000000000db88 S _OBJC_METACLASS_$_LPLinkMetadata\n000000000000dae8 S _OBJC_METACLASS_$_NLLanguageRecognizer\n000000000000db38 S _OBJC_METACLASS_$_NSDataDetector\n000000000000dc78 S _OBJC_METACLASS_$_QLThumbnailGenerator\n000000000000dcc8 S _OBJC_METACLASS_$_UNMutableNotificationContent\n000000000000dd18 S _OBJC_METACLASS_$_UNUserNotificationCenter\n== build/darwin/libOMW_PDFKitReal.dylib ==\n000000000000d158 S _OBJC_CLASS_$_PDFPage\n000000000000d390 S _OBJC_IVAR_$_PDFPage._data\n000000000000d398 S _OBJC_IVAR_$_PDFPage._doc\n000000000000d3a0 S _OBJC_IVAR_$_PDFPage._index\n000000000000d180 S _OBJC_METACLASS_$_PDFPage\n== build/darwin/libOMW_QuartzCoreReal.dylib ==\n000000000000d168 S _OBJC_CLASS_$_OMWCALayer\n000000000000d5d0 S _OBJC_IVAR_$_OMWCALayer._layer\n000000000000d5d8 S _OBJC_IVAR_$_OMWCALayer._subs\n000000000000d5e0 S _OBJC_IVAR_$_OMWCALayer._super\n000000000000d190 S _OBJC_METACLASS_$_OMWCALayer\n== build/darwin/libOMW_UTType.dylib ==\n000000000000d1b0 S _OBJC_CLASS_$_UTType\n000000000000d1d8 S _OBJC_METACLASS_$_UTType\n000000000000c030 S _UTTagClassFilenameExtension\n000000000000c038 S _UTTagClassMIMEType\n== build/darwin/libOMW_WebKitReal.dylib ==\n000000000000d1b8 S _OBJC_CLASS_$_WKBackForwardList\n000000000000d168 S _OBJC_CLASS_$_WKBackForwardListItem\n000000000000d258 S _OBJC_CLASS_$_WKFrameInfo\n000000000000d208 S _OBJC_CLASS_$_WKNavigationAction\n000000000000d960 S _OBJC_IVAR_$_WKBackForwardList._hist\n000000000000d968 S _OBJC_IVAR_$_WKBackForwardList._items\n000000000000d1e0 S _OBJC_METACLASS_$_WKBackForwardList\n000000000000d190 S _OBJC_METACLASS_$_WKBackForwardListItem\n000000000000d280 S _OBJC_METACLASS_$_WKFrameInfo\n000000000000d230 S _OBJC_METACLASS_$_WKNavigationAction\n== build/darwin/MapKit ==\n000000000000c040 S _MKErrorDomain\n0000000000000b10 T _MKMapPointsPerMeterAtLatitude\n000000000000c048 S _MKMapViewDefaultAnnotationViewReuseIdentifier\n000000000000c050 S _MKMapViewDefaultClusterAnnotationViewReuseIdentifier\n0000000000000b20 T _MKMetersPerMapPointAtLatitude\n000000000000df68 S _OBJC_CLASS_$_MKLocalSearch\n000000000000df18 S _OBJC_CLASS_$_MKLocalSearchRequest\n000000000000de28 S _OBJC_CLASS_$_MKMapItem\n000000000000de50 S _OBJC_CLASS_$_MKMapView\n000000000000ddb0 S _OBJC_CLASS_$_MKPlacemark\n000000000000dd88 S _OBJC_CLASS_$_MKPointAnnotation\n000000000000dea0 S _OBJC_CLASS_$_MKUserLocation\n000000000000dfc8 S _OBJC_IVAR_$_MKMapView._annotations\n000000000000dfd8 S _OBJC_IVAR_$_MKMapView._scrollEnabled\n000000000000dfd0 S _OBJC_IVAR_$_MKMapView._zoomEnabled\n000000000000df40 S _OBJC_METACLASS_$_MKLocalSearch\n000000000000def0 S _OBJC_METACLASS_$_MKLocalSearchRequest\n000000000000de00 S _OBJC_METACLASS_$_MKMapItem\n000000000000de78 S _OBJC_METACLASS_$_MKMapView\n000000000000ddd8 S _OBJC_METACLASS_$_MKPlacemark\n== build/darwin/SceneKit ==\n000000000000d2e8 S _OBJC_CLASS_$_SCNBox\n000000000000d400 S _OBJC_CLASS_$_SCNCamera\n000000000000d298 S _OBJC_CLASS_$_SCNGeometry\n000000000000d3d8 S _OBJC_CLASS_$_SCNLight\n000000000000d388 S _OBJC_CLASS_$_SCNMaterial\n000000000000d180 S _OBJC_CLASS_$_SCNNode\n000000000000d1d0 S _OBJC_CLASS_$_SCNScene\n000000000000d338 S _OBJC_CLASS_$_SCNSphere\n000000000000d248 S _OBJC_CLASS_$_SCNView\n000000000000e0a0 S _OBJC_IVAR_$_SCNNode._children\n000000000000e098 S _OBJC_IVAR_$_SCNNode._node\n000000000000d2c0 S _OBJC_METACLASS_$_SCNBox\n000000000000d428 S _OBJC_METACLASS_$_SCNCamera\n000000000000d270 S _OBJC_METACLASS_$_SCNGeometry\n000000000000d3b0 S _OBJC_METACLASS_$_SCNLight\n000000000000d360 S _OBJC_METACLASS_$_SCNMaterial\n000000000000d1a8 S _OBJC_METACLASS_$_SCNNode\n000000000000d1f8 S _OBJC_METACLASS_$_SCNScene\n000000000000d310 S _OBJC_METACLASS_$_SCNSphere\n000000000000d220 S _OBJC_METACLASS_$_SCNView\n"
+      "output": " S _OBJC_IVAR_$_OMWCALayer._layer\n000000000000d5d8 S _OBJC_IVAR_$_OMWCALayer._subs\n000000000000d5e0 S _OBJC_IVAR_$_OMWCALayer._super\n000000000000d190 S _OBJC_METACLASS_$_OMWCALayer\n== build/darwin/libOMW_RemainingFrameworks.dylib ==\n000000000000dba8 S _OBJC_CLASS_$_ACAccount\n000000000000dbf8 S _OBJC_CLASS_$_ACAccountStore\n000000000000ddd8 S _OBJC_CLASS_$_CKContainer\n000000000000dc48 S _OBJC_CLASS_$_CNContact\n000000000000dc98 S _OBJC_CLASS_$_CNContactStore\n000000000000dce8 S _OBJC_CLASS_$_HKHealthStore\n000000000000dd38 S _OBJC_CLASS_$_HMHomeManager\n000000000000de28 S _OBJC_CLASS_$_NETunnelProviderManager\n000000000000dec8 S _OBJC_CLASS_$_NSFileProviderManager\n000000000000dd88 S _OBJC_CLASS_$_PKPassLibrary\n000000000000de78 S _OBJC_CLASS_$_SLComposeViewController\n000000000000db80 S _OBJC_METACLASS_$_ACAccount\n000000000000dbd0 S _OBJC_METACLASS_$_ACAccountStore\n000000000000ddb0 S _OBJC_METACLASS_$_CKContainer\n000000000000dc20 S _OBJC_METACLASS_$_CNContact\n000000000000dc70 S _OBJC_METACLASS_$_CNContactStore\n000000000000dcc0 S _OBJC_METACLASS_$_HKHealthStore\n000000000000dd10 S _OBJC_METACLASS_$_HMHomeManager\n000000000000de00 S _OBJC_METACLASS_$_NETunnelProviderManager\n000000000000dea0 S _OBJC_METACLASS_$_NSFileProviderManager\n== build/darwin/libOMW_UTType.dylib ==\n000000000000d1b0 S _OBJC_CLASS_$_UTType\n000000000000d1d8 S _OBJC_METACLASS_$_UTType\n000000000000c030 S _UTTagClassFilenameExtension\n000000000000c038 S _UTTagClassMIMEType\n== build/darwin/libOMW_WebKitReal.dylib ==\n000000000000d1b8 S _OBJC_CLASS_$_WKBackForwardList\n000000000000d168 S _OBJC_CLASS_$_WKBackForwardListItem\n000000000000d258 S _OBJC_CLASS_$_WKFrameInfo\n000000000000d208 S _OBJC_CLASS_$_WKNavigationAction\n000000000000d960 S _OBJC_IVAR_$_WKBackForwardList._hist\n000000000000d968 S _OBJC_IVAR_$_WKBackForwardList._items\n000000000000d1e0 S _OBJC_METACLASS_$_WKBackForwardList\n000000000000d190 S _OBJC_METACLASS_$_WKBackForwardListItem\n000000000000d280 S _OBJC_METACLASS_$_WKFrameInfo\n000000000000d230 S _OBJC_METACLASS_$_WKNavigationAction\n== build/darwin/MapKit ==\n000000000000d040 S _MKErrorDomain\n0000000000000b10 T _MKMapPointsPerMeterAtLatitude\n000000000000d048 S _MKMapViewDefaultAnnotationViewReuseIdentifier\n000000000000d050 S _MKMapViewDefaultClusterAnnotationViewReuseIdentifier\n0000000000000b20 T _MKMetersPerMapPointAtLatitude\n000000000000ef68 S _OBJC_CLASS_$_MKLocalSearch\n000000000000ef18 S _OBJC_CLASS_$_MKLocalSearchRequest\n000000000000ee28 S _OBJC_CLASS_$_MKMapItem\n000000000000ee50 S _OBJC_CLASS_$_MKMapView\n000000000000edb0 S _OBJC_CLASS_$_MKPlacemark\n000000000000ed88 S _OBJC_CLASS_$_MKPointAnnotation\n000000000000eea0 S _OBJC_CLASS_$_MKUserLocation\n000000000000efc8 S _OBJC_IVAR_$_MKMapView._annotations\n000000000000efd8 S _OBJC_IVAR_$_MKMapView._scrollEnabled\n000000000000efd0 S _OBJC_IVAR_$_MKMapView._zoomEnabled\n000000000000ef40 S _OBJC_METACLASS_$_MKLocalSearch\n000000000000eef0 S _OBJC_METACLASS_$_MKLocalSearchRequest\n000000000000ee00 S _OBJC_METACLASS_$_MKMapItem\n000000000000ee78 S _OBJC_METACLASS_$_MKMapView\n000000000000edd8 S _OBJC_METACLASS_$_MKPlacemark\n== build/darwin/SceneKit ==\n000000000000e2e8 S _OBJC_CLASS_$_SCNBox\n000000000000e400 S _OBJC_CLASS_$_SCNCamera\n000000000000e298 S _OBJC_CLASS_$_SCNGeometry\n000000000000e3d8 S _OBJC_CLASS_$_SCNLight\n000000000000e388 S _OBJC_CLASS_$_SCNMaterial\n000000000000e180 S _OBJC_CLASS_$_SCNNode\n000000000000e1d0 S _OBJC_CLASS_$_SCNScene\n000000000000e338 S _OBJC_CLASS_$_SCNSphere\n000000000000e248 S _OBJC_CLASS_$_SCNView\n000000000000f0a0 S _OBJC_IVAR_$_SCNNode._children\n000000000000f098 S _OBJC_IVAR_$_SCNNode._node\n000000000000e2c0 S _OBJC_METACLASS_$_SCNBox\n000000000000e428 S _OBJC_METACLASS_$_SCNCamera\n000000000000e270 S _OBJC_METACLASS_$_SCNGeometry\n000000000000e3b0 S _OBJC_METACLASS_$_SCNLight\n000000000000e360 S _OBJC_METACLASS_$_SCNMaterial\n000000000000e1a8 S _OBJC_METACLASS_$_SCNNode\n000000000000e1f8 S _OBJC_METACLASS_$_SCNScene\n000000000000e310 S _OBJC_METACLASS_$_SCNSphere\n000000000000e220 S _OBJC_METACLASS_$_SCNView\n"
     },
     {
       "name": "abi:EventKit",
@@ -46371,6 +46384,12 @@
       "install_name": "/usr/lib/libOMW_QuartzCoreReal.dylib"
     },
     {
+      "name": "abi:libOMW_RemainingFrameworks.dylib",
+      "ok": true,
+      "exports": 22,
+      "install_name": "/usr/lib/libOMW_RemainingFrameworks.dylib"
+    },
+    {
       "name": "abi:libOMW_UTType.dylib",
       "ok": true,
       "exports": 4,
@@ -46389,11 +46408,11 @@
     "objc_classes": 253,
     "swift_symbols": 1991,
     "apps": 2,
-    "tests": 13,
+    "tests": 14,
     "framework_status": {
       "missing": 3,
-      "placeholder": 65,
-      "partially implemented": 130,
+      "placeholder": 51,
+      "partially implemented": 144,
       "functionally implemented": 1,
       "runtime verified": 0
     }
@@ -46404,7 +46423,9 @@
     "notes": "Loads ARM64 Mach-O, interprets a working AArch64 subset, emulates Darwin write/exit, emits x86_64 for MOVZ/RET.",
     "verified": [
       "arm64 main returns 42",
-      "arm64 hello writes stdout via svc"
+      "arm64 hello writes stdout via svc",
+      "arm64 O0 loop sums 1..10 and returns 55"
     ]
-  }
+  },
+  "missing_framework_dylibs_built": 74
 }
