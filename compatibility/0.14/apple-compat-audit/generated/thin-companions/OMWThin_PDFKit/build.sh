@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 SDK="${SDK:-/workspace/openmacos-work/sdk}"
 "clang-19" -target x86_64-apple-macos26.5 -O2 -fPIC -fblocks -isystem "$SDK/usr/include" \
-  -F "$SDK/System/Library/Frameworks" -include /workspace/openmacos/compatibility/0.9/Source/Sources/availability-compat.h \
+  -F "$SDK/System/Library/Frameworks" -include /workspace/compatibility/0.9/Source/Sources/availability-compat.h \
   -D_DARWIN_C_SOURCE -Wno-nullability-completeness -Wno-objc-missing-super-calls -Wno-unused-parameter -c OMWThin_PDFKit.m -o OMWThin_PDFKit.o
 "ld64.lld-19" -arch x86_64 -platform_version macos 26.5 26.5 -no_fixup_chains -syslibroot "$SDK" \
   -dylib -install_name /usr/lib/libOMWThin_PDFKit.dylib -compatibility_version 1.0.0 -current_version 1.0.0 \

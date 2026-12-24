@@ -1,0 +1,650 @@
+{
+  "format": 1,
+  "classifications": [
+    "missing",
+    "placeholder",
+    "partially implemented",
+    "functionally implemented",
+    "runtime verified"
+  ],
+  "rule": "Never classify a default-return stub as complete.",
+  "items": [
+    {
+      "kind": "framework",
+      "name": "Accounts",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Deprecated; no account database. Queries return empty arrays."
+    },
+    {
+      "kind": "framework",
+      "name": "AdServices",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. AAAttribution token requires Apple's AdServices daemon; the stub returns nil + NSError."
+    },
+    {
+      "kind": "framework",
+      "name": "AdSupport",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Advertising identifier; tracking is never authorized, so the identifier is all zeros and tracking is disabled."
+    },
+    {
+      "kind": "framework",
+      "name": "AppTrackingTransparency",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No ATT prompt exists; status is reported as denied (never authorized) and request completes with denied."
+    },
+    {
+      "kind": "framework",
+      "name": "BackgroundTasks",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No background task scheduler daemon; registration returns NO and submissions fail with NSError."
+    },
+    {
+      "kind": "framework",
+      "name": "BusinessChat",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Deprecated Business Chat button view; renders nothing."
+    },
+    {
+      "kind": "framework",
+      "name": "ClassKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Schoolwork context API; no data store, contexts list is empty."
+    },
+    {
+      "kind": "framework",
+      "name": "Collaboration",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Shared-document collaboration UI/popovers; no collaboration services, views are empty. SWHighlightCenter is declared by SharedWithYou on Apple platforms; it is intentionally NOT defined here to avoid duplicate class symbols if both stubs are loaded."
+    },
+    {
+      "kind": "framework",
+      "name": "ContactsUI",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014 (Contacts.framework itself is present with 4 classes). UI classes are inert NSView/NSViewController subclasses."
+    },
+    {
+      "kind": "framework",
+      "name": "CoreAnimation",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "No CoreAnimation.framework directory; CA classes live in PureDarwin's QuartzCore. This stub re-exports QuartzCore."
+    },
+    {
+      "kind": "framework",
+      "name": "CoreAudioKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Audio unit view controllers render nothing."
+    },
+    {
+      "kind": "framework",
+      "name": "CoreMotion",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No motion sensors; availability checks return NO."
+    },
+    {
+      "kind": "framework",
+      "name": "CoreTelephony",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No cellular radio on the target; carrier/subscriber lists are empty."
+    },
+    {
+      "kind": "framework",
+      "name": "CreateML",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. On-device model training; no training runtime. Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised."
+    },
+    {
+      "kind": "framework",
+      "name": "DataDetection",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Data detector matching; the stub returns no matches."
+    },
+    {
+      "kind": "framework",
+      "name": "DeviceCheck",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. DeviceCheck/App Attest need Apple servers + Secure Enclave; unsupported, token generation fails with NSError."
+    },
+    {
+      "kind": "framework",
+      "name": "EventKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No calendar/reminder database or CalendarAgent equivalent exists; authorization requests report 'denied' and fetches return empty arrays."
+    },
+    {
+      "kind": "framework",
+      "name": "EventKitUI",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Calendar/reminder UI controllers; inert view controllers (EventKit stub is specs/EventKit.json)."
+    },
+    {
+      "kind": "framework",
+      "name": "ExecutionPolicy",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Private-ish execution policy queries (EP developer tools). No policy database; queries return error/unknown."
+    },
+    {
+      "kind": "framework",
+      "name": "ExposureNotification",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Deprecated COVID exposure notification; authorization reported as restricted, activation fails."
+    },
+    {
+      "kind": "framework",
+      "name": "ExtensionFoundation",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Extension hosting support (Swift). Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised."
+    },
+    {
+      "kind": "framework",
+      "name": "ExternalAccessory",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No MFi external accessories; connected accessory list is empty."
+    },
+    {
+      "kind": "framework",
+      "name": "FileProvider",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. File Provider domains/extensions; no provider extensions, domain listing returns empty + no error."
+    },
+    {
+      "kind": "framework",
+      "name": "FinderSync",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Finder Sync extensions; controller stores badge state in memory only (no Finder integration)."
+    },
+    {
+      "kind": "framework",
+      "name": "GameplayKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Minimal object graph; random sources return deterministic zeros."
+    },
+    {
+      "kind": "framework",
+      "name": "HealthKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No health data store; availability NO, authorization requests fail with NSError."
+    },
+    {
+      "kind": "framework",
+      "name": "HomeKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No HomeKit accessories/homes; home list stays empty."
+    },
+    {
+      "kind": "framework",
+      "name": "IOUSBHost",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. USB host objects; no device access, initializers return nil."
+    },
+    {
+      "kind": "framework",
+      "name": "IdentityLookup",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Message/call filter extension support; status reported as unknown."
+    },
+    {
+      "kind": "framework",
+      "name": "InputMethodKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Input method server/client classes; inert objects (no text input session integration)."
+    },
+    {
+      "kind": "framework",
+      "name": "InstallerPlugins",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Legacy Installer plug-in panes; inert pane."
+    },
+    {
+      "kind": "framework",
+      "name": "IntentsUI",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Siri shortcut UI buttons; inert view/controller."
+    },
+    {
+      "kind": "framework",
+      "name": "LinkPresentation",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Metadata fetching never contacts the network; completion handlers receive an NSError in LPErrorDomain."
+    },
+    {
+      "kind": "framework",
+      "name": "MLCompute",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. MLCompute graph/tensor API; objects can be created but no compute device executes graphs."
+    },
+    {
+      "kind": "framework",
+      "name": "ManagedSettings",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Screen Time settings; needs Screen Time daemons/entitlements. Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised."
+    },
+    {
+      "kind": "framework",
+      "name": "MapKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Word weakly links /usr/lib/swift/libswiftMapKit.dylib (overlay adds an empty 4 KB placeholder).\nStub classes give apps something to instantiate; no map tiles, geocoding or Apple Maps service access."
+    },
+    {
+      "kind": "framework",
+      "name": "MapKitCoreLocation",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Glue between MapKit and CoreLocation; re-exports the Phase 1 MapKit stub and native CoreLocation (never shadows them). Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised."
+    },
+    {
+      "kind": "framework",
+      "name": "MediaToolbox",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. MediaToolbox mostly re-exports AVFoundation/CoreMedia APIs on Apple platforms; this stub only re-exports PureDarwin's native AVFoundation and CoreMedia (never shadows them) and defines no functions of its own."
+    },
+    {
+      "kind": "framework",
+      "name": "MetalFX",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. MetalFX upscalers need GPU support; support query returns NO and scaler creation returns nil."
+    },
+    {
+      "kind": "framework",
+      "name": "MetalPerformanceShadersGraph",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. MPSGraph; graph objects exist but compilation/execution returns nil."
+    },
+    {
+      "kind": "framework",
+      "name": "MultipeerConnectivity",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No peer discovery/transport; sessions can be created but never connect."
+    },
+    {
+      "kind": "framework",
+      "name": "MusicKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Mostly Swift; Apple Music authorization reported as denied, no catalog access."
+    },
+    {
+      "kind": "framework",
+      "name": "NaturalLanguage",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No language models ship; language identification returns nil and token enumeration yields nothing."
+    },
+    {
+      "kind": "framework",
+      "name": "NearbyInteraction",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No UWB hardware; support reported as NO."
+    },
+    {
+      "kind": "framework",
+      "name": "NetworkExtension",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. VPN/content-filter/hotspot configuration; loading preferences completes with empty list, nothing is installed."
+    },
+    {
+      "kind": "framework",
+      "name": "NotificationCenter",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Deprecated Today-widget support (NCWidgetProviding protocol); no widget host. Protocol-only surface; marker class only."
+    },
+    {
+      "kind": "framework",
+      "name": "OSLog",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "No OSLog.framework in PureDarwin 2026.12 (libswiftOSLog.dylib exists as a 1-symbol force-load stub). The os_log C API lives in /usr/lib/system/libsystem_trace.dylib, which libSystem.B.dylib re-exports. This stub re-exports libSystem.B.dylib (never shadows it)."
+    },
+    {
+      "kind": "framework",
+      "name": "OpenCL",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. OpenCL C API; no OpenCL runtime, so platform enumeration reports zero platforms (CL_SUCCESS) and other queries fail with CL_INVALID_*."
+    },
+    {
+      "kind": "framework",
+      "name": "PHASE",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Spatial audio engine; engine object exists but never renders."
+    },
+    {
+      "kind": "framework",
+      "name": "PassKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No Wallet passes; library availability NO and pass list empty."
+    },
+    {
+      "kind": "framework",
+      "name": "PencilKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Pencil drawing canvas; canvas stores empty drawing only (no stroke rendering)."
+    },
+    {
+      "kind": "framework",
+      "name": "PushKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No APNs push registry; registry stores desired push types only."
+    },
+    {
+      "kind": "framework",
+      "name": "QuickLook",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing umbrella; PureDarwin ships QuickLookUI and QuickLookThumbnailing. Stub only re-exports those native frameworks."
+    },
+    {
+      "kind": "framework",
+      "name": "ReplayKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Screen recording unavailable; isAvailable NO, start completes with NSError."
+    },
+    {
+      "kind": "framework",
+      "name": "SceneKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Object graph classes only; no 3D renderer."
+    },
+    {
+      "kind": "framework",
+      "name": "ScreenSaver",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Screen saver view base class; plain NSView animation hooks (no screen saver host)."
+    },
+    {
+      "kind": "framework",
+      "name": "SecurityFoundation",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Authorization/identity objects; authorization requests are denied (no authd)."
+    },
+    {
+      "kind": "framework",
+      "name": "SensitiveContentAnalysis",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Sensitive content analysis unavailable; policy reported as disabled and analysis returns not-sensitive."
+    },
+    {
+      "kind": "framework",
+      "name": "SharedWithYou",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Shared with You highlights; highlight centre has no content."
+    },
+    {
+      "kind": "framework",
+      "name": "ShazamKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No audio fingerprint catalogue; sessions never match."
+    },
+    {
+      "kind": "framework",
+      "name": "Social",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Deprecated sharing API; no service backends exist, availability checks return NO."
+    },
+    {
+      "kind": "framework",
+      "name": "SoundAnalysis",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Sound classification; analyzers accept requests but produce no results."
+    },
+    {
+      "kind": "framework",
+      "name": "SwiftData",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Persistence built on Core Data; PureDarwin ships CoreData (/usr/lib/CoreDataObjC). SwiftData model macros are compile-time. Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised."
+    },
+    {
+      "kind": "framework",
+      "name": "SwiftUICore",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Tier 0. SwiftUICore is the Swift-only lower layer that Apple split out of SwiftUI (macOS 15 SDK); it is almost entirely Swift ABI (resilient structs, protocol descriptors/witness tables, generic metadata, opaque return types). Evidence from local apps (read-only scan, inventory/app_link_scan.json + app_imports_summary.json): 0 of 249 x86_64 Mach-O binaries in Word, Chrome and Ghostty link SwiftUICore, and 0 imported symbols are mangled into module SwiftUICore, while 1,979 imported Swift symbols are mangled into module SwiftUI. Word's FluentUI swiftmodule ABI JSON mentions module SwiftUICore 5 times, but FluentUI links SwiftUI and imports 217 $s7SwiftUI symbols and 0 $s11SwiftUICore symbols. This stub is a load/dlopen placeholder only: it re-exports PureDarwin's native SwiftUI (never shadows it) so a client that links SwiftUICore can at least resolve SwiftUI-module symbols that the native SwiftUI exports. It defines NO SwiftUICore Swift symbols: emitting zeroed 'metadata placeholders' under real SwiftUICore mangled names would be unsafe because Swift metadata accessors, witness tables and resilient descriptors are dereferenced by Swift code. A real SwiftUI implementation (layout, rendering, state/observation, animations) is out of scope for any stub."
+    },
+    {
+      "kind": "framework",
+      "name": "Symbols",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. SF Symbols effects API (Swift). AppKit's NSImage(systemSymbolName:) lives in AppKit, not here. Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised."
+    },
+    {
+      "kind": "framework",
+      "name": "SystemExtensions",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. No system extension daemon; requests are never submitted/activated."
+    },
+    {
+      "kind": "framework",
+      "name": "TabularData",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Data frame library. Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised."
+    },
+    {
+      "kind": "framework",
+      "name": "Translation",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Translation sessions need Apple translation models. Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised."
+    },
+    {
+      "kind": "framework",
+      "name": "UserNotificationsUI",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Notification content extension protocol surface; marker classes only. UNNotificationAttachment is defined by UserNotifications on Apple platforms and is intentionally a plain holder here."
+    },
+    {
+      "kind": "framework",
+      "name": "VideoSubscriberAccount",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. TV provider account access; status reports access not determined, requests fail with NSError."
+    },
+    {
+      "kind": "framework",
+      "name": "Virtualization",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Virtualization.framework; no VM backend, support reported as NO and VM start fails."
+    },
+    {
+      "kind": "framework",
+      "name": "VisionKit",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. Document camera / image analysis UI; unsupported, inert views."
+    },
+    {
+      "kind": "framework",
+      "name": "_MapKit_SwiftUI",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. SwiftUI overlay glue for MapKit; MapKit itself is missing (Phase 1 stub specs/MapKit.json). Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised."
+    },
+    {
+      "kind": "framework",
+      "name": "_PhotosUI_SwiftUI",
+      "classification": "placeholder",
+      "compile_verified": true,
+      "runtime_verified": false,
+      "notes": "Missing from PureDarwin 2026.12 and overlay-014. SwiftUI overlay glue for PhotosUI; re-exports overlay-014's PhotosUI and native SwiftUI. Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised."
+    },
+    {
+      "kind": "runtime-fix",
+      "name": "AppKitRuntimeFixes.NSCell.cellSize",
+      "classification": "runtime verified",
+      "compile_verified": true,
+      "runtime_verified": true,
+      "notes": "Replaces PureDarwin 10000x10000 sentinel with measured title/image size. Runtime-verified by appkit-runtime-fixes-fixture in QEMU: cellSize 48x26."
+    },
+    {
+      "kind": "runtime-fix",
+      "name": "AppKitRuntimeFixes.NSSplitView.NaN",
+      "classification": "runtime verified",
+      "compile_verified": true,
+      "runtime_verified": true,
+      "notes": "Avoids divide-by-zero when split panes start at width 0; sanitizes NaN frames. Runtime-verified by fixture: panes 397x600 and 398x600."
+    },
+    {
+      "kind": "runtime-fix",
+      "name": "AppKitRuntimeFixes.CALayer.renderInContext",
+      "classification": "partially implemented",
+      "compile_verified": false,
+      "runtime_verified": false,
+      "notes": "Draws backgroundColor, CGImage contents and sublayers. Does not implement Core Animation compositing."
+    },
+    {
+      "kind": "runtime-fix",
+      "name": "SwiftUI.NSHostingView",
+      "classification": "partially implemented",
+      "compile_verified": false,
+      "runtime_verified": false,
+      "notes": "PureDarwin ships NSHostingView. OpenMac forces layout/display; it does not reimplement SwiftUI rendering."
+    },
+    {
+      "kind": "application",
+      "name": "Microsoft Word 16.106",
+      "classification": "partially implemented",
+      "compile_verified": false,
+      "runtime_verified": false,
+      "notes": "Word GUI bring-up is incomplete until a user-supplied Word.app is run in QEMU. This environment cannot redistribute Word."
+    }
+  ],
+  "counts": {
+    "placeholder": 74,
+    "runtime verified": 2,
+    "partially implemented": 3
+  }
+}

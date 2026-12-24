@@ -33,8 +33,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import gen_framework_stub as g
 
-SDK = "/workspace/openmacos-work/sdk"
-AVAIL = "/workspace/openmacos/compatibility/0.9/Source/Sources/availability-compat.h"
+SDK = os.environ.get("OPENMAC_SDK") or os.environ.get("SDK") or os.path.join(
+    os.environ.get("OPENMAC_WORK", "/workspace/openmacos-work"), "sdk"
+)
+AVAIL = os.environ.get(
+    "OPENMAC_AVAILABILITY_H",
+    os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", "compatibility", "0.9", "Source", "Sources", "availability-compat.h")),
+)
 
 TYPE_ENC = {
     "void": "v", "id": "@", "instancetype": "@", "Class": "#", "SEL": ":", "BOOL": "c",

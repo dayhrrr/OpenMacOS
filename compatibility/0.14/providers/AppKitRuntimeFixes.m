@@ -10,11 +10,16 @@
  *  4. Batch AppKit / QuartzCore selectors found missing in PureDarwin 2026.12 AppKit across CocoaUI & Word:
  *     NSSplitView, NSStackView, NSTableView, NSControl, NSButton, NSTextView, NSMenu, NSAppearance,
  *     NSColor, NSImage, NSBezierPath.CGPath, NSPathControl, NSViewController, NSString, NSURL, CALayer.
+ *  5. Word r37/r38 layout & paint: NSCell 10000x10000 sentinel, NSSplitView divide-by-zero/NaN,
+ *     window backing-store display/flush, CALayer renderInContext/convertPoint, SwiftUI hosting layout.
  */
 #import <Foundation/Foundation.h>
 #import <CoreGraphics/CoreGraphics.h>
 #import <objc/runtime.h>
 #import <objc/message.h>
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
 
 extern id objc_storeWeak(id *location, id obj);
 extern id objc_loadWeakRetained(id *location);
@@ -443,12 +448,150 @@ static void openmac_vc_presentPopover(id self, SEL _cmd, id vc, NSRect rect, id 
     (void)self; (void)_cmd; (void)vc; (void)rect; (void)view; (void)edge; (void)behavior;
 }
 
-/* CALayer convertPoint:fromLayer: / convertPoint:toLayer: / renderInContext: */
+/* CALayer convertPoint:fromLayer: / convertPoint:toLayer: / renderInContext:
+ * PureDarwin QuartzCore does not export these selectors. Word mso40ui AirSpace calls them.
+ * Previous OpenMac stubs returned the input point unchanged and drew nothing.
+ */
+static CGRect om_layer_rect(id layer, SEL sel) {
+    if (!layer || ![layer respondsToSelector:sel]) return CGRectZero;
+    return ((CGRect (*)(id, SEL))objc_msgSend_stret)(layer, sel);
+}
+static CGPoint om_layer_convert_point_via_super(id layer, CGPoint pt, BOOL toSuper) {
+    CGRect f = om_layer_rect(layer, @selector(frame));
+    CGRect b = om_layer_rect(layer, @selector(bounds));
+    if (!isfinite(f.origin.x)) f.origin.x = 0;
+    if (!isfinite(f.origin.y)) f.origin.y = 0;
+    if (!isfinite(b.origin.x)) b.origin.x = 0;
+    if (!isfinite(b.origin.y)) b.origin.y = 0;
+    if (toSuper) {
+        pt.x = pt.x - b.origin.x + f.origin.x;
+        pt.y = pt.y - b.origin.y + f.origin.y;
+    } else {
+        pt.x = pt.x - f.origin.x + b.origin.x;
+        pt.y = pt.y - f.origin.y + b.origin.y;
+    }
+    return pt;
+}
+static CGPoint om_layer_point_to_root(id layer, CGPoint pt) {
+    int depth = 0;
+    id cur = layer;
+    while (cur && depth++ < 32) {
+        pt = om_layer_convert_point_via_super(cur, pt, YES);
+        id superlayer = nil;
+        if ([cur respondsToSelector:@selector(superlayer)]) {
+            superlayer = ((id (*)(id, SEL))objc_msgSend)(cur, @selector(superlayer));
+        }
+        if (!superlayer) break;
+        cur = superlayer;
+    }
+    return pt;
+}
+static CGPoint om_layer_point_from_root(id layer, CGPoint pt) {
+    id chain[32];
+    int n = 0;
+    id cur = layer;
+    while (cur && n < 32) {
+        chain[n++] = cur;
+        id superlayer = nil;
+        if ([cur respondsToSelector:@selector(superlayer)]) {
+            superlayer = ((id (*)(id, SEL))objc_msgSend)(cur, @selector(superlayer));
+        }
+        if (!superlayer) break;
+        cur = superlayer;
+    }
+    for (int i = n - 1; i >= 0; i--) {
+        pt = om_layer_convert_point_via_super(chain[i], pt, NO);
+    }
+    return pt;
+}
+static CGPoint openmac_layer_convertPoint_from(id self, SEL _cmd, CGPoint pt, id layer) {
+    (void)_cmd;
+    if (!layer || layer == self) return pt;
+    CGPoint root = om_layer_point_to_root(layer, pt);
+    return om_layer_point_from_root(self, root);
+}
+static CGPoint openmac_layer_convertPoint_to(id self, SEL _cmd, CGPoint pt, id layer) {
+    (void)_cmd;
+    if (!layer || layer == self) return pt;
+    CGPoint root = om_layer_point_to_root(self, pt);
+    return om_layer_point_from_root(layer, root);
+}
 static CGPoint openmac_layer_convertPoint(id self, SEL _cmd, CGPoint pt, id layer) {
-    (void)self; (void)_cmd; (void)layer; return pt;
+    /* Kept for the original registration table; from/to now have distinct implementations. */
+    return openmac_layer_convertPoint_from(self, _cmd, pt, layer);
+}
+static void om_layer_render_in_context_depth(id layer, CGContextRef ctx, int depth) {
+    if (!layer || !ctx || depth > 24) return;
+    if ([layer respondsToSelector:@selector(isHidden)] &&
+        ((BOOL (*)(id, SEL))objc_msgSend)(layer, @selector(isHidden))) {
+        return;
+    }
+    CGRect bounds = om_layer_rect(layer, @selector(bounds));
+    if (!isfinite(bounds.size.width) || !isfinite(bounds.size.height) ||
+        bounds.size.width <= 0.0 || bounds.size.height <= 0.0) {
+        return;
+    }
+    CGContextSaveGState(ctx);
+    CGRect frame = om_layer_rect(layer, @selector(frame));
+    if (isfinite(frame.origin.x) && isfinite(frame.origin.y)) {
+        CGContextTranslateCTM(ctx, frame.origin.x - bounds.origin.x, frame.origin.y - bounds.origin.y);
+    }
+    if ([layer respondsToSelector:@selector(backgroundColor)]) {
+        CGColorRef bg = ((CGColorRef (*)(id, SEL))objc_msgSend)(layer, @selector(backgroundColor));
+        if (bg) {
+            CGContextSetFillColorWithColor(ctx, bg);
+            CGContextFillRect(ctx, bounds);
+        }
+    }
+    if ([layer respondsToSelector:@selector(contents)]) {
+        id contents = ((id (*)(id, SEL))objc_msgSend)(layer, @selector(contents));
+        if (contents) {
+            /* PureDarwin CoreGraphics does not export CGImageGetTypeID. */
+            size_t iw = CGImageGetWidth((CGImageRef)contents);
+            size_t ih = CGImageGetHeight((CGImageRef)contents);
+            if (iw > 0 && ih > 0 && iw < 16384 && ih < 16384) {
+                CGContextDrawImage(ctx, bounds, (CGImageRef)contents);
+            }
+        }
+    }
+    if ([layer respondsToSelector:@selector(sublayers)]) {
+        NSArray *subs = ((NSArray *(*)(id, SEL))objc_msgSend)(layer, @selector(sublayers));
+        for (id sub in subs) {
+            om_layer_render_in_context_depth(sub, ctx, depth + 1);
+        }
+    }
+    CGContextRestoreGState(ctx);
 }
 static void openmac_layer_renderInContext(id self, SEL _cmd, CGContextRef ctx) {
-    (void)self; (void)_cmd; (void)ctx;
+    (void)_cmd;
+    if (!ctx) return;
+    /* Render this layer at the origin of the destination context. */
+    CGContextSaveGState(ctx);
+    CGRect bounds = om_layer_rect(self, @selector(bounds));
+    if ([self respondsToSelector:@selector(backgroundColor)]) {
+        CGColorRef bg = ((CGColorRef (*)(id, SEL))objc_msgSend)(self, @selector(backgroundColor));
+        if (bg && isfinite(bounds.size.width) && isfinite(bounds.size.height)) {
+            CGContextSetFillColorWithColor(ctx, bg);
+            CGContextFillRect(ctx, bounds);
+        }
+    }
+    if ([self respondsToSelector:@selector(contents)]) {
+        id contents = ((id (*)(id, SEL))objc_msgSend)(self, @selector(contents));
+        if (contents && isfinite(bounds.size.width) && isfinite(bounds.size.height)) {
+            size_t iw = CGImageGetWidth((CGImageRef)contents);
+            size_t ih = CGImageGetHeight((CGImageRef)contents);
+            if (iw > 0 && ih > 0 && iw < 16384 && ih < 16384) {
+                CGContextDrawImage(ctx, bounds, (CGImageRef)contents);
+            }
+        }
+    }
+    if ([self respondsToSelector:@selector(sublayers)]) {
+        NSArray *subs = ((NSArray *(*)(id, SEL))objc_msgSend)(self, @selector(sublayers));
+        for (id sub in subs) {
+            om_layer_render_in_context_depth(sub, ctx, 1);
+        }
+    }
+    CGContextRestoreGState(ctx);
 }
 
 /* ================= 5. Registration helpers ================= */
@@ -746,8 +889,8 @@ static void openmac_install_appkit_runtime_fixes(void) {
     add_class_if_missing(urlCls, "URLFromPasteboard:", (IMP)openmac_url_fromPasteboard, "@@:@");
 
     Class layerCls = objc_getClass("CALayer");
-    add_if_missing(layerCls, "convertPoint:fromLayer:", (IMP)openmac_layer_convertPoint, "{CGPoint=dd}@:{CGPoint=dd}@");
-    add_if_missing(layerCls, "convertPoint:toLayer:",   (IMP)openmac_layer_convertPoint, "{CGPoint=dd}@:{CGPoint=dd}@");
+    add_if_missing(layerCls, "convertPoint:fromLayer:", (IMP)openmac_layer_convertPoint_from, "{CGPoint=dd}@:{CGPoint=dd}@");
+    add_if_missing(layerCls, "convertPoint:toLayer:",   (IMP)openmac_layer_convertPoint_to, "{CGPoint=dd}@:{CGPoint=dd}@");
     add_if_missing(layerCls, "renderInContext:",        (IMP)openmac_layer_renderInContext, "v@:^{CGContext=}");
 }
 
@@ -1589,6 +1732,7 @@ static void om_splitview_adjustSubviews(id self, SEL _cmd) {
 
     NSMutableArray *vis = [NSMutableArray arrayWithCapacity:[subs count]];
     BOOL allCollapsed = YES;
+    BOOL anyBogus = NO;
     for (id v in subs) {
         if ([v respondsToSelector:@selector(isHidden)] &&
             ((BOOL (*)(id, SEL))objc_msgSend)(v, @selector(isHidden))) {
@@ -1596,12 +1740,17 @@ static void om_splitview_adjustSubviews(id self, SEL _cmd) {
         }
         [vis addObject:v];
         CGRect f = om_view_frame(v);
+        if (!isfinite(f.origin.x) || !isfinite(f.origin.y) ||
+            !isfinite(f.size.width) || !isfinite(f.size.height) ||
+            om_is_collapsed_or_bogus(f)) {
+            anyBogus = YES;
+        }
         if (om_is_sane_dim(f.size.width) && om_is_sane_dim(f.size.height)) {
             allCollapsed = NO;
         }
     }
     NSUInteger n = [vis count];
-    if (n == 0 || !allCollapsed) return;
+    if (n == 0 || (!allCollapsed && !anyBogus)) return;
 
     BOOL isVert = YES;
     if ([self respondsToSelector:@selector(isVertical)]) {
@@ -2079,9 +2228,28 @@ static id om_calayer_self_layer(id self, SEL _cmd) {
     (void)_cmd;
     return self;
 }
+static CGRect om_calayer_convertRect_from(id self, SEL _cmd, CGRect rect, id layer) {
+    CGPoint p0 = openmac_layer_convertPoint_from(self, _cmd, rect.origin, layer);
+    CGPoint p1 = openmac_layer_convertPoint_from(self, _cmd, CGPointMake(rect.origin.x + rect.size.width, rect.origin.y + rect.size.height), layer);
+    CGRect out;
+    out.origin.x = p0.x < p1.x ? p0.x : p1.x;
+    out.origin.y = p0.y < p1.y ? p0.y : p1.y;
+    out.size.width = fabs(p1.x - p0.x);
+    out.size.height = fabs(p1.y - p0.y);
+    return out;
+}
+static CGRect om_calayer_convertRect_to(id self, SEL _cmd, CGRect rect, id layer) {
+    CGPoint p0 = openmac_layer_convertPoint_to(self, _cmd, rect.origin, layer);
+    CGPoint p1 = openmac_layer_convertPoint_to(self, _cmd, CGPointMake(rect.origin.x + rect.size.width, rect.origin.y + rect.size.height), layer);
+    CGRect out;
+    out.origin.x = p0.x < p1.x ? p0.x : p1.x;
+    out.origin.y = p0.y < p1.y ? p0.y : p1.y;
+    out.size.width = fabs(p1.x - p0.x);
+    out.size.height = fabs(p1.y - p0.y);
+    return out;
+}
 static CGRect om_calayer_convertRect(id self, SEL _cmd, CGRect rect, id layer) {
-    (void)self; (void)_cmd; (void)layer;
-    return rect;
+    return om_calayer_convertRect_from(self, _cmd, rect, layer);
 }
 
 /* NSValue(CATransform3DAdditions) */
@@ -2154,8 +2322,8 @@ static void om_install_scrollview_magnification_fix(void) {
     if (caCls) {
         add_if_missing(caCls, "presentationLayer",     (IMP)om_calayer_self_layer,  "@@:");
         add_if_missing(caCls, "modelLayer",            (IMP)om_calayer_self_layer,  "@@:");
-        add_if_missing(caCls, "convertRect:fromLayer:",(IMP)om_calayer_convertRect, "{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}@");
-        add_if_missing(caCls, "convertRect:toLayer:",  (IMP)om_calayer_convertRect, "{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}@");
+        add_if_missing(caCls, "convertRect:fromLayer:",(IMP)om_calayer_convertRect_from, "{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}@");
+        add_if_missing(caCls, "convertRect:toLayer:",  (IMP)om_calayer_convertRect_to, "{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}@");
     }
 
     Class valCls = objc_getClass("NSValue");
@@ -2165,4 +2333,335 @@ static void om_install_scrollview_magnification_fix(void) {
     }
 
     fprintf(stderr, "[OpenMac] Installed NSScrollView magnification + AirSpace batch fixes\n");
+}
+
+/* ── Word r37/r38: NSCell 10000 sentinel, NSSplitView NaN, backing store, hosting layout ──
+ * PureDarwin/Cocotron -[NSCell cellSize] returns NSMakeSize(10000,10000) (verified by
+ * disassembly of AppKit at 0x3c850: movabsq $0x40c3880000000000). NSControl then uses that
+ * as intrinsic size / sizeToFit, which inflates Word ribbon cells (CUIRibbonTabBarView
+ * grew to ~10002 px) and allocated huge backing stores (RAM 66.9%).
+ *
+ * -[NSSplitView _adjustSubviewWidths] sums current subview widths and does
+ *   ratio = available / sum   (divss at 0x1444b4). Collapsed 0-width panes make sum==0,
+ *   producing Inf/NaN frames (WDFlipView nan width) that collapse document layers to 0x0.
+ *
+ * After layout, Word still needs a real window display/flush; otherwise panes keep the
+ * default white/gray fill and CoreText/document layers never paint.
+ */
+static BOOL om_is_cell_sentinel(CGFloat d) {
+    return !isfinite(d) || d >= 9000.0;
+}
+
+static CGFloat om_control_default_height(id cell) {
+    NSInteger sz = 0;
+    if (cell && [cell respondsToSelector:@selector(controlSize)]) {
+        sz = ((NSInteger (*)(id, SEL))objc_msgSend)(cell, @selector(controlSize));
+    }
+    if (sz == 1) return 19.0; /* small */
+    if (sz == 2) return 16.0; /* mini */
+    return 22.0;
+}
+
+static NSSize om_measure_cell_content(id cell) {
+    CGFloat width = 0.0;
+    CGFloat height = om_control_default_height(cell);
+    id font = nil;
+    if (cell && [cell respondsToSelector:@selector(font)]) {
+        font = ((id (*)(id, SEL))objc_msgSend)(cell, @selector(font));
+    }
+    NSString *text = nil;
+    if (cell && [cell respondsToSelector:@selector(title)]) {
+        id t = ((id (*)(id, SEL))objc_msgSend)(cell, @selector(title));
+        if ([t isKindOfClass:[NSString class]] && [t length] > 0) text = t;
+    }
+    if (!text && cell && [cell respondsToSelector:@selector(stringValue)]) {
+        id t = ((id (*)(id, SEL))objc_msgSend)(cell, @selector(stringValue));
+        if ([t isKindOfClass:[NSString class]] && [t length] > 0) text = t;
+    }
+    if (text) {
+        NSDictionary *attrs = font ? @{ @"NSFont": font } : @{};
+        /* NSFontAttributeName may be unavailable this early; sizeWithAttributes accepts NSFont. */
+        SEL sSize = sel_registerName("sizeWithAttributes:");
+        if ([text respondsToSelector:sSize]) {
+            NSSize ts = ((NSSize (*)(id, SEL, id))objc_msgSend)(text, sSize, attrs);
+            if (isfinite(ts.width) && ts.width > 0.0) width += ts.width;
+            if (isfinite(ts.height) && ts.height > height) height = ts.height;
+        }
+    }
+    if (cell && [cell respondsToSelector:@selector(image)]) {
+        id img = ((id (*)(id, SEL))objc_msgSend)(cell, @selector(image));
+        if (img && [img respondsToSelector:@selector(size)]) {
+            NSSize isz = ((NSSize (*)(id, SEL))objc_msgSend)(img, @selector(size));
+            if (isfinite(isz.width) && isz.width > 0.0) width += isz.width + (text ? 4.0 : 0.0);
+            if (isfinite(isz.height) && isz.height > height) height = isz.height;
+        }
+    }
+    if (width < 8.0) width = 8.0;
+    width += 8.0;
+    height += 4.0;
+    if (width > 800.0) width = 800.0;
+    if (height > 200.0) height = 200.0;
+    return NSMakeSize(ceil(width), ceil(height));
+}
+
+static IMP gOrigNSCellCellSize = NULL;
+static IMP gOrigNSCellCellSizeForBounds = NULL;
+static IMP gOrigNSControlSizeToFit = NULL;
+static IMP gOrigSplitAdjustWidths = NULL;
+static IMP gOrigSplitAdjustHeights = NULL;
+static IMP gOrigWindowMakeKey = NULL;
+static int gOMSplitAdjustDepth = 0;
+
+static NSSize om_nscell_cellSize(id self, SEL _cmd) {
+    NSSize s = NSMakeSize(10000.0, 10000.0);
+    if (gOrigNSCellCellSize) {
+        s = ((NSSize (*)(id, SEL))gOrigNSCellCellSize)(self, _cmd);
+    }
+    if (om_is_cell_sentinel(s.width) || om_is_cell_sentinel(s.height)) {
+        return om_measure_cell_content(self);
+    }
+    return s;
+}
+
+static NSSize om_nscell_cellSizeForBounds(id self, SEL _cmd, NSRect rect) {
+    NSSize measured = om_nscell_cellSize(self, @selector(cellSize));
+    CGFloat w = measured.width;
+    CGFloat h = measured.height;
+    if (isfinite(rect.size.width) && rect.size.width > 0.0 && rect.size.width < 9000.0 && w > rect.size.width) {
+        w = rect.size.width;
+    }
+    if (isfinite(rect.size.height) && rect.size.height > 0.0 && rect.size.height < 9000.0 && h > rect.size.height) {
+        h = rect.size.height;
+    }
+    (void)_cmd;
+    return NSMakeSize(w, h);
+}
+
+static void om_nscontrol_sizeToFit(id self, SEL _cmd) {
+    if (gOrigNSControlSizeToFit) {
+        ((void (*)(id, SEL))gOrigNSControlSizeToFit)(self, _cmd);
+    }
+    CGRect f = om_view_frame(self);
+    if (om_is_cell_sentinel(f.size.width) || om_is_cell_sentinel(f.size.height) ||
+        !isfinite(f.size.width) || !isfinite(f.size.height)) {
+        id cell = nil;
+        if ([self respondsToSelector:@selector(cell)]) {
+            cell = ((id (*)(id, SEL))objc_msgSend)(self, @selector(cell));
+        }
+        NSSize s = cell ? om_measure_cell_content(cell) : NSMakeSize(22.0, 22.0);
+        f.size = s;
+        om_view_setFrame(self, f);
+    }
+}
+
+static void om_sanitize_view_tree(id view, int depth) {
+    if (!view || depth > 20) return;
+    CGRect f = om_view_frame(view);
+    BOOL bad = !isfinite(f.origin.x) || !isfinite(f.origin.y) ||
+               !isfinite(f.size.width) || !isfinite(f.size.height);
+    if (bad) {
+        id super = nil;
+        if ([view respondsToSelector:@selector(superview)]) {
+            super = ((id (*)(id, SEL))objc_msgSend)(view, @selector(superview));
+        }
+        CGRect sb = super ? om_view_bounds(super) : CGRectMake(0, 0, 100, 22);
+        if (!isfinite(sb.size.width) || sb.size.width < 1.0) sb.size.width = 100.0;
+        if (!isfinite(sb.size.height) || sb.size.height < 1.0) sb.size.height = 22.0;
+        om_view_setFrame(view, CGRectMake(0, 0, sb.size.width, sb.size.height));
+    }
+    if ([view respondsToSelector:@selector(subviews)]) {
+        NSArray *subs = ((NSArray *(*)(id, SEL))objc_msgSend)(view, @selector(subviews));
+        for (id sub in subs) om_sanitize_view_tree(sub, depth + 1);
+    }
+}
+
+static void om_split_even_distribute(id self, BOOL widths) {
+    CGRect b = om_view_bounds(self);
+    if (![self respondsToSelector:@selector(subviews)]) return;
+    NSArray *subs = ((NSArray *(*)(id, SEL))objc_msgSend)(self, @selector(subviews));
+    NSMutableArray *vis = [NSMutableArray array];
+    for (id v in subs) {
+        if ([v respondsToSelector:@selector(isHidden)] &&
+            ((BOOL (*)(id, SEL))objc_msgSend)(v, @selector(isHidden))) continue;
+        [vis addObject:v];
+    }
+    NSUInteger n = [vis count];
+    if (n == 0) return;
+    CGFloat div = 1.0;
+    if ([self respondsToSelector:@selector(dividerThickness)]) {
+        div = ((CGFloat (*)(id, SEL))objc_msgSend)(self, @selector(dividerThickness));
+        if (!isfinite(div) || div < 0.0 || div > 16.0) div = 1.0;
+    }
+    if (widths) {
+        CGFloat total = isfinite(b.size.width) && b.size.width > 1.0 ? b.size.width : 100.0;
+        CGFloat avail = total - div * (CGFloat)(n > 1 ? n - 1 : 0);
+        if (avail < 1.0) avail = total;
+        CGFloat each = floor(avail / (CGFloat)n);
+        CGFloat x = 0.0;
+        for (NSUInteger i = 0; i < n; i++) {
+            CGFloat w = (i == n - 1) ? (total - x) : each;
+            if (w < 1.0) w = 1.0;
+            CGFloat h = isfinite(b.size.height) && b.size.height > 1.0 ? b.size.height : 100.0;
+            om_view_setFrame([vis objectAtIndex:i], CGRectMake(x, 0.0, w, h));
+            x += w + div;
+        }
+    } else {
+        CGFloat total = isfinite(b.size.height) && b.size.height > 1.0 ? b.size.height : 100.0;
+        CGFloat avail = total - div * (CGFloat)(n > 1 ? n - 1 : 0);
+        if (avail < 1.0) avail = total;
+        CGFloat each = floor(avail / (CGFloat)n);
+        CGFloat y = 0.0;
+        for (NSUInteger i = 0; i < n; i++) {
+            CGFloat h = (i == n - 1) ? (total - y) : each;
+            if (h < 1.0) h = 1.0;
+            CGFloat w = isfinite(b.size.width) && b.size.width > 1.0 ? b.size.width : 100.0;
+            om_view_setFrame([vis objectAtIndex:i], CGRectMake(0.0, y, w, h));
+            y += h + div;
+        }
+    }
+}
+
+static void om_split_adjust_widths(id self, SEL _cmd) {
+    if (gOMSplitAdjustDepth > 4) {
+        if (gOrigSplitAdjustWidths) ((void (*)(id, SEL))gOrigSplitAdjustWidths)(self, _cmd);
+        return;
+    }
+    CGRect b = om_view_bounds(self);
+    NSArray *subs = nil;
+    if ([self respondsToSelector:@selector(subviews)]) {
+        subs = ((NSArray *(*)(id, SEL))objc_msgSend)(self, @selector(subviews));
+    }
+    CGFloat sum = 0.0;
+    NSUInteger vis = 0;
+    for (id v in subs) {
+        if ([v respondsToSelector:@selector(isHidden)] &&
+            ((BOOL (*)(id, SEL))objc_msgSend)(v, @selector(isHidden))) continue;
+        CGRect f = om_view_frame(v);
+        if (isfinite(f.size.width) && f.size.width > 0.0) sum += f.size.width;
+        vis++;
+    }
+    gOMSplitAdjustDepth++;
+    if (vis >= 2 && (!(sum > 0.5) || !isfinite(sum) || !isfinite(b.size.width) || b.size.width <= 2.0)) {
+        /* Avoid PureDarwin's ratio = available/sum divide-by-zero. */
+        om_split_even_distribute(self, YES);
+        om_sanitize_view_tree(self, 0);
+        gOMSplitAdjustDepth--;
+        return;
+    }
+    if (gOrigSplitAdjustWidths) {
+        ((void (*)(id, SEL))gOrigSplitAdjustWidths)(self, _cmd);
+    }
+    om_sanitize_view_tree(self, 0);
+    gOMSplitAdjustDepth--;
+}
+
+static void om_split_adjust_heights(id self, SEL _cmd) {
+    if (gOMSplitAdjustDepth > 4) {
+        if (gOrigSplitAdjustHeights) ((void (*)(id, SEL))gOrigSplitAdjustHeights)(self, _cmd);
+        return;
+    }
+    CGRect b = om_view_bounds(self);
+    NSArray *subs = nil;
+    if ([self respondsToSelector:@selector(subviews)]) {
+        subs = ((NSArray *(*)(id, SEL))objc_msgSend)(self, @selector(subviews));
+    }
+    CGFloat sum = 0.0;
+    NSUInteger vis = 0;
+    for (id v in subs) {
+        if ([v respondsToSelector:@selector(isHidden)] &&
+            ((BOOL (*)(id, SEL))objc_msgSend)(v, @selector(isHidden))) continue;
+        CGRect f = om_view_frame(v);
+        if (isfinite(f.size.height) && f.size.height > 0.0) sum += f.size.height;
+        vis++;
+    }
+    gOMSplitAdjustDepth++;
+    if (vis >= 2 && (!(sum > 0.5) || !isfinite(sum) || !isfinite(b.size.height) || b.size.height <= 2.0)) {
+        om_split_even_distribute(self, NO);
+        om_sanitize_view_tree(self, 0);
+        gOMSplitAdjustDepth--;
+        return;
+    }
+    if (gOrigSplitAdjustHeights) {
+        ((void (*)(id, SEL))gOrigSplitAdjustHeights)(self, _cmd);
+    }
+    om_sanitize_view_tree(self, 0);
+    gOMSplitAdjustDepth--;
+}
+
+static void om_force_window_paint(id window) {
+    if (!window) return;
+    id content = nil;
+    if ([window respondsToSelector:@selector(contentView)]) {
+        content = ((id (*)(id, SEL))objc_msgSend)(window, @selector(contentView));
+    }
+    if (content) {
+        om_sanitize_view_tree(content, 0);
+        if ([content respondsToSelector:@selector(layoutSubtreeIfNeeded)]) {
+            ((void (*)(id, SEL))objc_msgSend)(content, @selector(layoutSubtreeIfNeeded));
+        }
+        if ([content respondsToSelector:@selector(setNeedsDisplay:)]) {
+            ((void (*)(id, SEL, BOOL))objc_msgSend)(content, @selector(setNeedsDisplay:), YES);
+        }
+        /* SwiftUI hosting views need an explicit layout pass on PureDarwin. */
+        if ([content respondsToSelector:@selector(subviews)]) {
+            NSArray *subs = ((NSArray *(*)(id, SEL))objc_msgSend)(content, @selector(subviews));
+            for (id sub in subs) {
+                const char *cn = class_getName(object_getClass(sub));
+                if (cn && (strstr(cn, "Hosting") != NULL || strstr(cn, "SwiftUI") != NULL)) {
+                    if ([sub respondsToSelector:@selector(layoutSubtreeIfNeeded)]) {
+                        ((void (*)(id, SEL))objc_msgSend)(sub, @selector(layoutSubtreeIfNeeded));
+                    }
+                    if ([sub respondsToSelector:@selector(setNeedsDisplay:)]) {
+                        ((void (*)(id, SEL, BOOL))objc_msgSend)(sub, @selector(setNeedsDisplay:), YES);
+                    }
+                }
+            }
+        }
+        if ([content respondsToSelector:@selector(displayIfNeeded)]) {
+            ((void (*)(id, SEL))objc_msgSend)(content, @selector(displayIfNeeded));
+        }
+    }
+    if ([window respondsToSelector:@selector(displayIfNeeded)]) {
+        ((void (*)(id, SEL))objc_msgSend)(window, @selector(displayIfNeeded));
+    }
+    if ([window respondsToSelector:@selector(flushWindowIfNeeded)]) {
+        ((void (*)(id, SEL))objc_msgSend)(window, @selector(flushWindowIfNeeded));
+    }
+}
+
+static void om_window_makeKeyAndOrderFront(id self, SEL _cmd, id sender) {
+    if (gOrigWindowMakeKey) {
+        ((void (*)(id, SEL, id))gOrigWindowMakeKey)(self, _cmd, sender);
+    }
+    om_force_window_paint(self);
+}
+
+
+__attribute__((constructor))
+static void om_install_word_r38_layout_paint_fix(void) {
+    Class cellCls = objc_getClass("NSCell");
+    if (cellCls) {
+        Method mSize = class_getInstanceMethod(cellCls, sel_registerName("cellSize"));
+        if (mSize) gOrigNSCellCellSize = method_setImplementation(mSize, (IMP)om_nscell_cellSize);
+        Method mBounds = class_getInstanceMethod(cellCls, sel_registerName("cellSizeForBounds:"));
+        if (mBounds) gOrigNSCellCellSizeForBounds = method_setImplementation(mBounds, (IMP)om_nscell_cellSizeForBounds);
+    }
+    Class ctrlCls = objc_getClass("NSControl");
+    if (ctrlCls) {
+        Method mFit = class_getInstanceMethod(ctrlCls, sel_registerName("sizeToFit"));
+        if (mFit) gOrigNSControlSizeToFit = method_setImplementation(mFit, (IMP)om_nscontrol_sizeToFit);
+    }
+    Class splitCls = objc_getClass("NSSplitView");
+    if (splitCls) {
+        Method mw = class_getInstanceMethod(splitCls, sel_registerName("_adjustSubviewWidths"));
+        if (mw) gOrigSplitAdjustWidths = method_setImplementation(mw, (IMP)om_split_adjust_widths);
+        Method mh = class_getInstanceMethod(splitCls, sel_registerName("_adjustSubviewHeights"));
+        if (mh) gOrigSplitAdjustHeights = method_setImplementation(mh, (IMP)om_split_adjust_heights);
+    }
+    Class winCls = objc_getClass("NSWindow");
+    if (winCls) {
+        Method mk = class_getInstanceMethod(winCls, sel_registerName("makeKeyAndOrderFront:"));
+        if (mk) gOrigWindowMakeKey = method_setImplementation(mk, (IMP)om_window_makeKeyAndOrderFront);
+    }
+    fprintf(stderr, "[OpenMac] Installed Word r38 NSCell/NSSplitView/backing-store/CALayer paint fixes\n");
 }

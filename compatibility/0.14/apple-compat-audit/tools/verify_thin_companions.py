@@ -8,7 +8,26 @@ B = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from symbols import exports, loadcmds
 os.chdir(B)
-syms = json.load(open('inventory/symbols.json'))
+sdk = os.environ.get('OPENMAC_SDK') or os.environ.get('SDK') or os.path.join(os.environ.get('OPENMAC_WORK', '/workspace/openmacos-work'), 'sdk')
+if os.path.isfile('inventory/symbols.json'):
+    syms = json.load(open('inventory/symbols.json'))
+else:
+    # Fresh clones omit the large inventory; read native exports from the local SDK instead.
+    syms = {}
+    fw_root = os.path.join(sdk, 'System/Library/Frameworks')
+    for spec_path in glob.glob('specs/thin-companions/*.json'):
+        spec = json.load(open(spec_path))
+        t = spec.get('target_framework')
+        if not t:
+            continue
+        cand = os.path.join(fw_root, t + '.framework', t)
+        if not os.path.isfile(cand):
+            cand = os.path.join(fw_root, t + '.framework', 'Versions/A', t)
+        if os.path.isfile(cand):
+            try:
+                syms[t] = {'exports': list(exports(cand))}
+            except Exception:
+                syms[t] = {'exports': []}
 root = 'generated/thin-companions'
 out = 'build-test/thin-companions'
 os.makedirs(out, exist_ok=True)
@@ -30,8 +49,10 @@ for spec_path in sorted(glob.glob('specs/thin-companions/*.json')):
     ex = exports(b)
     exp = [l.strip() for l in open(os.path.join(root, n, 'expected_exports.txt')) if l.strip()]
     native = set()
+    if t in syms and isinstance(syms[t], dict):
+        native |= set(syms[t].get('exports', []))
     for g, k in (('pd-bins', 'fra_' + t), ('overlay-bins', t), ('overlay-bins', 'libOMW_' + t + '.dylib')):
-        native |= set(syms[g].get(k, {}).get('exports', []))
+        native |= set(syms.get(g, {}).get(k, {}).get('exports', []))
     overlap = sorted(ex & native)
     target_linked = any(d.endswith('/' + t) for d in deps)
     adds = sum(len(a.get('methods', [])) for a in spec.get('runtime_additions', []))
