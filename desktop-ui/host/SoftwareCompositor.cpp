@@ -2,6 +2,7 @@
 
 #include "Scene/GradientLayer.h"
 #include "Scene/ImageContent.h"
+#include "Scene/PortalLayer.h"
 
 #include <png.h>
 
@@ -9,6 +10,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <unordered_set>
 #include <vector>
 
 namespace openmacos {
@@ -340,6 +342,13 @@ struct Clip {
     double radius = 0;
 };
 
+struct DrawContext {
+    double dx = 0;
+    double dy = 0;
+    bool replaying = false;
+    const std::unordered_set<const ipr::Layer *> *hiddenSources = nullptr;
+};
+
 void compositeLayer(
     Framebuffer &fb,
     const ipr::Layer &layer,
@@ -347,8 +356,41 @@ void compositeLayer(
     double opacity,
     double scale,
     bool isRoot,
-    Clip clip
+    Clip clip,
+    DrawContext context
 );
+
+void layerWorldOrigin(const ipr::Layer &layer, double scale, double &outX, double &outY) {
+    std::vector<const ipr::Layer *> chain;
+    for (const ipr::Layer *current = &layer; current; current = current->superlayer()) {
+        chain.push_back(current);
+    }
+    outX = 0;
+    outY = 0;
+    for (int index = static_cast<int>(chain.size()) - 2; index >= 0; --index) {
+        const ipr::Layer &current = *chain[static_cast<size_t>(index)];
+        const auto bounds = current.bounds();
+        const auto position = current.position();
+        const auto anchor = current.anchorPoint();
+        outX += (position.x - bounds.size.width * anchor.x - bounds.origin.x) * scale;
+        outY += (position.y - bounds.size.height * anchor.y - bounds.origin.y) * scale;
+    }
+}
+
+void collectHiddenPortalSources(const ipr::Layer &layer, std::unordered_set<const ipr::Layer *> &hidden) {
+    if (const auto *portal = dynamic_cast<const ipr::PortalLayer *>(&layer)) {
+        if (portal->hidesSourceLayer()) {
+            if (const auto source = portal->sourceLayer()) {
+                hidden.insert(source.get());
+            }
+        }
+    }
+    layer.forEachRenderedSublayer([&](const std::shared_ptr<ipr::Layer> &sublayer) {
+        if (sublayer) {
+            collectHiddenPortalSources(*sublayer, hidden);
+        }
+    });
+}
 
 bool looksLikeGlass(const ipr::Layer &layer) {
     const auto bg = layer.backgroundColor();
@@ -365,9 +407,13 @@ void compositeLayer(
     double opacity,
     double scale,
     bool isRoot,
-    Clip clip
+    Clip clip,
+    DrawContext context
 ) {
     if ((!isRoot && !layer.compositesInParent()) || layer.opacity() <= 0) {
+        return;
+    }
+    if (!context.replaying && context.hiddenSources && context.hiddenSources->count(&layer) > 0) {
         return;
     }
     const double layerOpacity = opacity * layer.opacity();
@@ -378,9 +424,47 @@ void compositeLayer(
     const double h = bounds.size.height * scale;
     const double originX = isRoot ? 0.0 : (position.x - bounds.size.width * anchor.x);
     const double originY = isRoot ? 0.0 : (position.y - bounds.size.height * anchor.y);
-    const double x = parent.x + (originX - bounds.origin.x) * scale;
-    const double y = parent.y + (originY - bounds.origin.y) * scale;
+    const double x = parent.x + (originX - bounds.origin.x) * scale + context.dx;
+    const double y = parent.y + (originY - bounds.origin.y) * scale + context.dy;
     const double radius = layer.cornerRadius() * scale;
+
+    if (const auto *portal = dynamic_cast<const ipr::PortalLayer *>(&layer)) {
+        const auto source = portal->sourceLayer();
+        if (!source || source->opacity() <= 0 || w <= 0 || h <= 0) {
+            return;
+        }
+        double sourceX = 0;
+        double sourceY = 0;
+        layerWorldOrigin(*source, scale, sourceX, sourceY);
+        double desiredX = sourceX;
+        double desiredY = sourceY;
+        if (!portal->matchesPosition()) {
+            const double centerX = x + bounds.size.width * anchor.x * scale;
+            const double centerY = y + bounds.size.height * anchor.y * scale;
+            desiredX = centerX - source->bounds().size.width * 0.5 * scale - source->bounds().origin.x * scale;
+            desiredY = centerY - source->bounds().size.height * 0.5 * scale - source->bounds().origin.y * scale;
+        }
+        DrawContext replay = context;
+        replay.dx = context.dx + (desiredX - sourceX);
+        replay.dy = context.dy + (desiredY - sourceY);
+        replay.replaying = true;
+        double sourceParentX = 0;
+        double sourceParentY = 0;
+        if (source->superlayer()) {
+            layerWorldOrigin(*source->superlayer(), scale, sourceParentX, sourceParentY);
+        }
+        compositeLayer(
+            fb,
+            *source,
+            World{sourceParentX, sourceParentY},
+            layerOpacity,
+            scale,
+            source->superlayer() == nullptr,
+            clip,
+            replay
+        );
+        return;
+    }
 
     if (clip.enabled) {
         const double cx = x + w * 0.5;
@@ -432,7 +516,7 @@ void compositeLayer(
 
     layer.forEachRenderedSublayer([&](const std::shared_ptr<ipr::Layer> &sublayer) {
         if (sublayer) {
-            compositeLayer(fb, *sublayer, child, layerOpacity, scale, false, childClip);
+            compositeLayer(fb, *sublayer, child, layerOpacity, scale, false, childClip, context);
         }
     });
 }
@@ -447,7 +531,11 @@ Framebuffer SoftwareCompositor::render(const std::shared_ptr<ipr::Layer> &root, 
     if (!root) {
         return fb;
     }
-    compositeLayer(fb, *root, World{0, 0}, 1.0, scale, true, Clip{});
+    std::unordered_set<const ipr::Layer *> hiddenSources;
+    collectHiddenPortalSources(*root, hiddenSources);
+    DrawContext context;
+    context.hiddenSources = &hiddenSources;
+    compositeLayer(fb, *root, World{0, 0}, 1.0, scale, true, Clip{}, context);
     return fb;
 }
 

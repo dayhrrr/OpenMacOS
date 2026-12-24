@@ -1,6 +1,7 @@
 #include "host/SoftwareCompositor.h"
 #include "shell/DesktopShell.h"
 
+#include <array>
 #include <filesystem>
 #include <iostream>
 #include <string>
@@ -48,6 +49,20 @@ int main() {
     shell.update(0.032);
     auto about = openmacos::SoftwareCompositor::render(shell.rootLayer(), 1280, 800, 1.0);
     expect(about.bgra != desktop.bgra, "About scene changes the rendered desktop");
+
+    shell.showScene(openmacos::ShellScene::ControlCenter);
+    for (int i = 1; i <= 40; ++i) {
+        shell.update(0.032 + i / 60.0);
+    }
+    auto control = openmacos::SoftwareCompositor::render(shell.rootLayer(), 1280, 800, 1.0);
+    auto pixel = [&](int x, int y) {
+        const size_t i = (static_cast<size_t>(y) * 1280u + static_cast<size_t>(x)) * 4u;
+        return std::array<uint8_t, 3>{control.bgra[i + 2], control.bgra[i + 1], control.bgra[i]};
+    };
+    const auto switchKnob = pixel(1206, 123);
+    const auto sliderThumb = pixel(1142, 232);
+    expect(switchKnob[0] > 240 && switchKnob[1] > 240 && switchKnob[2] > 240, "Wi-Fi switch draws its white knob");
+    expect(sliderThumb[0] > 240 && sliderThumb[1] > 240 && sliderThumb[2] > 240, "Sound slider draws its white thumb");
 
     if (failures) {
         std::cerr << failures << " checks failed\n";
