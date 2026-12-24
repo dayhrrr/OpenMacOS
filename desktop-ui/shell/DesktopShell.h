@@ -38,13 +38,14 @@ public:
 private:
     std::shared_ptr<uiui::Label> makeLabel(const std::string &text, double size, uiui::Color color, bool bold = false);
     std::shared_ptr<uiui::Button> makeButton(const std::string &title, std::function<void()> action, bool filled = false);
-    std::shared_ptr<uiui::VisualEffectView> makeGlass(double radius);
+    std::shared_ptr<uiui::VisualEffectView> makeGlass(double radius, bool clear = false);
     std::shared_ptr<uiui::ImageView> makeIcon(const std::string &name);
     std::shared_ptr<const uiui::Image> loadImage(const std::string &relative);
     void stylePanel(const std::shared_ptr<uiui::View> &view, double radius);
     void build();
     void layout();
     void applySceneVisibility();
+    void animatePanel(const std::shared_ptr<uiui::View> &panel, bool visible);
 
     std::string assetRoot_;
     double width_ = 1440;
@@ -68,15 +69,18 @@ private:
     std::shared_ptr<uiui::Button> batteryButton_;
     std::shared_ptr<uiui::Button> spotlightButton_;
     std::shared_ptr<uiui::Button> notifyButton_;
+    std::shared_ptr<uiui::ImageView> volumeIcon_;
+    std::shared_ptr<uiui::ImageView> batteryIcon_;
+    std::shared_ptr<uiui::ImageView> searchIcon_;
     int hoveredDockIndex_ = -1;
 
     std::shared_ptr<uiui::View> desktopIconDisk_;
     std::shared_ptr<uiui::View> desktopIconDocs_;
 
     std::shared_ptr<uiui::VisualEffectView> dock_;
+    std::shared_ptr<uiui::VisualEffectView> dockHoverGlow_;
     std::shared_ptr<uiui::LiquidLensView> dockLens_;
     std::vector<std::shared_ptr<uiui::ImageView>> dockIcons_;
-    std::shared_ptr<uiui::ImageView> dockLogo_;
     std::shared_ptr<uiui::View> dockSeparator_;
     std::shared_ptr<uiui::ImageView> dockTrash_;
     std::vector<std::shared_ptr<uiui::View>> dockDots_;

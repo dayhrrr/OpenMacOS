@@ -82,14 +82,19 @@ int main(int argc, char **argv) {
     }
     shell.resize(width, height);
     shell.showScene(parseScene(sceneName));
+    double clock = 0;
+    auto tick = [&] {
+        clock += 1.0 / 60.0;
+        shell.update(clock);
+    };
     if (sceneName == "desktop") {
-        shell.hover(547, 845);
-        for (int i = 0; i < 20; ++i) {
-            shell.update(nowSeconds());
+        shell.hover(430, 838);
+        for (int i = 0; i < 24; ++i) {
+            tick();
         }
     }
-    for (int i = 0; i < 12; ++i) {
-        shell.update(nowSeconds());
+    for (int i = 0; i < 36; ++i) {
+        tick();
     }
 
     auto framebuffer = openmacos::SoftwareCompositor::render(shell.rootLayer(), width, height, 1.0);
