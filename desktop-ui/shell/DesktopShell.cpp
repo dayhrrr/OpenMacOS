@@ -88,21 +88,19 @@ std::shared_ptr<uiui::Button> DesktopShell::makeButton(const std::string &title,
 }
 
 void DesktopShell::stylePanel(const std::shared_ptr<uiui::View> &view, double radius) {
-    view->setClipsToBounds(true);
+    // Liquid Glass draws its own refraction, edge lighting, and shadow. Clipping or a painted
+    // fill covers that material, so the view stays open and the glass recipe owns the chrome.
+    view->setClipsToBounds(false);
     view->layer()->setCornerRadius(radius);
-    view->layer()->setShadowOpacity(0.28f);
-    view->layer()->setShadowRadius(18);
-    view->layer()->setShadowOffset({0, 8});
-    view->layer()->setShadowColor(ipr::Color{0, 0, 0, 0.28f});
+    view->layer()->setShadowOpacity(0);
 }
 
-std::shared_ptr<uiui::VisualEffectView> DesktopShell::makeGlass(double radius, bool clear) {
+std::shared_ptr<uiui::VisualEffectView> DesktopShell::makeGlass(double radius, bool clear, double tintAmount) {
     auto glass = uiui::GlassEffect::effectWithStyle(clear ? uiui::GlassEffectStyle::Clear : uiui::GlassEffectStyle::Regular);
     glass->setInteractive(true);
-    glass->setTintColor(rgb(1.0f, 1.0f, 1.0f, clear ? 0.18f : 0.28f));
     auto view = std::make_shared<uiui::VisualEffectView>(glass);
     view->setContinuousCornerRadius(radius);
-    view->setBackgroundColor(rgb(1.0f, 1.0f, 1.0f, clear ? 0.16f : 0.28f));
+    view->setGlassTintAmountOverride(tintAmount);
     stylePanel(view, radius);
     return view;
 }
@@ -135,9 +133,7 @@ void DesktopShell::build() {
     desktopIconDisk_ = addDesktopIcon("disk", "OpenMac HD");
     desktopIconDocs_ = addDesktopIcon("documents", "Documents");
 
-    menuBar_ = makeGlass(0);
-    menuBar_->setBackgroundColor(rgb(0.96f, 0.90f, 0.86f, 0.58f));
-    menuBar_->layer()->setShadowOpacity(0.08f);
+    menuBar_ = makeGlass(0, false, 0.58);
     menuBar_->layer()->setCornerRadius(0);
     root->addSubview(menuBar_);
     menuLogo_ = std::make_shared<uiui::ImageView>(logo_);
@@ -170,8 +166,7 @@ void DesktopShell::build() {
     menuBar_->contentView()->addSubview(notifyButton_);
     menuBar_->contentView()->addSubview(clockLabel_);
 
-    finderWindow_ = makeGlass(12);
-    finderWindow_->setBackgroundColor(rgb(0.96f, 0.96f, 0.97f, 0.78f));
+    finderWindow_ = makeGlass(16, false, 0.72);
     root->addSubview(finderWindow_);
     auto closeDot = std::make_shared<uiui::View>();
     auto minDot = std::make_shared<uiui::View>();
@@ -196,9 +191,7 @@ void DesktopShell::build() {
     toolbar->addSubview(iconsMode);
     toolbar->addSubview(listMode);
     toolbar->addSubview(columnsMode);
-    auto sidebar = makeGlass(0);
-    sidebar->setBackgroundColor(rgb(0.93f, 0.93f, 0.94f, 0.62f));
-    sidebar->layer()->setShadowOpacity(0);
+    auto sidebar = makeGlass(0, false, 0.64);
     sidebar->layer()->setCornerRadius(0);
     const char *places[] = {"Recents", "Applications", "Desktop", "Documents", "Downloads", "Pictures", "Music"};
     for (const char *place : places) {
@@ -232,14 +225,9 @@ void DesktopShell::build() {
     finderWindow_->contentView()->addSubview(sidebar);
     finderWindow_->contentView()->addSubview(files);
 
-    dock_ = makeGlass(30, true);
-    dock_->setBackgroundColor(rgb(1.0f, 1.0f, 1.0f, 0.22f));
-    dock_->setClipsToBounds(false);
-    dock_->layer()->setShadowOpacity(0.34f);
+    dock_ = makeGlass(32, true, 0.42);
     root->addSubview(dock_);
-    dockHoverGlow_ = makeGlass(28, true);
-    dockHoverGlow_->setBackgroundColor(rgb(1.0f, 1.0f, 1.0f, 0.22f));
-    dockHoverGlow_->layer()->setShadowOpacity(0);
+    dockHoverGlow_ = makeGlass(28, true, 0.36);
     dockHoverGlow_->setHidden(true);
     dock_->contentView()->addSubview(dockHoverGlow_);
     for (const char *name : {"finder", "textedit", "calendar", "contacts", "settings", "terminal", "activity", "ghostty", "chrome", "word"}) {
@@ -261,8 +249,7 @@ void DesktopShell::build() {
     dockLens_ = std::make_shared<uiui::LiquidLensView>(uiui::LiquidLensStyle::Large);
     dock_->contentView()->addSubview(dockLens_);
 
-    aboutPanel_ = makeGlass(18);
-    aboutPanel_->setBackgroundColor(rgb(0.97f, 0.96f, 0.95f, 0.72f));
+    aboutPanel_ = makeGlass(22, false, 0.66);
     root->addSubview(aboutPanel_);
     aboutLogo_ = std::make_shared<uiui::ImageView>(logo_);
     aboutPanel_->contentView()->addSubview(aboutLogo_);
@@ -277,36 +264,26 @@ void DesktopShell::build() {
     aboutPanel_->contentView()->addSubview(aboutBody);
     aboutPanel_->contentView()->addSubview(makeButton("Close", [this] { showScene(ShellScene::Desktop); }, true));
 
-    controlCenter_ = makeGlass(24, true);
-    controlCenter_->setBackgroundColor(rgb(1.0f, 1.0f, 1.0f, 0.30f));
-    controlCenter_->layer()->setShadowOpacity(0.36f);
+    controlCenter_ = makeGlass(28, false, 0.50);
     root->addSubview(controlCenter_);
     controlCenter_->contentView()->addSubview(makeLabel("Control Center", 18, rgb(0.10f, 0.10f, 0.12f), true));
-    auto wifiTile = makeGlass(16, true);
-    wifiTile->setBackgroundColor(rgb(1.0f, 1.0f, 1.0f, 0.22f));
-    wifiTile->layer()->setShadowOpacity(0);
+    auto wifiTile = makeGlass(18, false, 0.62);
     wifiSwitch_ = std::make_shared<uiui::Switch>();
     wifiSwitch_->setOn(true, false);
     wifiTile->contentView()->addSubview(makeLabel("Wi-Fi", 13, rgb(0.10f, 0.10f, 0.12f), true));
     wifiTile->contentView()->addSubview(makeLabel("OpenMac Lab", 12, rgb(0.32f, 0.32f, 0.36f)));
     wifiTile->contentView()->addSubview(wifiSwitch_);
-    auto volumeTile = makeGlass(16, true);
-    volumeTile->setBackgroundColor(rgb(1.0f, 1.0f, 1.0f, 0.22f));
-    volumeTile->layer()->setShadowOpacity(0);
+    auto volumeTile = makeGlass(18, false, 0.62);
     volumeSlider_ = std::make_shared<uiui::Slider>();
     volumeSlider_->setValue(0.72f);
     volumeTile->contentView()->addSubview(makeLabel("Sound", 13, rgb(0.10f, 0.10f, 0.12f), true));
     volumeTile->contentView()->addSubview(volumeSlider_);
-    auto displayTile = makeGlass(16, true);
-    displayTile->setBackgroundColor(rgb(1.0f, 1.0f, 1.0f, 0.22f));
-    displayTile->layer()->setShadowOpacity(0);
+    auto displayTile = makeGlass(18, false, 0.62);
     brightnessSlider_ = std::make_shared<uiui::Slider>();
     brightnessSlider_->setValue(0.64f);
     displayTile->contentView()->addSubview(makeLabel("Display", 13, rgb(0.10f, 0.10f, 0.12f), true));
     displayTile->contentView()->addSubview(brightnessSlider_);
-    auto appearance = makeGlass(16, true);
-    appearance->setBackgroundColor(rgb(1.0f, 1.0f, 1.0f, 0.22f));
-    appearance->layer()->setShadowOpacity(0);
+    auto appearance = makeGlass(18, false, 0.62);
     auto lightMode = makeLabel("Light", 13, rgb(0.10f, 0.10f, 0.12f), true);
     auto darkMode = makeLabel("Dark", 13, rgb(0.28f, 0.28f, 0.32f));
     auto autoMode = makeLabel("Auto", 13, rgb(0.28f, 0.28f, 0.32f));
@@ -321,29 +298,24 @@ void DesktopShell::build() {
     controlCenter_->contentView()->addSubview(volumeTile);
     controlCenter_->contentView()->addSubview(appearance);
 
-    spotlight_ = makeGlass(16);
-    spotlight_->setBackgroundColor(rgb(0.98f, 0.97f, 0.96f, 0.78f));
+    spotlight_ = makeGlass(20, false, 0.66);
     root->addSubview(spotlight_);
     spotlight_->contentView()->addSubview(makeLabel("Spotlight Search", 18, rgb(0.10f, 0.10f, 0.12f), true));
     spotlight_->contentView()->addSubview(makeLabel("Finder     Terminal     Chrome     Word     About OpenMacOS", 13, rgb(0.32f, 0.32f, 0.36f)));
 
-    notificationCenter_ = makeGlass(18);
-    notificationCenter_->setBackgroundColor(rgb(0.97f, 0.95f, 0.93f, 0.70f));
+    notificationCenter_ = makeGlass(26, false, 0.52);
     root->addSubview(notificationCenter_);
     notificationCenter_->contentView()->addSubview(makeLabel("Notifications", 18, rgb(0.10f, 0.10f, 0.12f), true));
-    auto card1 = makeGlass(14);
-    card1->layer()->setShadowOpacity(0);
+    auto card1 = makeGlass(16, false, 0.64);
     card1->contentView()->addSubview(makeLabel("OpenMacOS", 13, rgb(0.10f, 0.10f, 0.12f), true));
     card1->contentView()->addSubview(makeLabel("Liquid Glass desktop is ready.", 12, rgb(0.32f, 0.32f, 0.36f)));
-    auto card2 = makeGlass(14);
-    card2->layer()->setShadowOpacity(0);
+    auto card2 = makeGlass(16, false, 0.64);
     card2->contentView()->addSubview(makeLabel("Finder", 13, rgb(0.10f, 0.10f, 0.12f), true));
     card2->contentView()->addSubview(makeLabel("Documents folder is available.", 12, rgb(0.32f, 0.32f, 0.36f)));
     notificationCenter_->contentView()->addSubview(card1);
     notificationCenter_->contentView()->addSubview(card2);
 
-    loginPanel_ = makeGlass(20);
-    loginPanel_->setBackgroundColor(rgb(0.97f, 0.96f, 0.95f, 0.74f));
+    loginPanel_ = makeGlass(24, false, 0.64);
     root->addSubview(loginPanel_);
     loginLogo_ = std::make_shared<uiui::ImageView>(logo_);
     loginPanel_->contentView()->addSubview(loginLogo_);
@@ -351,16 +323,14 @@ void DesktopShell::build() {
     loginTitle->setTextAlignment(uiui::TextAlignment::Center);
     auto loginHint = makeLabel("Enter password", 13, rgb(0.32f, 0.32f, 0.36f));
     loginHint->setTextAlignment(uiui::TextAlignment::Center);
-    auto password = makeGlass(10);
-    password->layer()->setShadowOpacity(0);
+    auto password = makeGlass(12, false, 0.58);
     password->contentView()->addSubview(makeLabel("••••••••", 16, rgb(0.16f, 0.16f, 0.18f)));
     loginPanel_->contentView()->addSubview(loginTitle);
     loginPanel_->contentView()->addSubview(loginHint);
     loginPanel_->contentView()->addSubview(password);
     loginPanel_->contentView()->addSubview(makeButton("Continue", [this] { showScene(ShellScene::Desktop); }, true));
 
-    lockPanel_ = makeGlass(20);
-    lockPanel_->setBackgroundColor(rgb(0.97f, 0.96f, 0.95f, 0.74f));
+    lockPanel_ = makeGlass(24, false, 0.64);
     root->addSubview(lockPanel_);
     lockLogo_ = std::make_shared<uiui::ImageView>(logo_);
     lockPanel_->contentView()->addSubview(lockLogo_);

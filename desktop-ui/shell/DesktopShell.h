@@ -46,7 +46,7 @@ public:
 private:
     std::shared_ptr<uiui::Label> makeLabel(const std::string &text, double size, uiui::Color color, bool bold = false);
     std::shared_ptr<uiui::Button> makeButton(const std::string &title, std::function<void()> action, bool filled = false);
-    std::shared_ptr<uiui::VisualEffectView> makeGlass(double radius, bool clear = false);
+    std::shared_ptr<uiui::VisualEffectView> makeGlass(double radius, bool clear = false, double tintAmount = 0.5);
     std::shared_ptr<uiui::ImageView> makeIcon(const std::string &name);
     std::shared_ptr<const uiui::Image> loadImage(const std::string &relative);
     void stylePanel(const std::shared_ptr<uiui::View> &view, double radius);
