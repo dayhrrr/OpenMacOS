@@ -2,7 +2,7 @@
 
 This directory is the OpenMacOS desktop shell. It is independent of the Word AppKit runtime fixes, MT7902/hardware work, and the Apple compatibility audit.
 
-The shell is built with [UiUi](https://github.com/ktiays/UiUi) (MIT), a UIKit-style C++20 UI framework. UiUi uses [IPR](https://github.com/ktiays/IPR) for the layer tree. Liquid Glass surfaces use UiUi `VisualEffectView`, `GlassEffect`, and `LiquidLensView`.
+The shell is built with [UiUi](https://github.com/ktiays/UiUi) (MIT), a UIKit-style C++20 UI framework. UiUi uses [IPR](https://github.com/ktiays/IPR) for the layer tree. Desktop chrome uses the current Mac Liquid Glass material: UiUi `GlassEffect` Regular and Clear, plus `LiquidLensView` on the Dock and controls.
 
 ## What is here
 
@@ -14,7 +14,7 @@ The shell is built with [UiUi](https://github.com/ktiays/UiUi) (MIT), a UIKit-st
 - Linux host that renders the UiUi scene with IPR's WebGPU backend, plus an SDL2 window when a display is available
 - CMake FetchContent of pinned UiUi and IPR commits, with MIT attribution
 
-The desktop is drawn by the UiUi renderer: IPR builds the frame from the UiUi layer tree, and the WebGPU backend executes Liquid Glass, Liquid Lens, blur, and portals. On Linux that backend runs through Dawn and Vulkan, including Mesa lavapipe when no GPU is present.
+The desktop is drawn by the UiUi renderer: IPR builds the frame from the UiUi layer tree, and the WebGPU backend executes Liquid Glass, Liquid Lens, blur, and portals. Glass views leave the material unfilled so refraction, edge lighting, and the system Liquid Glass tint stay visible. On Linux that backend runs through Dawn and Vulkan, including Mesa lavapipe when no GPU is present.
 
 ## Build
 
