@@ -12,6 +12,8 @@ The [`fix/chrome-word-compat`](https://github.com/dayhrrr/OpenMacOS/tree/fix/chr
 
 It also includes the clean-room macOS framework and symbol audit in [`compatibility/0.14/apple-compat-audit/`](compatibility/0.14/apple-compat-audit/): `FRAMEWORK_MATRIX.md`, the `gen_framework_stub.py` stub generator, sources for the 72 missing-framework stubs and 6 thin-framework companions, `NEXT_WAVE_TARGETS.md` and `OVERLAY_NOTES.md` (`_PhotosUI_SwiftUI` needs a local `PhotosUI` binary to rebuild).
 
+Real framework behaviour beyond those stubs lives in [`compatibility/0.14/framework-compat/`](compatibility/0.14/framework-compat/): portable engines for EventKit, MapKit math, PDF parsing, AVAudioPlayer, CoreAnimation layers, SwiftUI layout, Combine, keychain, and related APIs, plus Mach-O inspection tools and a compatibility database. See `framework-compat/STATUS.md` for what moved from placeholder to functional or partial.
+
 The [checkpoint index](docs/checkpoints.md) links to the runtime updates, source patches, fixtures, test evidence and Acer work. The [compatibility kits](builds/) and [0.13 Chrome and Word tests](compatibility/0.13/) document the VM and its build inputs.
 
 ## Current application compatibility

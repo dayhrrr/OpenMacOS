@@ -1,0 +1,72 @@
+[
+  {
+    "name": "host_unit_tests",
+    "ok": true,
+    "output": "52 passed, 0 failed\nobjc foundation tests ok\nhost tests ok\n"
+  },
+  {
+    "name": "darwin_macho_build",
+    "ok": true,
+    "output": "JC_IVAR_$_AVAudioPlayer._pausedAt\n000000000000b5f0 S _OBJC_IVAR_$_AVAudioPlayer._playing\n000000000000b5f8 S _OBJC_IVAR_$_AVAudioPlayer._started\n000000000000b608 S _OBJC_IVAR_$_AVAudioPlayer._volume\n000000000000b170 S _OBJC_METACLASS_$_AVAudioPlayer\n== build/darwin/libOMW_FoundationGaps.dylib ==\n000000000000b4f8 S _OBJC_CLASS_$_NSExtensionContext\n000000000000b4a8 S _OBJC_CLASS_$_NSPersonNameComponentsFormatter\n000000000000b4d0 S _OBJC_METACLASS_$_NSExtensionContext\n000000000000b480 S _OBJC_METACLASS_$_NSPersonNameComponentsFormatter\n== build/darwin/libOMW_Keychain.dylib ==\n0000000000000790 T _SecItemAdd\n00000000000008b0 T _SecItemCopyMatching\n00000000000009d0 T _SecItemDelete\n== build/darwin/libOMW_PDFKitReal.dylib ==\n000000000000b148 S _OBJC_CLASS_$_PDFPage\n000000000000b380 S _OBJC_IVAR_$_PDFPage._data\n000000000000b388 S _OBJC_IVAR_$_PDFPage._doc\n000000000000b390 S _OBJC_IVAR_$_PDFPage._index\n000000000000b170 S _OBJC_METACLASS_$_PDFPage\n== build/darwin/libOMW_QuartzCoreReal.dylib ==\n000000000000b158 S _OBJC_CLASS_$_OMWCALayer\n000000000000b5c0 S _OBJC_IVAR_$_OMWCALayer._layer\n000000000000b5c8 S _OBJC_IVAR_$_OMWCALayer._subs\n000000000000b5d0 S _OBJC_IVAR_$_OMWCALayer._super\n000000000000b180 S _OBJC_METACLASS_$_OMWCALayer\n== build/darwin/libOMW_UTType.dylib ==\n000000000000b1a0 S _OBJC_CLASS_$_UTType\n000000000000b1c8 S _OBJC_METACLASS_$_UTType\n000000000000a030 S _UTTagClassFilenameExtension\n000000000000a038 S _UTTagClassMIMEType\n== build/darwin/libOMW_WebKitReal.dylib ==\n000000000000b1a8 S _OBJC_CLASS_$_WKBackForwardList\n000000000000b158 S _OBJC_CLASS_$_WKBackForwardListItem\n000000000000b248 S _OBJC_CLASS_$_WKFrameInfo\n000000000000b1f8 S _OBJC_CLASS_$_WKNavigationAction\n000000000000b950 S _OBJC_IVAR_$_WKBackForwardList._hist\n000000000000b958 S _OBJC_IVAR_$_WKBackForwardList._items\n000000000000b1d0 S _OBJC_METACLASS_$_WKBackForwardList\n000000000000b180 S _OBJC_METACLASS_$_WKBackForwardListItem\n000000000000b270 S _OBJC_METACLASS_$_WKFrameInfo\n000000000000b220 S _OBJC_METACLASS_$_WKNavigationAction\n== build/darwin/MapKit ==\n000000000000a040 S _MKErrorDomain\n0000000000000b10 T _MKMapPointsPerMeterAtLatitude\n000000000000a048 S _MKMapViewDefaultAnnotationViewReuseIdentifier\n000000000000a050 S _MKMapViewDefaultClusterAnnotationViewReuseIdentifier\n0000000000000b20 T _MKMetersPerMapPointAtLatitude\n000000000000bf58 S _OBJC_CLASS_$_MKLocalSearch\n000000000000bf08 S _OBJC_CLASS_$_MKLocalSearchRequest\n000000000000be18 S _OBJC_CLASS_$_MKMapItem\n000000000000be40 S _OBJC_CLASS_$_MKMapView\n000000000000bda0 S _OBJC_CLASS_$_MKPlacemark\n000000000000bd78 S _OBJC_CLASS_$_MKPointAnnotation\n000000000000be90 S _OBJC_CLASS_$_MKUserLocation\n000000000000bfb8 S _OBJC_IVAR_$_MKMapView._annotations\n000000000000bfc8 S _OBJC_IVAR_$_MKMapView._scrollEnabled\n000000000000bfc0 S _OBJC_IVAR_$_MKMapView._zoomEnabled\n000000000000bf30 S _OBJC_METACLASS_$_MKLocalSearch\n000000000000bee0 S _OBJC_METACLASS_$_MKLocalSearchRequest\n000000000000bdf0 S _OBJC_METACLASS_$_MKMapItem\n000000000000be68 S _OBJC_METACLASS_$_MKMapView\n000000000000bdc8 S _OBJC_METACLASS_$_MKPlacemark\n== build/darwin/SceneKit ==\n000000000000b2d8 S _OBJC_CLASS_$_SCNBox\n000000000000b3f0 S _OBJC_CLASS_$_SCNCamera\n000000000000b288 S _OBJC_CLASS_$_SCNGeometry\n000000000000b3c8 S _OBJC_CLASS_$_SCNLight\n000000000000b378 S _OBJC_CLASS_$_SCNMaterial\n000000000000b170 S _OBJC_CLASS_$_SCNNode\n000000000000b1c0 S _OBJC_CLASS_$_SCNScene\n000000000000b328 S _OBJC_CLASS_$_SCNSphere\n000000000000b238 S _OBJC_CLASS_$_SCNView\n000000000000c090 S _OBJC_IVAR_$_SCNNode._children\n000000000000c088 S _OBJC_IVAR_$_SCNNode._node\n000000000000b2b0 S _OBJC_METACLASS_$_SCNBox\n000000000000b418 S _OBJC_METACLASS_$_SCNCamera\n000000000000b260 S _OBJC_METACLASS_$_SCNGeometry\n000000000000b3a0 S _OBJC_METACLASS_$_SCNLight\n000000000000b350 S _OBJC_METACLASS_$_SCNMaterial\n000000000000b198 S _OBJC_METACLASS_$_SCNNode\n000000000000b1e8 S _OBJC_METACLASS_$_SCNScene\n000000000000b300 S _OBJC_METACLASS_$_SCNSphere\n000000000000b210 S _OBJC_METACLASS_$_SCNView\n"
+  },
+  {
+    "name": "abi:EventKit",
+    "ok": true,
+    "exports": 15,
+    "install_name": "/System/Library/Frameworks/EventKit.framework/Versions/A/EventKit"
+  },
+  {
+    "name": "abi:MapKit",
+    "ok": true,
+    "exports": 22,
+    "install_name": "/System/Library/Frameworks/MapKit.framework/Versions/A/MapKit"
+  },
+  {
+    "name": "abi:SceneKit",
+    "ok": true,
+    "exports": 21,
+    "install_name": "/System/Library/Frameworks/SceneKit.framework/Versions/A/SceneKit"
+  },
+  {
+    "name": "abi:libOMW_AVFAudioReal.dylib",
+    "ok": true,
+    "exports": 9,
+    "install_name": "/usr/lib/libOMW_AVFAudioReal.dylib"
+  },
+  {
+    "name": "abi:libOMW_FoundationGaps.dylib",
+    "ok": true,
+    "exports": 4,
+    "install_name": "/usr/lib/libOMW_FoundationGaps.dylib"
+  },
+  {
+    "name": "abi:libOMW_Keychain.dylib",
+    "ok": true,
+    "exports": 3,
+    "install_name": "/usr/lib/libOMW_Keychain.dylib"
+  },
+  {
+    "name": "abi:libOMW_PDFKitReal.dylib",
+    "ok": true,
+    "exports": 5,
+    "install_name": "/usr/lib/libOMW_PDFKitReal.dylib"
+  },
+  {
+    "name": "abi:libOMW_QuartzCoreReal.dylib",
+    "ok": true,
+    "exports": 5,
+    "install_name": "/usr/lib/libOMW_QuartzCoreReal.dylib"
+  },
+  {
+    "name": "abi:libOMW_UTType.dylib",
+    "ok": true,
+    "exports": 4,
+    "install_name": "/usr/lib/libOMW_UTType.dylib"
+  },
+  {
+    "name": "abi:libOMW_WebKitReal.dylib",
+    "ok": true,
+    "exports": 10,
+    "install_name": "/usr/lib/libOMW_WebKitReal.dylib"
+  }
+]

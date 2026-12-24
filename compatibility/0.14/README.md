@@ -26,3 +26,4 @@ All tests below were executed in headless `qemu-system-x86_64` (`-machine q35,ac
 - `tools/stage_puredarwin.py` — GPT-aware PureDarwin/OpenMac VM staging script (supports both 61 MiB PureDarwin and 65 MiB OpenMac root offsets, `PrivateFrameworks`, and `--fast-argon`).
 - `tools/guest-probe-014.sh` — POSIX `/bin/sh` guest probe (PureDarwin 2026.12 ships `/bin/sh` and `/bin/zsh`, not `/bin/bash`).
 - `evidence/` — Raw QEMU serial logs and QMP framebuffer PNG captures from live runs.
+- `framework-compat/` — Real framework engines, Darwin dylib sources, Mach-O inspector, and compatibility database. See `framework-compat/STATUS.md`.
