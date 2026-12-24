@@ -133,8 +133,10 @@ checkout; these directories are ignored by `.gitignore`. Each build also writes 
 OpenMac manifest (`manifest-fragment.json` or `manifest-runtime-fixes.json`) listing
 every output file and its install target.
 
-These five builds were re-run successfully from a clean copy of this branch on
-December 23, 2026 with `clang-19`/`ld64.lld-19` and the PureDarwin 2026.12 SDK.
+These five builds, plus `providers/build-appkit-runtime-fixes.sh` and
+`apple-compat-audit/build_all.sh`, can be run from a fresh clone with
+`scripts/build-from-clone.sh` once `OPENMAC_SDK` points at libraries extracted
+from your PureDarwin 2026.12 image.
 
 ### Environment variables
 
@@ -210,7 +212,7 @@ and the locally built overlay/snapshot files.
 | --- | --- | --- |
 | **Ghostty 1.4.0** | **Verified**: shell works and a second tab opens (`fast-ghostty-r41`, alive 165 s, zero crashes). | `evidence/r41-ghostty-echo.png`, `evidence/r41-ghostty-tab2.png`. Caveats: no visible tab bar strip, minor title-bar byte glitches, switching back to the first tab untested. |
 | **Google Chrome for Testing 158** | Rendered the local test page showing `42` (`r10`, in-process NetworkService, `-nic none`). | `evidence/r10-chrome-t80.png`. Live online browsing is **unverified**. |
-| **Microsoft Word 16.106** | **Active bring-up.** `r36` stayed alive for 420 s with zero crashes, exceptions or unrecognized selectors, and the main layout expanded (1120x720 root stack, split view, ribbon, message bar, status bar). | `evidence/r33-word-t300.png` is from an earlier run. Currently being fixed: `CUIRibbonTabBarView` growing to a 10002 px height, and a `NaN` width in `WDFlipView` that collapses the document layers to 0x0. Word does not paint its document yet. |
+| **Microsoft Word 16.106** | **Active bring-up.** Root causes confirmed from PureDarwin AppKit: `-[NSCell cellSize]` returns the Cocotron 10000×10000 sentinel (`0x3c850`), and `-[NSSplitView _adjustSubviewWidths]` divides by the sum of pane widths (`0x1444b4`), which becomes Inf/NaN when panes start at 0. `AppKitRuntimeFixes.m` now measures sentinel cells, sanitizes split-view NaN frames, paints CALayer `renderInContext:`, and forces window display/flush. A native AppKit fixture passed in QEMU serial output (`evidence/appkit-fixture-serial.log`): cellSize `48×26`, split panes `397×600` / `398×600`, 1120×720 window. `evidence/appkit-fixture.png` is the contemporaneous framebuffer, which was still on PureDarwin's first-boot password screen; it is not a Word or fixture-window capture. Word Ribbon/document paint still needs a user-supplied Word.app; this clone does not ship Word. | `evidence/r33-word-t300.png` is an earlier solid-blue Word window. The AppKit fixture is not a Word UI result. |
 | **MT7902 Wi-Fi kext** | Source committed; parked until the Word/Chrome boot work is done. | Needs building inside PureDarwin's kernel build and **physical testing on an Acer Aspire A315-24P**. Not tested on hardware. |
 
 ## 9. Why aren't `.app`, `.dylib`, `.kext`, or `.img` files in this repo?

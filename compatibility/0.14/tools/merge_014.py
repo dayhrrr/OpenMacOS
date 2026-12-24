@@ -99,7 +99,11 @@ def main():
                 print(f"    [SKIP] {label}: keeping native PureDarwin /usr/bin/login")
                 continue
             fname = e["file"]
-            src = find_payload_file(base_dir, fname)
+            try:
+                src = find_payload_file(base_dir, fname)
+            except FileNotFoundError:
+                print(f"    [SKIP] {label}: missing payload {fname}")
+                continue
             real_target, sdk_path = resolve_real_sdk_target(target)
             if "previous" in e and sdk_path is not None:
                 # Check if this is purely LC_REEXPORT_DYLIB additions on top of SDK original
@@ -132,12 +136,41 @@ def main():
         for rw in data.get("reexport_wiring", []):
             record_reexport(rw["framework"], rw["reexport"])
 
+    def first_existing(paths):
+        for p in paths:
+            if p.is_file() or p.is_dir():
+                return p
+        return paths[0]
+
+    repo014 = Path(_REPO) / "compatibility" / "0.14"
     # Ingest in clean order (NEVER ingesting 0.13 libSystem/CoreML/CoreMedia!)
-    ingest_manifest("parallel-runtime", Path(_WORK + "/parallel-runtime/out/manifest-fragment.json"), Path(_WORK + "/parallel-runtime/out"))
-    ingest_manifest("parallel-chrome", Path(_WORK + "/parallel-chrome/manifest-fragment.json"), Path(_WORK + "/parallel-chrome"))
-    ingest_manifest("parallel-chrome-runtime-fixes", Path(_WORK + "/parallel-chrome/runtime-fixes/manifest-runtime-fixes.json"), Path(_WORK + "/parallel-chrome/runtime-fixes"))
-    ingest_manifest("parallel-ghostty", Path(_WORK + "/parallel-ghostty/manifest-fragment.json"), Path(_WORK + "/parallel-ghostty"))
+    runtime_out = first_existing([
+        Path(_WORK + "/parallel-runtime/out"),
+        repo014 / "providers" / "runtime" / "out",
+    ])
+    ingest_manifest("parallel-runtime", runtime_out / "manifest-fragment.json", runtime_out)
+    chrome_dir = first_existing([
+        Path(_WORK + "/parallel-chrome"),
+        repo014 / "providers" / "chrome",
+    ])
+    ingest_manifest("parallel-chrome", chrome_dir / "manifest-fragment.json", chrome_dir)
+    chrome_rf = first_existing([
+        Path(_WORK + "/parallel-chrome/runtime-fixes"),
+        repo014 / "providers" / "chrome-runtime-fixes",
+    ])
+    ingest_manifest("parallel-chrome-runtime-fixes", chrome_rf / "manifest-runtime-fixes.json", chrome_rf)
+    ghostty_dir = first_existing([
+        Path(_WORK + "/parallel-ghostty"),
+        repo014 / "providers" / "ghostty",
+    ])
+    ingest_manifest("parallel-ghostty", ghostty_dir / "manifest-fragment.json", ghostty_dir)
+    word_dir = first_existing([
+        Path(_WORK + "/parallel-word"),
+        repo014 / "providers" / "word",
+    ])
+    ingest_manifest("parallel-word", word_dir / "manifest-fragment.json", word_dir)
     ingest_manifest("parallel-word-swift-real", Path(_WORK + "/parallel-word/swift-real/manifest-swift-real.json"), Path(_WORK + "/parallel-word/swift-real/out"))
+    ingest_manifest("repo-word-swift-real", repo014 / "providers" / "word" / "swift-real" / "manifest-swift-real.json", repo014 / "providers" / "word" / "swift-real" / "out")
 
     # Override libOMW_System.dylib with our minimal 1-symbol version (backtrace_image_offsets only)
     # so it NEVER shadows PureDarwin 2026.12 libSystem.B.dylib (vm_page_mask, mach_msg_overwrite, vm_read, etc.)!
@@ -149,9 +182,18 @@ def main():
     status_fix = Path(_WORK + "/overlay-014-fixes/libOpenMacAppKitStatusItemFix.dylib")
     if not status_fix.is_file():
         status_fix = Path(_WORK + "/overlay-chrome-live/payload/libOpenMacAppKitStatusItemFix.dylib")
+    if not status_fix.is_file():
+        status_fix = Path(_REPO) / "compatibility" / "0.14" / "providers" / "out" / "libOpenMacAppKitStatusItemFix.dylib"
     if status_fix.is_file():
         standalone["/usr/lib/libOpenMacAppKitStatusItemFix.dylib"] = (status_fix, "libOpenMacAppKitStatusItemFix.dylib", "appkit-runtime-fixes")
         record_reexport("/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit", "/usr/lib/libOpenMacAppKitStatusItemFix.dylib")
+
+    # Integrate compile-verified missing-framework stubs. Never overwrite native PureDarwin frameworks.
+    stub_overlay = Path(_WORK + "/framework-stubs-overlay")
+    if not (stub_overlay / "manifest.json").is_file():
+        stub_overlay = Path(_REPO) / "compatibility" / "0.14" / "apple-compat-audit" / "overlay"
+    if (stub_overlay / "manifest.json").is_file():
+        ingest_manifest("framework-stubs", stub_overlay / "manifest.json", stub_overlay)
 
     # Add PhotosUI from 0.13 (missing in PureDarwin 2026.12)
     pui = Path(_WORK + "/overlays/0.13/OpenMac-0.13-Test-Overlay/overlay/payload/PhotosUI")

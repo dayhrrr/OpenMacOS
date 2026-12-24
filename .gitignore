@@ -10,6 +10,11 @@ compatibility/0.14/**/__pycache__/
 # (see compatibility/0.14/hardware/mt7902/src-build/shim-include/README.md)
 compatibility/0.14/hardware/mt7902/src-build/shim-include/IOKit/
 
+# Local stub overlay payloads and PhotosUI link stand-in (rebuild with build_all.sh)
+compatibility/0.14/apple-compat-audit/overlay/
+compatibility/0.14/apple-compat-audit/inventory/overlay-bins/
+compatibility/0.14/providers/out/
+
 # Never commit VM images, app bundles, or compiled Mach-O/kext outputs
 *.img
 *.qcow2
@@ -20,3 +25,30 @@ compatibility/0.14/hardware/mt7902/src-build/shim-include/IOKit/
 *.o
 *.a
 *.so
+
+# Local PureDarwin image, extracted SDK, VM disks, and QEMU work files
+openmacos-work/
+openmacos-logs/
+
+# Local compile-test copies of stub dylibs
+compatibility/0.14/apple-compat-audit/build-test/*
+!compatibility/0.14/apple-compat-audit/build-test/verification.txt
+!compatibility/0.14/apple-compat-audit/build-test/verification.json
+!compatibility/0.14/apple-compat-audit/build-test/selftest/
+!compatibility/0.14/apple-compat-audit/build-test/thin-companions/
+compatibility/0.14/apple-compat-audit/build-test/thin-companions/*
+!compatibility/0.14/apple-compat-audit/build-test/thin-companions/verification.txt
+!compatibility/0.14/apple-compat-audit/build-test/thin-companions/verification.json
+
+# Compiled stub Mach-O binaries (no extension)
+compatibility/0.14/apple-compat-audit/generated/*/[A-Za-z_]*
+!compatibility/0.14/apple-compat-audit/generated/*/*.m
+!compatibility/0.14/apple-compat-audit/generated/*/*.c
+!compatibility/0.14/apple-compat-audit/generated/*/*.sh
+!compatibility/0.14/apple-compat-audit/generated/*/Makefile
+!compatibility/0.14/apple-compat-audit/generated/*/expected_exports.txt
+compatibility/0.14/apple-compat-audit/generated/thin-companions/*/[A-Za-z_]*
+!compatibility/0.14/apple-compat-audit/generated/thin-companions/*/*.m
+!compatibility/0.14/apple-compat-audit/generated/thin-companions/*/*.c
+!compatibility/0.14/apple-compat-audit/generated/thin-companions/*/*.sh
+!compatibility/0.14/apple-compat-audit/generated/thin-companions/*/expected_exports.txt

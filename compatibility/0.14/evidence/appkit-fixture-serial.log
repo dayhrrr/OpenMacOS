@@ -1,0 +1,58 @@
+OPENMAC_TEST appkit-runtime-fixes
+PDSerialHID: listening for SOH lines on the serial console
+HID: Legacy shim 2
+<array ID="0"></array>
+pdkext: loaded /Library/KernelCollections/AuxiliaryKernelExtensions.kc
+pdkext: the kernel took 3978 ms
+prime_notifications: no keys
+Network configuration not updated
+Darwin 25.5.0 x86_64
+-rwxr-xr-x 1 root wheel 110128 2026-12-24 06:50 /usr/lib/libOpenMacAppKitStatusItemFix.dylib
+-rwxr-xr-x 1 root wheel  23616 2026-12-24 06:50 /usr/local/lib/appkit-runtime-fixes-fixture
+pdauthd: listening on /var/run/pdauthd.sock
+[1m[7m%[m[1m[0m                                                                                                    [0m[m[m[J[32muser@puredarwin[39m [1m[34m~[39m[0m % [K[?2004hneuswc: IOGOPFramebuffer opened (0x0)
+neuswc: IOGOPFramebuffer opened (0x0)
+neuswc: drawing to IOGOPFramebuffer
+neuswc: drawing to IOGOPFramebuffer
+neuswc: no presenter, copying into the mapped framebuffer
+neuswc: no presenter, copying into the mapped framebuffer
+IOFramebuffer: 1280x800 32 bpp pitch 5120
+neuswc: no GPU driver (no /dev/dri, no GPU scanout), compositing on the CPU
+OPENMAC_WAYLAND ready=wayland-0 t=8
+gltest: gles triangle on intel
+gltest: pdgltri: EGL 1.5, Mesa Project
+gltest: pdgltri: GL_VENDOR Mesa
+gltest: pdgltri: GL_RENDERER llvmpipe (LLVM 21.1.8, 256 bits)
+gltest: pdgltri: GL_VERSION OpenGL ES 3.2 Mesa 26.1.6
+gltest: pdgltri: centre ff8800ff, corner 0000ffff, glGetError 0x0
+gltest: pdgltri: triangle drawn and read back
+gltest: done
+
+OPENMAC_SHOT appkit-fixture
+[OpenMac] Installed NSStackView & NSSplitView layout collapse fix
+[OpenMac] Installed CALayer struct-subfield KVC fix
+[OpenMac] Installed NSScrollView magnification + AirSpace batch fixes
+[OpenMac] Installed Word r38 NSCell/NSSplitView/backing-store/CALayer paint fixes
+NSCell cellSize = 48.0 x 26.0
+PASS cellSize finite
+PASS cellSize not 10000 sentinel
+PASS cellSize measured content
+NSCell cellSizeForBounds(10000) = 48.0 x 26.0
+PASS cellSizeForBounds clamps sentinel bounds
+split left=397.0x600.0 right=398.0x600.0
+PASS left pane finite
+PASS right pane finite
+PASS split panes expanded from 0
+PASS split panes have height
+PASS window visible
+PASS buffered backing store
+PASS window keeps 1120x720 content
+PASS CALayer class present
+PASS CALayer renderInContext:
+PASS CALayer convertPoint:fromLayer:
+OPENMAC_APPKIT_FIXTURE_OK fails=0
+2026-12-24 06:51:57.502 appkit-runtime-fixes-fixture[125] NSApplication: waiting for a main menu to publish
+
+OPENMAC_RESULT appkit-runtime-fixes 0
+
+OPENMAC_PROBE_COMPLETE

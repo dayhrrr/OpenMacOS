@@ -1,10 +1,9 @@
 # Next-wave implementation targets (real behaviour beyond link/dlopen stubs)
 
-Status baseline (Phase 2, 2026-12-23): all 72 missing frameworks have compile-verified clean-room stubs, and 6 thin frameworks have compile-verified companion dylibs.
-Everything below is **not implemented yet**. Nothing here has been loaded in PureDarwin/QEMU. Ordered by expected impact on real macOS apps, based on read-only evidence from Word, Chrome for Testing and Ghostty binaries/logs.
+Status baseline (2026-12-24): all 72 missing frameworks have compile-verified clean-room stubs, and 6 thin frameworks have compile-verified companion dylibs. Those stubs remain **placeholders**. `AppKitRuntimeFixes.m` now implements the NSCell 10000 sentinel replacement, NSSplitView NaN sanitizer, CALayer `renderInContext:`, and window display/flush. A native AppKit fixture was runtime-verified in QEMU on PureDarwin 2026.12 (`evidence/appkit-fixture.png`, `evidence/appkit-fixture-serial.log`). Word itself was not run in this environment because Word.app is not in the repository.
 
 ## Wave A - runtime gaps seen in current target apps
-1. **AppKit/Foundation layout & selector fixes (Word r36/r37)**: `NSCell cellSize` 10000x10000 sentinel, `NSSplitView` divide-by-zero -> NaN. Owned by the Word workstream (`AppKitRuntimeFixes.m`); audit record in `specs/appkit_foundation_quartzcore_gap_audit.json`.
+1. **Word document/Ribbon paint**: after the cellSize/split-view fixes, re-run Word 16.106 with a user-supplied app bundle and capture PD-VIEWS + screenshots. Do not fake the Ribbon or document text.
 2. **AppKit/Foundation selectors with no static evidence anywhere**: `maxMagnification` (Word `ASInternalScrollView`), `initForAppearance:`, `initWithRenderPassDescriptor:` (Ghostty list). See `specs/thin-companions/AppKit_Foundation_QuartzCore_gaps.json`.
 3. **Foundation classes absent**: `NSPersonNameComponentsFormatter`, `NSExtensionContext`.
 4. **QuartzCore / CoreAnimation presentation**: Metal -> SPIR-V -> Wayland surface presentation is the blocker for visible windows (Chrome/Word/Ghostty 0.14 evidence). Needs real rendering work, not stubs.

@@ -215,7 +215,7 @@ def main() -> int:
             daemon = scratch / "probe.plist"
             daemon.write_bytes(plistlib.dumps({
                 "Label": "org.openmac.compatibility-probe",
-                "ProgramArguments": ["/bin/bash", guest_script],
+                "ProgramArguments": ["/bin/sh", guest_script],
                 "RunAtLoad": True,
                 "StandardOutPath": "/dev/console",
                 "StandardErrorPath": "/dev/console",

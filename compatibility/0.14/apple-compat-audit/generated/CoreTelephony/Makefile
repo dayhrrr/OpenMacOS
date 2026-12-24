@@ -3,7 +3,7 @@ SDK ?= /workspace/openmacos-work/sdk
 CC := clang-19
 LD := ld64.lld-19
 CFLAGS := -target x86_64-apple-macos26.5 -O2 -fPIC -fblocks -isystem $(SDK)/usr/include \
-          -F $(SDK)/System/Library/Frameworks -include /workspace/openmacos/compatibility/0.9/Source/Sources/availability-compat.h \
+          -F $(SDK)/System/Library/Frameworks -include /workspace/compatibility/0.9/Source/Sources/availability-compat.h \
           -D_DARWIN_C_SOURCE -Wno-nullability-completeness -Wno-objc-missing-super-calls
 LDFLAGS := -arch x86_64 -platform_version macos 26.5 26.5 -no_fixup_chains -syslibroot $(SDK)
 

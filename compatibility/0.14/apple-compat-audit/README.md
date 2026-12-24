@@ -10,7 +10,9 @@ No Apple binaries were copied into publishable output, disassembled for code reu
 - `LinkPresentation` nullability warning fixed (`userInfo:nil` -> `userInfo:@{}`); no stub or companion source emits compiler warnings now.
 - Overlay manifest discrepancy documented in `OVERLAY_NOTES.md`.
 - Next-wave targets for real behaviour: `NEXT_WAVE_TARGETS.md`.
-- **Nothing has been loaded in PureDarwin/QEMU.** Verification is compilation plus Mach-O inspection (filetype, CPU, install_name, re-exports, expected exports, overlap with native exports).
+- Stub verification remains compilation plus Mach-O inspection (filetype, CPU, install_name, re-exports, expected exports, overlap with native exports). The stubs are **placeholders**.
+- `tools/integrate_stubs_overlay.py` copies built stubs into `overlay/` for `merge_014.py`. `_PhotosUI_SwiftUI` links against a local OpenMac 0.13 PhotosUI extracted from `builds/OpenMac-0.13-Test-Overlay.zip`.
+- `build_all.sh` and generated `build.sh` files honor `OPENMAC_SDK` / `OPENMAC_AVAILABILITY_H` instead of hardcoded author paths.
 
 ## Files
 - `FRAMEWORK_MATRIX.md`, `framework_matrix.json` - per-framework status, tier, export/class counts, gaps, caveats, stub spec, Phase 2 results.
