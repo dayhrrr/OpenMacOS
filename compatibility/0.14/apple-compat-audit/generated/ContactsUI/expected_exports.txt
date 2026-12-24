@@ -1,0 +1,4 @@
+_OBJC_CLASS_$_CNAvatarView
+_OBJC_CLASS_$_CNContactPicker
+_OBJC_CLASS_$_CNContactPickerViewController
+_OBJC_CLASS_$_CNContactViewController

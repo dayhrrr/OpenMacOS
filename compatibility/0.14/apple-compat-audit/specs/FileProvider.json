@@ -1,0 +1,86 @@
+{
+  "framework": "FileProvider",
+  "install_name": "/System/Library/Frameworks/FileProvider.framework/Versions/A/FileProvider",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. File Provider domains/extensions; no provider extensions, domain listing returns empty + no error.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "NSFileProviderErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "NSFileProviderDomainDidChangeNotification",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "NSFileProviderManager",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "defaultManager",
+          "ret": "NSFileProviderManager *",
+          "args": [],
+          "body": "static NSFileProviderManager *s; static dispatch_once_t o; dispatch_once(&o, ^{ s = [[NSFileProviderManager alloc] init]; }); return s;",
+          "cls": true
+        },
+        {
+          "sel": "getDomainsWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { ((void (^)(NSArray *, NSError *))h)([NSArray array], nil); }",
+          "cls": true
+        },
+        {
+          "sel": "signalEnumeratorForContainerItemIdentifier:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "NSString *",
+              "i"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)i; if (h) { ((void (^)(NSError *))h)(nil); }"
+        }
+      ]
+    },
+    {
+      "name": "NSFileProviderDomain",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "displayName",
+          "type": "NSString *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "NSFileProviderExtension",
+      "super": "NSObject"
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

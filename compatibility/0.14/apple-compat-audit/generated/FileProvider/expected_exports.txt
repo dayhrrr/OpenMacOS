@@ -1,0 +1,5 @@
+_NSFileProviderDomainDidChangeNotification
+_NSFileProviderErrorDomain
+_OBJC_CLASS_$_NSFileProviderDomain
+_OBJC_CLASS_$_NSFileProviderExtension
+_OBJC_CLASS_$_NSFileProviderManager

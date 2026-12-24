@@ -1,0 +1,14 @@
+{
+  "framework": "_PhotosUI_SwiftUI",
+  "install_name": "/System/Library/Frameworks/_PhotosUI_SwiftUI.framework/Versions/A/_PhotosUI_SwiftUI",
+  "language": "c",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. SwiftUI overlay glue for PhotosUI; re-exports overlay-014's PhotosUI and native SwiftUI. Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised.",
+  "reexport": [
+    "/System/Library/Frameworks/PhotosUI.framework/Versions/A/PhotosUI",
+    "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI"
+  ],
+  "functions": [],
+  "reexport_link_paths": {
+    "/System/Library/Frameworks/PhotosUI.framework/Versions/A/PhotosUI": "../../inventory/overlay-bins/PhotosUI"
+  }
+}

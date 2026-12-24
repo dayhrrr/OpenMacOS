@@ -1,0 +1,72 @@
+{
+  "framework": "ShazamKit",
+  "install_name": "/System/Library/Frameworks/ShazamKit.framework/Versions/A/ShazamKit",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No audio fingerprint catalogue; sessions never match.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "SHErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "SHSession",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "matchStreamingBuffer:atTime:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "b"
+            ],
+            [
+              "id",
+              "t"
+            ]
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "SHSignature",
+      "super": "NSObject"
+    },
+    {
+      "name": "SHSignatureGenerator",
+      "super": "NSObject"
+    },
+    {
+      "name": "SHCatalog",
+      "super": "NSObject"
+    },
+    {
+      "name": "SHCustomCatalog",
+      "super": "SHCatalog"
+    },
+    {
+      "name": "SHMatch",
+      "super": "NSObject"
+    },
+    {
+      "name": "SHMatchedMediaItem",
+      "super": "NSObject"
+    },
+    {
+      "name": "SHMediaItem",
+      "super": "NSObject"
+    }
+  ]
+}

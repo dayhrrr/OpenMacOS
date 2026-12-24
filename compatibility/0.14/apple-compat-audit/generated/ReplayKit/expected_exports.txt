@@ -1,0 +1,3 @@
+_OBJC_CLASS_$_RPPreviewViewController
+_OBJC_CLASS_$_RPScreenRecorder
+_RPRecordingErrorDomain

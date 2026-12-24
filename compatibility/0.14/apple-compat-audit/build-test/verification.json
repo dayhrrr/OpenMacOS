@@ -1,0 +1,1811 @@
+[
+ {
+  "framework": "Accounts",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/Accounts.framework/Versions/A/Accounts",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 15,
+  "expected_exports": 8,
+  "missing_expected": [],
+  "objc_classes": [
+   "ACAccount",
+   "ACAccountCredential",
+   "ACAccountStore",
+   "ACAccountType"
+  ],
+  "bytes": 19264
+ },
+ {
+  "framework": "AdServices",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/AdServices.framework/Versions/A/AdServices",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 3,
+  "expected_exports": 2,
+  "missing_expected": [],
+  "objc_classes": [
+   "AAAttribution"
+  ],
+  "bytes": 17488
+ },
+ {
+  "framework": "AdSupport",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/AdSupport.framework/Versions/A/AdSupport",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 2,
+  "expected_exports": 1,
+  "missing_expected": [],
+  "objc_classes": [
+   "ASIdentifierManager"
+  ],
+  "bytes": 18408
+ },
+ {
+  "framework": "AppTrackingTransparency",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/AppTrackingTransparency.framework/Versions/A/AppTrackingTransparency",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 6,
+  "expected_exports": 5,
+  "missing_expected": [],
+  "objc_classes": [
+   "ATTrackingManager"
+  ],
+  "bytes": 17544
+ },
+ {
+  "framework": "BackgroundTasks",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/BackgroundTasks.framework/Versions/A/BackgroundTasks",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 16,
+  "expected_exports": 6,
+  "missing_expected": [],
+  "objc_classes": [
+   "BGAppRefreshTaskRequest",
+   "BGProcessingTaskRequest",
+   "BGTask",
+   "BGTaskRequest",
+   "BGTaskScheduler"
+  ],
+  "bytes": 20904
+ },
+ {
+  "framework": "BusinessChat",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/BusinessChat.framework/Versions/A/BusinessChat",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 4,
+  "expected_exports": 3,
+  "missing_expected": [],
+  "objc_classes": [
+   "BCChatButton"
+  ],
+  "bytes": 17544
+ },
+ {
+  "framework": "ClassKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/ClassKit.framework/Versions/A/ClassKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 20,
+  "expected_exports": 10,
+  "missing_expected": [],
+  "objc_classes": [
+   "CLSActivity",
+   "CLSActivityItem",
+   "CLSBinaryItem",
+   "CLSContext",
+   "CLSDataStore",
+   "CLSQuantityItem",
+   "CLSScoreItem"
+  ],
+  "bytes": 20248
+ },
+ {
+  "framework": "Collaboration",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/Collaboration.framework/Versions/A/Collaboration",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 4,
+  "expected_exports": 2,
+  "missing_expected": [],
+  "objc_classes": [
+   "SWCollaborationMetadata",
+   "SWCollaborationView"
+  ],
+  "bytes": 13304
+ },
+ {
+  "framework": "ContactsUI",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/ContactsUI.framework/Versions/A/ContactsUI",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 12,
+  "expected_exports": 4,
+  "missing_expected": [],
+  "objc_classes": [
+   "CNAvatarView",
+   "CNContactPicker",
+   "CNContactPickerViewController",
+   "CNContactViewController"
+  ],
+  "bytes": 19360
+ },
+ {
+  "framework": "CoreAnimation",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/CoreAnimation.framework/Versions/A/CoreAnimation",
+  "install_name_ok": true,
+  "reexports": [
+   "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore"
+  ],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "CoreAudioKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/CoreAudioKit.framework/Versions/A/CoreAudioKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 6,
+  "expected_exports": 3,
+  "missing_expected": [],
+  "objc_classes": [
+   "AUGenericViewController",
+   "AUViewController",
+   "CABTLEMIDIWindowController"
+  ],
+  "bytes": 13816
+ },
+ {
+  "framework": "CoreMotion",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/CoreMotion.framework/Versions/A/CoreMotion",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 18,
+  "expected_exports": 9,
+  "missing_expected": [],
+  "objc_classes": [
+   "CMAccelerometerData",
+   "CMAltimeter",
+   "CMDeviceMotion",
+   "CMGyroData",
+   "CMHeadphoneMotionManager",
+   "CMMotionActivityManager",
+   "CMMotionManager",
+   "CMPedometer"
+  ],
+  "bytes": 20504
+ },
+ {
+  "framework": "CoreTelephony",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/CoreTelephony.framework/Versions/A/CoreTelephony",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 18,
+  "expected_exports": 5,
+  "missing_expected": [],
+  "objc_classes": [
+   "CTCarrier",
+   "CTCellularData",
+   "CTTelephonyNetworkInfo"
+  ],
+  "bytes": 20216
+ },
+ {
+  "framework": "CreateML",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/CreateML.framework/Versions/A/CreateML",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "DataDetection",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/DataDetection.framework/Versions/A/DataDetection",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 10,
+  "expected_exports": 5,
+  "missing_expected": [],
+  "objc_classes": [
+   "DDMatch",
+   "DDMatchEmailAddress",
+   "DDMatchLink",
+   "DDMatchPhoneNumber",
+   "DDScannerResult"
+  ],
+  "bytes": 13840
+ },
+ {
+  "framework": "DeviceCheck",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/DeviceCheck.framework/Versions/A/DeviceCheck",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 5,
+  "expected_exports": 3,
+  "missing_expected": [],
+  "objc_classes": [
+   "DCAppAttestService",
+   "DCDevice"
+  ],
+  "bytes": 19016
+ },
+ {
+  "framework": "EventKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/EventKit.framework/Versions/A/EventKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 27,
+  "expected_exports": 10,
+  "missing_expected": [],
+  "objc_classes": [
+   "EKAlarm",
+   "EKCalendar",
+   "EKEvent",
+   "EKEventStore",
+   "EKParticipant",
+   "EKRecurrenceRule",
+   "EKReminder",
+   "EKSource"
+  ],
+  "bytes": 21808
+ },
+ {
+  "framework": "EventKitUI",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/EventKitUI.framework/Versions/A/EventKitUI",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 16,
+  "expected_exports": 3,
+  "missing_expected": [],
+  "objc_classes": [
+   "EKCalendarChooser",
+   "EKEventEditViewController",
+   "EKEventViewController"
+  ],
+  "bytes": 20208
+ },
+ {
+  "framework": "ExecutionPolicy",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/ExecutionPolicy.framework/Versions/A/ExecutionPolicy",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "ExposureNotification",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/ExposureNotification.framework/Versions/A/ExposureNotification",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 6,
+  "expected_exports": 2,
+  "missing_expected": [],
+  "objc_classes": [
+   "ENManager"
+  ],
+  "bytes": 18400
+ },
+ {
+  "framework": "ExtensionFoundation",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/ExtensionFoundation",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "ExternalAccessory",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/ExternalAccessory.framework/Versions/A/ExternalAccessory",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 11,
+  "expected_exports": 5,
+  "missing_expected": [],
+  "objc_classes": [
+   "EAAccessory",
+   "EAAccessoryManager",
+   "EASession"
+  ],
+  "bytes": 19352
+ },
+ {
+  "framework": "FileProvider",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/FileProvider.framework/Versions/A/FileProvider",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 10,
+  "expected_exports": 5,
+  "missing_expected": [],
+  "objc_classes": [
+   "NSFileProviderDomain",
+   "NSFileProviderExtension",
+   "NSFileProviderManager"
+  ],
+  "bytes": 19384
+ },
+ {
+  "framework": "FinderSync",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/FinderSync.framework/Versions/A/FinderSync",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 5,
+  "expected_exports": 2,
+  "missing_expected": [],
+  "objc_classes": [
+   "FIFinderSync",
+   "FIFinderSyncController"
+  ],
+  "bytes": 18656
+ },
+ {
+  "framework": "GameplayKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/GameplayKit.framework/Versions/A/GameplayKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 13,
+  "expected_exports": 6,
+  "missing_expected": [],
+  "objc_classes": [
+   "GKARC4RandomSource",
+   "GKComponent",
+   "GKEntity",
+   "GKRandomSource",
+   "GKState",
+   "GKStateMachine"
+  ],
+  "bytes": 18928
+ },
+ {
+  "framework": "HealthKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/HealthKit.framework/Versions/A/HealthKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 25,
+  "expected_exports": 13,
+  "missing_expected": [],
+  "objc_classes": [
+   "HKAnchoredObjectQuery",
+   "HKCategoryType",
+   "HKHealthStore",
+   "HKObjectType",
+   "HKObserverQuery",
+   "HKQuantity",
+   "HKQuantityType",
+   "HKQuery",
+   "HKSampleQuery",
+   "HKSampleType",
+   "HKUnit",
+   "HKWorkoutType"
+  ],
+  "bytes": 20680
+ },
+ {
+  "framework": "HomeKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/HomeKit.framework/Versions/A/HomeKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 20,
+  "expected_exports": 7,
+  "missing_expected": [],
+  "objc_classes": [
+   "HMAccessory",
+   "HMCharacteristic",
+   "HMHome",
+   "HMHomeManager",
+   "HMRoom",
+   "HMService"
+  ],
+  "bytes": 19744
+ },
+ {
+  "framework": "IOUSBHost",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/IOUSBHost.framework/Versions/A/IOUSBHost",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 8,
+  "expected_exports": 4,
+  "missing_expected": [],
+  "objc_classes": [
+   "IOUSBHostDevice",
+   "IOUSBHostInterface",
+   "IOUSBHostPipe",
+   "IOUSBHostStream"
+  ],
+  "bytes": 13608
+ },
+ {
+  "framework": "IdentityLookup",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/IdentityLookup.framework/Versions/A/IdentityLookup",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 7,
+  "expected_exports": 4,
+  "missing_expected": [],
+  "objc_classes": [
+   "ILClassificationController",
+   "ILMessageFilterExtension",
+   "ILMessageFilterExtensionContext"
+  ],
+  "bytes": 18512
+ },
+ {
+  "framework": "InputMethodKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/InputMethodKit.framework/Versions/A/InputMethodKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 10,
+  "expected_exports": 5,
+  "missing_expected": [],
+  "objc_classes": [
+   "IMKCandidates",
+   "IMKInputController",
+   "IMKServer"
+  ],
+  "bytes": 18712
+ },
+ {
+  "framework": "InstallerPlugins",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/InstallerPlugins.framework/Versions/A/InstallerPlugins",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 7,
+  "expected_exports": 2,
+  "missing_expected": [],
+  "objc_classes": [
+   "InstallerPane",
+   "InstallerSection"
+  ],
+  "bytes": 18224
+ },
+ {
+  "framework": "IntentsUI",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/IntentsUI.framework/Versions/A/IntentsUI",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 11,
+  "expected_exports": 3,
+  "missing_expected": [],
+  "objc_classes": [
+   "INUIAddVoiceShortcutButton",
+   "INUIAddVoiceShortcutViewController",
+   "INUIEditVoiceShortcutViewController"
+  ],
+  "bytes": 19632
+ },
+ {
+  "framework": "LinkPresentation",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/LinkPresentation.framework/Versions/A/LinkPresentation",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 13,
+  "expected_exports": 4,
+  "missing_expected": [],
+  "objc_classes": [
+   "LPLinkMetadata",
+   "LPLinkView",
+   "LPMetadataProvider"
+  ],
+  "bytes": 19928
+ },
+ {
+  "framework": "MLCompute",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/MLCompute.framework/Versions/A/MLCompute",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 22,
+  "expected_exports": 11,
+  "missing_expected": [],
+  "objc_classes": [
+   "MLCActivationLayer",
+   "MLCConvolutionLayer",
+   "MLCDevice",
+   "MLCFullyConnectedLayer",
+   "MLCGraph",
+   "MLCInferenceGraph",
+   "MLCLayer",
+   "MLCPoolingLayer",
+   "MLCTensor",
+   "MLCTensorData",
+   "MLCTrainingGraph"
+  ],
+  "bytes": 20240
+ },
+ {
+  "framework": "ManagedSettings",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/ManagedSettings.framework/Versions/A/ManagedSettings",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "MapKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/MapKit.framework/Versions/A/MapKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 51,
+  "expected_exports": 21,
+  "missing_expected": [],
+  "objc_classes": [
+   "MKAnnotationView",
+   "MKCircle",
+   "MKDirections",
+   "MKDirectionsRequest",
+   "MKLocalSearch",
+   "MKLocalSearchRequest",
+   "MKMapItem",
+   "MKMapView",
+   "MKMarkerAnnotationView",
+   "MKPinAnnotationView",
+   "MKPlacemark",
+   "MKPointAnnotation",
+   "MKPolygon",
+   "MKPolyline",
+   "MKTileOverlay",
+   "MKUserLocation"
+  ],
+  "bytes": 34192
+ },
+ {
+  "framework": "MapKitCoreLocation",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/MapKitCoreLocation.framework/Versions/A/MapKitCoreLocation",
+  "install_name_ok": true,
+  "reexports": [
+   "/System/Library/Frameworks/MapKit.framework/Versions/A/MapKit",
+   "/System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation"
+  ],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/MapKit.framework/Versions/A/MapKit",
+   "/System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation",
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "MediaToolbox",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/MediaToolbox.framework/Versions/A/MediaToolbox",
+  "install_name_ok": true,
+  "reexports": [
+   "/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation",
+   "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia"
+  ],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation",
+   "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "MetalFX",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/MetalFX.framework/Versions/A/MetalFX",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 15,
+  "expected_exports": 2,
+  "missing_expected": [],
+  "objc_classes": [
+   "MTLFXSpatialScalerDescriptor",
+   "MTLFXTemporalScalerDescriptor"
+  ],
+  "bytes": 20688
+ },
+ {
+  "framework": "MetalPerformanceShadersGraph",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/MetalPerformanceShadersGraph.framework/Versions/A/MetalPerformanceShadersGraph",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 16,
+  "expected_exports": 8,
+  "missing_expected": [],
+  "objc_classes": [
+   "MPSGraph",
+   "MPSGraphCompilationDescriptor",
+   "MPSGraphDevice",
+   "MPSGraphExecutionDescriptor",
+   "MPSGraphShapedType",
+   "MPSGraphTensor",
+   "MPSGraphTensorData",
+   "MPSGraphType"
+  ],
+  "bytes": 19640
+ },
+ {
+  "framework": "MultipeerConnectivity",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/MultipeerConnectivity.framework/Versions/A/MultipeerConnectivity",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 17,
+  "expected_exports": 6,
+  "missing_expected": [],
+  "objc_classes": [
+   "MCBrowserViewController",
+   "MCNearbyServiceAdvertiser",
+   "MCNearbyServiceBrowser",
+   "MCPeerID",
+   "MCSession"
+  ],
+  "bytes": 21232
+ },
+ {
+  "framework": "MusicKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/MusicKit.framework/Versions/A/MusicKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 2,
+  "expected_exports": 1,
+  "missing_expected": [],
+  "objc_classes": [
+   "MusicAuthorization"
+  ],
+  "bytes": 17080
+ },
+ {
+  "framework": "NaturalLanguage",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/NaturalLanguage.framework/Versions/A/NaturalLanguage",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 21,
+  "expected_exports": 13,
+  "missing_expected": [],
+  "objc_classes": [
+   "NLEmbedding",
+   "NLLanguageRecognizer",
+   "NLModel",
+   "NLTagger",
+   "NLTokenizer"
+  ],
+  "bytes": 20464
+ },
+ {
+  "framework": "NearbyInteraction",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/NearbyInteraction.framework/Versions/A/NearbyInteraction",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 13,
+  "expected_exports": 6,
+  "missing_expected": [],
+  "objc_classes": [
+   "NIConfiguration",
+   "NIDiscoveryToken",
+   "NINearbyObject",
+   "NINearbyPeerConfiguration",
+   "NISession"
+  ],
+  "bytes": 18768
+ },
+ {
+  "framework": "NetworkExtension",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/NetworkExtension.framework/Versions/A/NetworkExtension",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 34,
+  "expected_exports": 16,
+  "missing_expected": [],
+  "objc_classes": [
+   "NEAppProxyProvider",
+   "NEFilterManager",
+   "NEHotspotConfigurationManager",
+   "NEPacketTunnelProvider",
+   "NETunnelProviderManager",
+   "NETunnelProviderProtocol",
+   "NETunnelProviderSession",
+   "NEVPNConnection",
+   "NEVPNManager",
+   "NEVPNProtocol",
+   "NEVPNProtocolIKEv2",
+   "NWEndpoint",
+   "NWHostEndpoint",
+   "NWPath"
+  ],
+  "bytes": 22992
+ },
+ {
+  "framework": "NotificationCenter",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/NotificationCenter.framework/Versions/A/NotificationCenter",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 2,
+  "expected_exports": 1,
+  "missing_expected": [],
+  "objc_classes": [
+   "NCWidgetController"
+  ],
+  "bytes": 17792
+ },
+ {
+  "framework": "OSLog",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/OSLog.framework/Versions/A/OSLog",
+  "install_name_ok": true,
+  "reexports": [
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "OpenCL",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/OpenCL.framework/Versions/A/OpenCL",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 11,
+  "expected_exports": 11,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 8848
+ },
+ {
+  "framework": "PHASE",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/PHASE.framework/Versions/A/PHASE",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 13,
+  "expected_exports": 6,
+  "missing_expected": [],
+  "objc_classes": [
+   "PHASEAssetRegistry",
+   "PHASEEngine",
+   "PHASEListener",
+   "PHASEMixer",
+   "PHASESoundEvent",
+   "PHASESource"
+  ],
+  "bytes": 18576
+ },
+ {
+  "framework": "PassKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/PassKit.framework/Versions/A/PassKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 16,
+  "expected_exports": 8,
+  "missing_expected": [],
+  "objc_classes": [
+   "PKAddPassButton",
+   "PKPass",
+   "PKPassLibrary",
+   "PKPaymentAuthorizationViewController",
+   "PKPaymentButton",
+   "PKPaymentRequest"
+  ],
+  "bytes": 19832
+ },
+ {
+  "framework": "PencilKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/PencilKit.framework/Versions/A/PencilKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 18,
+  "expected_exports": 7,
+  "missing_expected": [],
+  "objc_classes": [
+   "PKCanvasView",
+   "PKDrawing",
+   "PKEraserTool",
+   "PKInkingTool",
+   "PKStroke",
+   "PKTool",
+   "PKToolPicker"
+  ],
+  "bytes": 19952
+ },
+ {
+  "framework": "PushKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/PushKit.framework/Versions/A/PushKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 15,
+  "expected_exports": 6,
+  "missing_expected": [],
+  "objc_classes": [
+   "PKPushCredentials",
+   "PKPushPayload",
+   "PKPushRegistry"
+  ],
+  "bytes": 19240
+ },
+ {
+  "framework": "QuickLook",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/QuickLook.framework/Versions/A/QuickLook",
+  "install_name_ok": true,
+  "reexports": [
+   "/System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI",
+   "/System/Library/Frameworks/QuickLookThumbnailing.framework/Versions/A/QuickLookThumbnailing"
+  ],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI",
+   "/System/Library/Frameworks/QuickLookThumbnailing.framework/Versions/A/QuickLookThumbnailing",
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "ReplayKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/ReplayKit.framework/Versions/A/ReplayKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 8,
+  "expected_exports": 3,
+  "missing_expected": [],
+  "objc_classes": [
+   "RPPreviewViewController",
+   "RPScreenRecorder"
+  ],
+  "bytes": 19632
+ },
+ {
+  "framework": "SceneKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/SceneKit.framework/Versions/A/SceneKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 28,
+  "expected_exports": 12,
+  "missing_expected": [],
+  "objc_classes": [
+   "SCNBox",
+   "SCNCamera",
+   "SCNGeometry",
+   "SCNLight",
+   "SCNMaterial",
+   "SCNNode",
+   "SCNScene",
+   "SCNSceneSource",
+   "SCNSphere",
+   "SCNView"
+  ],
+  "bytes": 21032
+ },
+ {
+  "framework": "ScreenSaver",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/ScreenSaver.framework/Versions/A/ScreenSaver",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 9,
+  "expected_exports": 5,
+  "missing_expected": [],
+  "objc_classes": [
+   "ScreenSaverDefaults",
+   "ScreenSaverView"
+  ],
+  "bytes": 18792
+ },
+ {
+  "framework": "SecurityFoundation",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 9,
+  "expected_exports": 3,
+  "missing_expected": [],
+  "objc_classes": [
+   "SFAuthorization",
+   "SFCertificate",
+   "SFIdentity"
+  ],
+  "bytes": 18872
+ },
+ {
+  "framework": "SensitiveContentAnalysis",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/SensitiveContentAnalysis.framework/Versions/A/SensitiveContentAnalysis",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 2,
+  "expected_exports": 1,
+  "missing_expected": [],
+  "objc_classes": [
+   "SCSensitivityAnalyzer"
+  ],
+  "bytes": 17176
+ },
+ {
+  "framework": "SharedWithYou",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/SharedWithYou.framework/Versions/A/SharedWithYou",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 9,
+  "expected_exports": 4,
+  "missing_expected": [],
+  "objc_classes": [
+   "SWCollaborationHighlight",
+   "SWHighlight",
+   "SWHighlightCenter",
+   "SWHighlightCenterViewController"
+  ],
+  "bytes": 19056
+ },
+ {
+  "framework": "ShazamKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/ShazamKit.framework/Versions/A/ShazamKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 18,
+  "expected_exports": 9,
+  "missing_expected": [],
+  "objc_classes": [
+   "SHCatalog",
+   "SHCustomCatalog",
+   "SHMatch",
+   "SHMatchedMediaItem",
+   "SHMediaItem",
+   "SHSession",
+   "SHSignature",
+   "SHSignatureGenerator"
+  ],
+  "bytes": 19144
+ },
+ {
+  "framework": "Social",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/Social.framework/Versions/A/Social",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 11,
+  "expected_exports": 8,
+  "missing_expected": [],
+  "objc_classes": [
+   "SLComposeServiceViewController",
+   "SLComposeViewController",
+   "SLRequest"
+  ],
+  "bytes": 18544
+ },
+ {
+  "framework": "SoundAnalysis",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/SoundAnalysis.framework/Versions/A/SoundAnalysis",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 10,
+  "expected_exports": 5,
+  "missing_expected": [],
+  "objc_classes": [
+   "SNAudioFileAnalyzer",
+   "SNAudioStreamAnalyzer",
+   "SNClassification",
+   "SNClassificationResult",
+   "SNClassifySoundRequest"
+  ],
+  "bytes": 18792
+ },
+ {
+  "framework": "SwiftData",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/SwiftData.framework/Versions/A/SwiftData",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "SwiftUICore",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/SwiftUICore.framework/Versions/A/SwiftUICore",
+  "install_name_ok": true,
+  "reexports": [
+   "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI"
+  ],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "Symbols",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/Symbols.framework/Versions/A/Symbols",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "SystemExtensions",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/SystemExtensions.framework/Versions/A/SystemExtensions",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 9,
+  "expected_exports": 4,
+  "missing_expected": [],
+  "objc_classes": [
+   "OSSystemExtensionManager",
+   "OSSystemExtensionProperties",
+   "OSSystemExtensionRequest"
+  ],
+  "bytes": 19104
+ },
+ {
+  "framework": "TabularData",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/TabularData.framework/Versions/A/TabularData",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "Translation",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/Translation.framework/Versions/A/Translation",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "UserNotificationsUI",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/UserNotificationsUI.framework/Versions/A/UserNotificationsUI",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 4,
+  "expected_exports": 2,
+  "missing_expected": [],
+  "objc_classes": [
+   "UNNotificationAttachment",
+   "UNNotificationContentExtensionContext"
+  ],
+  "bytes": 13296
+ },
+ {
+  "framework": "VideoSubscriberAccount",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/VideoSubscriberAccount.framework/Versions/A/VideoSubscriberAccount",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 9,
+  "expected_exports": 5,
+  "missing_expected": [],
+  "objc_classes": [
+   "VSAccountManager",
+   "VSAccountMetadata",
+   "VSSubscription"
+  ],
+  "bytes": 18432
+ },
+ {
+  "framework": "Virtualization",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/Virtualization.framework/Versions/A/Virtualization",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 15,
+  "expected_exports": 6,
+  "missing_expected": [],
+  "objc_classes": [
+   "VZBootLoader",
+   "VZLinuxBootLoader",
+   "VZVirtualMachine",
+   "VZVirtualMachineConfiguration",
+   "VZVirtualMachineView"
+  ],
+  "bytes": 20440
+ },
+ {
+  "framework": "VisionKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/VisionKit.framework/Versions/A/VisionKit",
+  "install_name_ok": true,
+  "reexports": [],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "n_exports": 8,
+  "expected_exports": 3,
+  "missing_expected": [],
+  "objc_classes": [
+   "ImageAnalysisOverlayView",
+   "ImageAnalyzer",
+   "VNDocumentCameraViewController"
+  ],
+  "bytes": 18920
+ },
+ {
+  "framework": "_MapKit_SwiftUI",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/_MapKit_SwiftUI.framework/Versions/A/_MapKit_SwiftUI",
+  "install_name_ok": true,
+  "reexports": [
+   "/System/Library/Frameworks/MapKit.framework/Versions/A/MapKit"
+  ],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/MapKit.framework/Versions/A/MapKit",
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ },
+ {
+  "framework": "_PhotosUI_SwiftUI",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/System/Library/Frameworks/_PhotosUI_SwiftUI.framework/Versions/A/_PhotosUI_SwiftUI",
+  "install_name_ok": true,
+  "reexports": [
+   "/System/Library/Frameworks/PhotosUI.framework/Versions/A/PhotosUI",
+   "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI"
+  ],
+  "reexports_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/PhotosUI.framework/Versions/A/PhotosUI",
+   "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "n_exports": 0,
+  "expected_exports": 0,
+  "missing_expected": [],
+  "objc_classes": [],
+  "bytes": 4144
+ }
+]

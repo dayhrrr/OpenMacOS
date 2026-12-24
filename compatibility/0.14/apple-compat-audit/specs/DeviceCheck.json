@@ -1,0 +1,98 @@
+{
+  "framework": "DeviceCheck",
+  "install_name": "/System/Library/Frameworks/DeviceCheck.framework/Versions/A/DeviceCheck",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. DeviceCheck/App Attest need Apple servers + Secure Enclave; unsupported, token generation fails with NSError.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "DCErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "DCDevice",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "currentDevice",
+          "ret": "DCDevice *",
+          "args": [],
+          "body": "static DCDevice *s; static dispatch_once_t o; dispatch_once(&o, ^{ s = [[DCDevice alloc] init]; }); return s;",
+          "cls": true
+        },
+        {
+          "sel": "isSupported",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "generateTokenWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { NSError *e = [NSError errorWithDomain:@\"DCErrorDomain\" code:1 userInfo:@{}]; ((void (^)(id, NSError *))h)(nil, e); }"
+        }
+      ]
+    },
+    {
+      "name": "DCAppAttestService",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "sharedService",
+          "ret": "DCAppAttestService *",
+          "args": [],
+          "body": "static DCAppAttestService *s; static dispatch_once_t o; dispatch_once(&o, ^{ s = [[DCAppAttestService alloc] init]; }); return s;",
+          "cls": true
+        },
+        {
+          "sel": "isSupported",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "generateKeyWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { NSError *e = [NSError errorWithDomain:@\"DCErrorDomain\" code:1 userInfo:@{}]; ((void (^)(id, NSError *))h)(nil, e); }"
+        },
+        {
+          "sel": "attestKey:clientDataHash:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "NSString *",
+              "k"
+            ],
+            [
+              "NSData *",
+              "d"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)k; (void)d; if (h) { NSError *e = [NSError errorWithDomain:@\"DCErrorDomain\" code:1 userInfo:@{}]; ((void (^)(id, NSError *))h)(nil, e); }"
+        }
+      ]
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

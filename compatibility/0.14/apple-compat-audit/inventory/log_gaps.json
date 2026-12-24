@@ -1,0 +1,322 @@
+{
+ "files_scanned": 310,
+ "pd_unrecognized": {
+  "-[NSStatusItem _update]": {
+   "count": 12,
+   "apps": [
+    "Google Chrome for Testing"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/chrome-live-run1-serial.log",
+    "/workspace/openmacos-work/vm-chrome-live/serial.log"
+   ],
+   "from": [
+    "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit"
+   ]
+  },
+  "-[NSTitlebarAccessoryViewController identifier]": {
+   "count": 6,
+   "apps": [
+    "ghostty"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/014-run4-serial.log",
+    "/workspace/openmacos-work/vm-014-run4/serial.log",
+    "/workspace/openmacos/compatibility/0.14/evidence/014-run4-serial.log"
+   ],
+   "from": [
+    "/Applications/Ghostty.app/Contents/MacOS/ghostty"
+   ]
+  },
+  "-[ASInternalScrollView maxMagnification]": {
+   "count": 6,
+   "apps": [
+    "Microsoft Word"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r35-serial.log",
+    "/workspace/openmacos-work/fast-word-r35/serial.log"
+   ],
+   "from": [
+    "/Volumes/OpenMacLab/apps/word/Microsoft Word.app/Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+   ]
+  },
+  "-[CUIFlyoutAnchorCell setAccessibilityLabel:]": {
+   "count": 4,
+   "apps": [
+    "Microsoft Word"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/vm-014-run8-serial.log",
+    "/workspace/openmacos-work/vm-014-run8/serial.log"
+   ],
+   "from": [
+    "/Volumes/OpenMacLab/apps/word/Microsoft Word.app/Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+   ]
+  },
+  "-[ASLayerTexture setAffineTransform:]": {
+   "count": 4,
+   "apps": [
+    "Microsoft Word"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r14-serial.log",
+    "/workspace/openmacos-work/fast-word-r14/serial.log"
+   ],
+   "from": [
+    "/Volumes/OpenMacLab/apps/word/Microsoft Word.app/Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+   ]
+  },
+  "-[NSFileManager componentsToDisplayForPath:]": {
+   "count": 4,
+   "apps": [
+    "Microsoft Word"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r23-serial.log",
+    "/workspace/openmacos-work/fast-word-r23/serial.log"
+   ],
+   "from": [
+    "/Volumes/OpenMacLab/apps/word/Microsoft Word.app/Contents/Frameworks/mso99.framework/Versions/A/mso99"
+   ]
+  },
+  "-[NSLocale regionCode]": {
+   "count": 4,
+   "apps": [
+    "Microsoft Word"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r19-serial.log",
+    "/workspace/openmacos-work/fast-word-r19/serial.log"
+   ],
+   "from": [
+    "/Volumes/OpenMacLab/apps/word/Microsoft Word.app/Contents/Frameworks/mso99.framework/Versions/A/mso99"
+   ]
+  },
+  "-[NSCFString stringByAddingPercentEscapesUsingEncoding:]": {
+   "count": 4,
+   "apps": [
+    "Microsoft Word"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r29-serial.log",
+    "/workspace/openmacos-work/fast-word-r29/serial.log"
+   ],
+   "from": [
+    "/Volumes/OpenMacLab/apps/word/Microsoft Word.app/Contents/Frameworks/mso99.framework/Versions/A/mso99"
+   ]
+  },
+  "-[CUITaskPaneSplitView safeAreaLayoutGuide]": {
+   "count": 4,
+   "apps": [
+    "Microsoft Word"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/vm-014-run9-serial.log",
+    "/workspace/openmacos-work/vm-014-run9/serial.log"
+   ],
+   "from": [
+    "/Volumes/OpenMacLab/apps/word/Microsoft Word.app/Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+   ]
+  },
+  "-[NSButtonCell accessibilitySetOverrideValue:forAttribute:]": {
+   "count": 4,
+   "apps": [
+    "Microsoft Word"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r16-serial.log",
+    "/workspace/openmacos-work/fast-word-r16/serial.log"
+   ],
+   "from": [
+    "/Volumes/OpenMacLab/apps/word/Microsoft Word.app/Contents/Frameworks/mso99.framework/Versions/A/mso99"
+   ]
+  },
+  "-[NSColor_CGColor colorWithSystemEffect:]": {
+   "count": 4,
+   "apps": [
+    "Microsoft Word"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r18-serial.log",
+    "/workspace/openmacos-work/fast-word-r18/serial.log"
+   ],
+   "from": [
+    "/Volumes/OpenMacLab/apps/word/Microsoft Word.app/Contents/Frameworks/FluentUI.framework/Versions/A/FluentUI"
+   ]
+  },
+  "-[NSToolbarItem setBordered:]": {
+   "count": 4,
+   "apps": [
+    "Microsoft Word"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/014-run5-serial.log",
+    "/workspace/openmacos-work/vm-014-run5/serial.log"
+   ],
+   "from": [
+    "/Volumes/OpenMacLab/apps/word/Microsoft Word.app/Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+   ]
+  }
+ },
+ "unrecognized": {
+  "-[NSStatusItem _update]": {
+   "count": 6,
+   "files": [
+    "/workspace/openmacos-logs/chrome-live-run1-serial.log",
+    "/workspace/openmacos-work/vm-chrome-live/serial.log"
+   ]
+  },
+  "-[NSTitlebarAccessoryViewController identifier]": {
+   "count": 3,
+   "files": [
+    "/workspace/openmacos-logs/014-run4-serial.log",
+    "/workspace/openmacos-work/vm-014-run4/serial.log",
+    "/workspace/openmacos/compatibility/0.14/evidence/014-run4-serial.log"
+   ]
+  },
+  "-[CUIFlyoutAnchorCell setAccessibilityLabel:]": {
+   "count": 2,
+   "files": [
+    "/workspace/openmacos-logs/vm-014-run8-serial.log",
+    "/workspace/openmacos-work/vm-014-run8/serial.log"
+   ]
+  },
+  "-[ASLayerTexture setAffineTransform:]": {
+   "count": 2,
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r14-serial.log",
+    "/workspace/openmacos-work/fast-word-r14/serial.log"
+   ]
+  },
+  "-[ASInternalScrollView maxMagnification]": {
+   "count": 2,
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r35-serial.log",
+    "/workspace/openmacos-work/fast-word-r35/serial.log"
+   ]
+  },
+  "-[NSLocale regionCode]": {
+   "count": 2,
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r19-serial.log",
+    "/workspace/openmacos-work/fast-word-r19/serial.log"
+   ]
+  },
+  "-[NSCFString stringByAddingPercentEscapesUsingEncoding:]": {
+   "count": 2,
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r29-serial.log",
+    "/workspace/openmacos-work/fast-word-r29/serial.log"
+   ]
+  },
+  "-[CUITaskPaneSplitView safeAreaLayoutGuide]": {
+   "count": 2,
+   "files": [
+    "/workspace/openmacos-logs/vm-014-run9-serial.log",
+    "/workspace/openmacos-work/vm-014-run9/serial.log"
+   ]
+  },
+  "-[NSButtonCell accessibilitySetOverrideValue:forAttribute:]": {
+   "count": 2,
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r16-serial.log",
+    "/workspace/openmacos-work/fast-word-r16/serial.log"
+   ]
+  },
+  "-[NSColor_CGColor colorWithSystemEffect:]": {
+   "count": 2,
+   "files": [
+    "/workspace/openmacos-logs/fast-word-r18-serial.log",
+    "/workspace/openmacos-work/fast-word-r18/serial.log"
+   ]
+  },
+  "-[NSToolbarItem setBordered:]": {
+   "count": 2,
+   "files": [
+    "/workspace/openmacos-logs/014-run5-serial.log",
+    "/workspace/openmacos-work/vm-014-run5/serial.log"
+   ]
+  }
+ },
+ "missing_symbols": {
+  "_$ss5NeverO16CoreTransferable0C0ACWP": {
+   "count": 2,
+   "expected_in": [
+    "<4C4C44F0-5555-3144-A1E4-4ED3DB069718>"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/014-run3-serial.log",
+    "/workspace/openmacos-work/vm-014-run3/serial.log"
+   ]
+  },
+  "_$s7SwiftUI4ViewPAAE12focusedValueyQrs15WritableKeyPathCyAA13FocusedValuesVqd__SgG_AItlF": {
+   "count": 2,
+   "expected_in": [
+    "<7D97B9D5-B015-32BB-9C5E-C1FD1DB40E27>"
+   ],
+   "files": [
+    "/workspace/openmacos-logs/fast-ghostty-r13-serial.log",
+    "/workspace/openmacos-work/fast-ghostty-r13/serial.log"
+   ]
+  },
+  "_$s7SwiftUI11_BlurEffectVMn": {
+   "count": 2,
+   "expected_in": [
+    "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI"
+   ],
+   "files": [
+    "/workspace/openmacos-work/overlays/0.11/OpenMac-0.11-App-Compatibility/Evidence/baseline-0.10.log"
+   ]
+  },
+  "_CMAudioFormatDescriptionGetStreamBasicDescription": {
+   "count": 2,
+   "expected_in": [
+    "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia"
+   ],
+   "files": [
+    "/workspace/openmacos-work/overlays/0.13/OpenMac-0.13-Test-Overlay/evidence/launch-probes.txt"
+   ]
+  }
+ },
+ "missing_libraries": {
+  "/usr/lib/libOpenMacHub_SwiftUI.dylib": {
+   "count": 6,
+   "files": [
+    "/workspace/openmacos-logs/014-run2-serial.log",
+    "/workspace/openmacos-work/vm-014-run2/serial.log"
+   ]
+  },
+  "/usr/lib/libsandbox.1.dylib": {
+   "count": 2,
+   "files": [
+    "/workspace/openmacos-work/overlays/0.11/OpenMac-0.11-App-Compatibility/Evidence/baseline-0.10.log"
+   ]
+  },
+  "/System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit": {
+   "count": 2,
+   "files": [
+    "/workspace/openmacos-work/overlays/0.11/OpenMac-0.11-App-Compatibility/Evidence/focus4.log"
+   ]
+  },
+  "/System/Library/Frameworks/Quartz.framework/Versions/A/Quartz": {
+   "count": 1,
+   "files": [
+    "/workspace/openmacos-work/overlays/0.11/OpenMac-0.11-App-Compatibility/Evidence/baseline-0.10.log"
+   ]
+  },
+  "/System/Library/Frameworks/CallKit.framework/Versions/A/CallKit": {
+   "count": 1,
+   "files": [
+    "/workspace/openmacos-work/overlays/0.11/OpenMac-0.11-App-Compatibility/Evidence/focus4.log"
+   ]
+  },
+  "/System/Library/Frameworks/MetricKit.framework/Versions/A/MetricKit": {
+   "count": 1,
+   "files": [
+    "/workspace/openmacos-work/overlays/0.13/OpenMac-0.13-Test-Overlay/evidence/launch-probes.txt"
+   ]
+  }
+ },
+ "missing_classes": {}
+}

@@ -1,0 +1,8 @@
+_OBJC_CLASS_$_MPSGraph
+_OBJC_CLASS_$_MPSGraphCompilationDescriptor
+_OBJC_CLASS_$_MPSGraphDevice
+_OBJC_CLASS_$_MPSGraphExecutionDescriptor
+_OBJC_CLASS_$_MPSGraphShapedType
+_OBJC_CLASS_$_MPSGraphTensor
+_OBJC_CLASS_$_MPSGraphTensorData
+_OBJC_CLASS_$_MPSGraphType

@@ -1,0 +1,2 @@
+_ENErrorDomain
+_OBJC_CLASS_$_ENManager

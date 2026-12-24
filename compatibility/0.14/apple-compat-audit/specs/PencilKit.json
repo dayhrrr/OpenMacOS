@@ -1,0 +1,87 @@
+{
+  "framework": "PencilKit",
+  "install_name": "/System/Library/Frameworks/PencilKit.framework/Versions/A/PencilKit",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Pencil drawing canvas; canvas stores empty drawing only (no stroke rendering).",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "classes": [
+    {
+      "name": "PKCanvasView",
+      "super": "NSView",
+      "properties": [
+        {
+          "name": "drawing",
+          "type": "id"
+        },
+        {
+          "name": "tool",
+          "type": "id"
+        },
+        {
+          "name": "delegate",
+          "type": "id"
+        },
+        {
+          "name": "drawingPolicy",
+          "type": "NSUInteger"
+        }
+      ]
+    },
+    {
+      "name": "PKDrawing",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithData:error:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSData *",
+              "d"
+            ],
+            [
+              "NSError **",
+              "e"
+            ]
+          ],
+          "body": "(void)d; (void)e; return [super init];"
+        },
+        {
+          "sel": "dataRepresentation",
+          "ret": "NSData *",
+          "args": [],
+          "body": "return [NSData data];"
+        },
+        {
+          "sel": "strokes",
+          "ret": "NSArray *",
+          "args": [],
+          "body": "return [NSArray array];"
+        }
+      ]
+    },
+    {
+      "name": "PKStroke",
+      "super": "NSObject"
+    },
+    {
+      "name": "PKTool",
+      "super": "NSObject"
+    },
+    {
+      "name": "PKInkingTool",
+      "super": "PKTool"
+    },
+    {
+      "name": "PKEraserTool",
+      "super": "PKTool"
+    },
+    {
+      "name": "PKToolPicker",
+      "super": "NSObject"
+    }
+  ]
+}

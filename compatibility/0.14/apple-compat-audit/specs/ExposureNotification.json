@@ -1,0 +1,63 @@
+{
+  "framework": "ExposureNotification",
+  "install_name": "/System/Library/Frameworks/ExposureNotification.framework/Versions/A/ExposureNotification",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Deprecated COVID exposure notification; authorization reported as restricted, activation fails.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "ENErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "ENManager",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "authorizationStatus",
+          "ret": "NSInteger",
+          "args": [],
+          "body": "return 2;",
+          "cls": true
+        },
+        {
+          "sel": "activateWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { NSError *e = [NSError errorWithDomain:@\"ENErrorDomain\" code:1 userInfo:@{}]; ((void (^)(NSError *))h)(e); }"
+        },
+        {
+          "sel": "invalidate",
+          "ret": "void",
+          "args": []
+        }
+      ],
+      "properties": [
+        {
+          "name": "dispatchQueue",
+          "type": "id"
+        },
+        {
+          "name": "invalidationHandler",
+          "type": "id"
+        },
+        {
+          "name": "exposureNotificationStatus",
+          "type": "NSInteger",
+          "default": "2",
+          "readonly": true
+        }
+      ]
+    }
+  ]
+}

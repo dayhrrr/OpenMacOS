@@ -1,0 +1,298 @@
+{
+  "companion": "OMWThin_ColorSync",
+  "target_framework": "ColorSync",
+  "install_name": "/usr/lib/libOMWThin_ColorSync.dylib",
+  "language": "c",
+  "link_frameworks": [
+    "ColorSync",
+    "CoreFoundation"
+  ],
+  "notes": "Native ColorSync exports 8 symbols: CGDisplayCreateUUIDFromDisplayID, CGDisplayGetDisplayIDFromUUID, ColorSyncDeviceCopyDeviceInfo and 5 kColorSync* constants. Ghostty imports CGDisplayCreateUUIDFromDisplayID (inventory/app_imports_all.json). No ColorSyncProfileRef/ColorSyncTransform API is exported. The companion adds profile/transform entry points with documented failure behaviour: profile creation returns NULL, transforms return false, iterators call nothing. No ICC profile parsing is implemented. ColorSyncProfileGetMD5 really returns a 16-byte CFUUIDBytes struct; the stub declares it void and is therefore NOT ABI-compatible for callers. It is listed only as a known gap and must not be relied on.",
+  "typedefs": [
+    "typedef const void *om_cs_ref;",
+    "typedef unsigned int om_uint32;",
+    "typedef unsigned char om_bool;"
+  ],
+  "functions": [
+    {
+      "name": "ColorSyncProfileCreateWithURL",
+      "ret": "const void *",
+      "args": [
+        [
+          "const void *",
+          "url"
+        ],
+        [
+          "void **",
+          "err"
+        ]
+      ],
+      "body": "(void)url; if (err) *(void **)err = (void *)0; return (const void *)0;"
+    },
+    {
+      "name": "ColorSyncProfileCreateWithData",
+      "ret": "const void *",
+      "args": [
+        [
+          "const void *",
+          "data"
+        ],
+        [
+          "void **",
+          "err"
+        ]
+      ],
+      "body": "(void)data; if (err) *(void **)err = (void *)0; return (const void *)0;"
+    },
+    {
+      "name": "ColorSyncProfileCreate",
+      "ret": "const void *",
+      "args": [
+        [
+          "const void *",
+          "data"
+        ]
+      ],
+      "body": "(void)data; return (const void *)0;"
+    },
+    {
+      "name": "ColorSyncProfileCreateWithName",
+      "ret": "const void *",
+      "args": [
+        [
+          "const void *",
+          "name"
+        ]
+      ],
+      "default": "(const void *)0"
+    },
+    {
+      "name": "ColorSyncProfileCreateDeviceProfile",
+      "ret": "const void *",
+      "args": [
+        [
+          "const void *",
+          "cls"
+        ],
+        [
+          "const void *",
+          "dev"
+        ],
+        [
+          "const void *",
+          "prof"
+        ]
+      ],
+      "default": "(const void *)0"
+    },
+    {
+      "name": "ColorSyncProfileCopyData",
+      "ret": "const void *",
+      "args": [
+        [
+          "const void *",
+          "prof"
+        ],
+        [
+          "void **",
+          "err"
+        ]
+      ],
+      "body": "(void)prof; if (err) *(void **)err = (void *)0; return (const void *)0;"
+    },
+    {
+      "name": "ColorSyncProfileCopyHeader",
+      "ret": "const void *",
+      "args": [
+        [
+          "const void *",
+          "prof"
+        ]
+      ],
+      "default": "(const void *)0"
+    },
+    {
+      "name": "ColorSyncProfileCopyDescriptionString",
+      "ret": "const void *",
+      "args": [
+        [
+          "const void *",
+          "prof"
+        ]
+      ],
+      "default": "(const void *)0"
+    },
+    {
+      "name": "ColorSyncProfileVerify",
+      "ret": "unsigned char",
+      "args": [
+        [
+          "const void *",
+          "prof"
+        ],
+        [
+          "void **",
+          "errs"
+        ],
+        [
+          "void **",
+          "warns"
+        ]
+      ],
+      "body": "(void)prof; if (errs) *errs = (void *)0; if (warns) *warns = (void *)0; return 0;"
+    },
+    {
+      "name": "ColorSyncProfileIsWideGamut",
+      "ret": "unsigned char",
+      "args": [
+        [
+          "const void *",
+          "prof"
+        ]
+      ]
+    },
+    {
+      "name": "ColorSyncProfileIsMatrixBased",
+      "ret": "unsigned char",
+      "args": [
+        [
+          "const void *",
+          "prof"
+        ]
+      ]
+    },
+    {
+      "name": "ColorSyncProfileIsPQBased",
+      "ret": "unsigned char",
+      "args": [
+        [
+          "const void *",
+          "prof"
+        ]
+      ]
+    },
+    {
+      "name": "ColorSyncProfileIsHLGBased",
+      "ret": "unsigned char",
+      "args": [
+        [
+          "const void *",
+          "prof"
+        ]
+      ]
+    },
+    {
+      "name": "ColorSyncProfileGetMD5",
+      "ret": "void",
+      "args": [
+        [
+          "const void *",
+          "prof"
+        ]
+      ],
+      "body": "(void)prof; /* GAP: real ColorSyncProfileGetMD5 returns a 16-byte CFUUIDBytes struct by value; this stub returns nothing and is NOT ABI-compatible. Do not call. */"
+    },
+    {
+      "name": "ColorSyncTransformCreate",
+      "ret": "const void *",
+      "args": [
+        [
+          "const void *",
+          "arr"
+        ],
+        [
+          "const void *",
+          "opts"
+        ]
+      ],
+      "default": "(const void *)0"
+    },
+    {
+      "name": "ColorSyncTransformConvert",
+      "ret": "unsigned char",
+      "args": [
+        [
+          "const void *",
+          "t"
+        ],
+        [
+          "unsigned long",
+          "w"
+        ],
+        [
+          "unsigned long",
+          "h"
+        ],
+        [
+          "void *",
+          "dst"
+        ],
+        [
+          "unsigned int",
+          "df"
+        ],
+        [
+          "unsigned int",
+          "dl"
+        ],
+        [
+          "unsigned long",
+          "dbpr"
+        ],
+        [
+          "const void *",
+          "src"
+        ],
+        [
+          "unsigned int",
+          "sf"
+        ],
+        [
+          "unsigned int",
+          "sl"
+        ],
+        [
+          "unsigned long",
+          "sbpr"
+        ],
+        [
+          "const void *",
+          "opts"
+        ]
+      ]
+    },
+    {
+      "name": "ColorSyncIterateInstalledProfiles",
+      "ret": "void",
+      "args": [
+        [
+          "void *",
+          "cb"
+        ],
+        [
+          "void *",
+          "seed"
+        ],
+        [
+          "void *",
+          "info"
+        ],
+        [
+          "unsigned char *",
+          "stop"
+        ]
+      ],
+      "body": "(void)cb; (void)seed; (void)info; if (stop) *stop = 1;"
+    },
+    {
+      "name": "ColorSyncProfileGetTypeID",
+      "ret": "unsigned long",
+      "args": []
+    },
+    {
+      "name": "ColorSyncTransformGetTypeID",
+      "ret": "unsigned long",
+      "args": []
+    }
+  ]
+}

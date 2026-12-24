@@ -1,0 +1,159 @@
+{
+  "framework": "MultipeerConnectivity",
+  "install_name": "/System/Library/Frameworks/MultipeerConnectivity.framework/Versions/A/MultipeerConnectivity",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No peer discovery/transport; sessions can be created but never connect.",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "constants": [
+    {
+      "name": "MCErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "MCPeerID",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithDisplayName:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSString *",
+              "n"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _displayName = [n copy]; } return self;"
+        }
+      ],
+      "properties": [
+        {
+          "name": "displayName",
+          "type": "NSString *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "MCSession",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithPeer:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "id",
+              "p"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _myPeerID = p; } return self;"
+        },
+        {
+          "sel": "connectedPeers",
+          "ret": "NSArray *",
+          "args": [],
+          "body": "return [NSArray array];"
+        },
+        {
+          "sel": "disconnect",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "sendData:toPeers:withMode:error:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "NSData *",
+              "d"
+            ],
+            [
+              "NSArray *",
+              "p"
+            ],
+            [
+              "NSInteger",
+              "md"
+            ],
+            [
+              "NSError **",
+              "e"
+            ]
+          ],
+          "body": "(void)d; (void)p; (void)md; if (e) { *e = [NSError errorWithDomain:@\"MCErrorDomain\" code:1 userInfo:@{}]; } return NO;"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myPeerID",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "delegate",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "MCNearbyServiceAdvertiser",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "startAdvertisingPeer",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "stopAdvertisingPeer",
+          "ret": "void",
+          "args": []
+        }
+      ],
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "MCNearbyServiceBrowser",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "startBrowsingForPeers",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "stopBrowsingForPeers",
+          "ret": "void",
+          "args": []
+        }
+      ],
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "MCBrowserViewController",
+      "super": "NSViewController",
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        }
+      ]
+    }
+  ]
+}

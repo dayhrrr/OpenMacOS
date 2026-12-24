@@ -1,0 +1,6 @@
+_OBJC_CLASS_$_PDFAnnotation
+_OBJC_CLASS_$_PDFDestination
+_OBJC_CLASS_$_PDFOutline
+_OBJC_CLASS_$_PDFPage
+_OBJC_CLASS_$_PDFSelection
+_OBJC_CLASS_$_PDFThumbnailView

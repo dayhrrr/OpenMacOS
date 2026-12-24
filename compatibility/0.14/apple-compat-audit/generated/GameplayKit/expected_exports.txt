@@ -1,0 +1,6 @@
+_OBJC_CLASS_$_GKARC4RandomSource
+_OBJC_CLASS_$_GKComponent
+_OBJC_CLASS_$_GKEntity
+_OBJC_CLASS_$_GKRandomSource
+_OBJC_CLASS_$_GKState
+_OBJC_CLASS_$_GKStateMachine

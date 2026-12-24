@@ -1,0 +1,75 @@
+{
+  "framework": "SecurityFoundation",
+  "install_name": "/System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Authorization/identity objects; authorization requests are denied (no authd).",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "classes": [
+    {
+      "name": "SFAuthorization",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "authorization",
+          "ret": "SFAuthorization *",
+          "args": [],
+          "body": "return [[SFAuthorization alloc] init];",
+          "cls": true
+        },
+        {
+          "sel": "obtainWithRight:flags:error:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "const char *",
+              "r"
+            ],
+            [
+              "NSUInteger",
+              "f"
+            ],
+            [
+              "NSError **",
+              "e"
+            ]
+          ],
+          "body": "(void)r; (void)f; if (e) { *e = [NSError errorWithDomain:@\"SFAuthorizationErrorDomain\" code:-60005 userInfo:@{}]; } return NO;"
+        },
+        {
+          "sel": "invalidateCredentials",
+          "ret": "void",
+          "args": []
+        }
+      ]
+    },
+    {
+      "name": "SFIdentity",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "certificate",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "privateKey",
+          "type": "id",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "SFCertificate",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "subject",
+          "type": "NSString *",
+          "readonly": true
+        }
+      ]
+    }
+  ]
+}

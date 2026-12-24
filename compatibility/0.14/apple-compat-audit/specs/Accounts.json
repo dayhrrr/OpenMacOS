@@ -1,0 +1,95 @@
+{
+  "framework": "Accounts",
+  "install_name": "/System/Library/Frameworks/Accounts.framework/Versions/A/Accounts",
+  "language": "objc",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Deprecated; no account database. Queries return empty arrays.",
+  "constants": [
+    {
+      "name": "ACAccountTypeIdentifierTwitter",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "com.apple.twitter"
+    },
+    {
+      "name": "ACAccountTypeIdentifierFacebook",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "com.apple.facebook"
+    },
+    {
+      "name": "ACAccountStoreDidChangeNotification",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "ACErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "ACAccountStore",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "accounts",
+          "ret": "NSArray *",
+          "args": [],
+          "body": "return [NSArray array];"
+        },
+        {
+          "sel": "accountTypeWithAccountTypeIdentifier:",
+          "ret": "id",
+          "args": [
+            [
+              "NSString *",
+              "i"
+            ]
+          ]
+        },
+        {
+          "sel": "accountWithIdentifier:",
+          "ret": "id",
+          "args": [
+            [
+              "NSString *",
+              "i"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ACAccount",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "username",
+          "type": "NSString *"
+        },
+        {
+          "name": "identifier",
+          "type": "NSString *"
+        }
+      ]
+    },
+    {
+      "name": "ACAccountType",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "NSString *"
+        }
+      ]
+    },
+    {
+      "name": "ACAccountCredential",
+      "super": "NSObject"
+    }
+  ]
+}

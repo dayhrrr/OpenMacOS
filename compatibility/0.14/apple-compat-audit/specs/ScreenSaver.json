@@ -1,0 +1,120 @@
+{
+  "framework": "ScreenSaver",
+  "install_name": "/System/Library/Frameworks/ScreenSaver.framework/Versions/A/ScreenSaver",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Screen saver view base class; plain NSView animation hooks (no screen saver host).",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "functions": [
+    {
+      "name": "SSRandomFloatBetween",
+      "ret": "float",
+      "args": [
+        [
+          "float",
+          "a"
+        ],
+        [
+          "float",
+          "b"
+        ]
+      ],
+      "body": "return a + (b - a) * ((float)arc4random() / 4294967295.0f);"
+    },
+    {
+      "name": "SSRandomIntBetween",
+      "ret": "int",
+      "args": [
+        [
+          "int",
+          "a"
+        ],
+        [
+          "int",
+          "b"
+        ]
+      ],
+      "body": "if (b <= a) return a; return a + (int)arc4random_uniform((uint32_t)(b - a + 1));"
+    },
+    {
+      "name": "SSCenteredRectInRect",
+      "ret": "NSRect",
+      "args": [
+        [
+          "NSRect",
+          "inner"
+        ],
+        [
+          "NSRect",
+          "outer"
+        ]
+      ],
+      "body": "NSRect r = inner; r.origin.x = outer.origin.x + (outer.size.width - inner.size.width) / 2.0; r.origin.y = outer.origin.y + (outer.size.height - inner.size.height) / 2.0; return r;"
+    }
+  ],
+  "imports": [
+    "<stdlib.h>"
+  ],
+  "classes": [
+    {
+      "name": "ScreenSaverView",
+      "super": "NSView",
+      "methods": [
+        {
+          "sel": "initWithFrame:isPreview:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSRect",
+              "f"
+            ],
+            [
+              "BOOL",
+              "p"
+            ]
+          ],
+          "body": "(void)p; return [super initWithFrame:f];"
+        },
+        {
+          "sel": "animateOneFrame",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "startAnimation",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "stopAnimation",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "isAnimating",
+          "ret": "BOOL",
+          "args": []
+        }
+      ],
+      "properties": [
+        {
+          "name": "animationTimeInterval",
+          "type": "NSTimeInterval",
+          "default": "0.0333333"
+        },
+        {
+          "name": "preview",
+          "type": "BOOL",
+          "readonly": true,
+          "getter": "isPreview"
+        }
+      ]
+    },
+    {
+      "name": "ScreenSaverDefaults",
+      "super": "NSUserDefaults"
+    }
+  ]
+}

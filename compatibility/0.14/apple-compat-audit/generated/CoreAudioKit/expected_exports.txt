@@ -1,0 +1,3 @@
+_OBJC_CLASS_$_AUGenericViewController
+_OBJC_CLASS_$_AUViewController
+_OBJC_CLASS_$_CABTLEMIDIWindowController

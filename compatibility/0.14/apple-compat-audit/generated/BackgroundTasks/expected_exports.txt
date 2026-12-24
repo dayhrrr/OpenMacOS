@@ -1,0 +1,6 @@
+_BGTaskSchedulerErrorDomain
+_OBJC_CLASS_$_BGAppRefreshTaskRequest
+_OBJC_CLASS_$_BGProcessingTaskRequest
+_OBJC_CLASS_$_BGTask
+_OBJC_CLASS_$_BGTaskRequest
+_OBJC_CLASS_$_BGTaskScheduler

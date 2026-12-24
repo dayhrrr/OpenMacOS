@@ -1,0 +1,6 @@
+_NIErrorDomain
+_OBJC_CLASS_$_NIConfiguration
+_OBJC_CLASS_$_NIDiscoveryToken
+_OBJC_CLASS_$_NINearbyObject
+_OBJC_CLASS_$_NINearbyPeerConfiguration
+_OBJC_CLASS_$_NISession

@@ -1,0 +1,36 @@
+{
+  "framework": "AdServices",
+  "install_name": "/System/Library/Frameworks/AdServices.framework/Versions/A/AdServices",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. AAAttribution token requires Apple's AdServices daemon; the stub returns nil + NSError.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "AAAttributionErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "AAAttribution",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "attributionTokenWithError:",
+          "ret": "NSString *",
+          "args": [
+            [
+              "NSError **",
+              "e"
+            ]
+          ],
+          "body": "if (e) { *e = [NSError errorWithDomain:@\"AAAttributionErrorDomain\" code:1 userInfo:@{}]; }\nreturn nil;",
+          "cls": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+_OBJC_CLASS_$_UNNotificationAttachment
+_OBJC_CLASS_$_UNNotificationContentExtensionContext

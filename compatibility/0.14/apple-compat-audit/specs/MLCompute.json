@@ -1,0 +1,82 @@
+{
+  "framework": "MLCompute",
+  "install_name": "/System/Library/Frameworks/MLCompute.framework/Versions/A/MLCompute",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. MLCompute graph/tensor API; objects can be created but no compute device executes graphs.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "classes": [
+    {
+      "name": "MLCDevice",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "cpuDevice",
+          "ret": "id",
+          "args": [],
+          "body": "static MLCDevice *d; static dispatch_once_t o; dispatch_once(&o, ^{ d = [[MLCDevice alloc] init]; }); return d;",
+          "cls": true
+        },
+        {
+          "sel": "gpuDevice",
+          "ret": "id",
+          "args": [],
+          "cls": true
+        }
+      ]
+    },
+    {
+      "name": "MLCTensor",
+      "super": "NSObject"
+    },
+    {
+      "name": "MLCGraph",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "graph",
+          "ret": "MLCGraph *",
+          "args": [],
+          "body": "return [[MLCGraph alloc] init];",
+          "cls": true
+        }
+      ]
+    },
+    {
+      "name": "MLCLayer",
+      "super": "NSObject"
+    },
+    {
+      "name": "MLCConvolutionLayer",
+      "super": "MLCLayer"
+    },
+    {
+      "name": "MLCFullyConnectedLayer",
+      "super": "MLCLayer"
+    },
+    {
+      "name": "MLCActivationLayer",
+      "super": "MLCLayer"
+    },
+    {
+      "name": "MLCPoolingLayer",
+      "super": "MLCLayer"
+    },
+    {
+      "name": "MLCInferenceGraph",
+      "super": "MLCGraph"
+    },
+    {
+      "name": "MLCTrainingGraph",
+      "super": "MLCGraph"
+    },
+    {
+      "name": "MLCTensorData",
+      "super": "NSObject"
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

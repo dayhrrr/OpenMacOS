@@ -1,0 +1,13 @@
+_HKErrorDomain
+_OBJC_CLASS_$_HKAnchoredObjectQuery
+_OBJC_CLASS_$_HKCategoryType
+_OBJC_CLASS_$_HKHealthStore
+_OBJC_CLASS_$_HKObjectType
+_OBJC_CLASS_$_HKObserverQuery
+_OBJC_CLASS_$_HKQuantity
+_OBJC_CLASS_$_HKQuantityType
+_OBJC_CLASS_$_HKQuery
+_OBJC_CLASS_$_HKSampleQuery
+_OBJC_CLASS_$_HKSampleType
+_OBJC_CLASS_$_HKUnit
+_OBJC_CLASS_$_HKWorkoutType

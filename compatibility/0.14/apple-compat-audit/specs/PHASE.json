@@ -1,0 +1,69 @@
+{
+  "framework": "PHASE",
+  "install_name": "/System/Library/Frameworks/PHASE.framework/Versions/A/PHASE",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Spatial audio engine; engine object exists but never renders.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "classes": [
+    {
+      "name": "PHASEEngine",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "startAndReturnError:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "NSError **",
+              "e"
+            ]
+          ]
+        },
+        {
+          "sel": "stop",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "pause",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "update",
+          "ret": "void",
+          "args": []
+        }
+      ],
+      "properties": [
+        {
+          "name": "rootObject",
+          "type": "id",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "PHASESoundEvent",
+      "super": "NSObject"
+    },
+    {
+      "name": "PHASEAssetRegistry",
+      "super": "NSObject"
+    },
+    {
+      "name": "PHASESource",
+      "super": "NSObject"
+    },
+    {
+      "name": "PHASEListener",
+      "super": "NSObject"
+    },
+    {
+      "name": "PHASEMixer",
+      "super": "NSObject"
+    }
+  ]
+}

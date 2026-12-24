@@ -1,0 +1,5 @@
+_OBJC_CLASS_$_DDMatch
+_OBJC_CLASS_$_DDMatchEmailAddress
+_OBJC_CLASS_$_DDMatchLink
+_OBJC_CLASS_$_DDMatchPhoneNumber
+_OBJC_CLASS_$_DDScannerResult

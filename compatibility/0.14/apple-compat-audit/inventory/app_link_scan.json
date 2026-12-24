@@ -1,0 +1,1056 @@
+{
+ "roots": [
+  "/workspace/openmacos-work/word-app",
+  "/workspace/openmacos-work/chrome-158",
+  "/workspace/openmacos-work/parallel-ghostty"
+ ],
+ "x86_64_macho_scanned": 249,
+ "links": {
+  "/System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio": {
+   "word-app": 3,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation": {
+   "word-app": 4,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/AVKit.framework/Versions/A/AVKit": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate": {
+   "word-app": 11,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility": {
+   "word-app": 3,
+   "chrome-158": 1,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/System/Library/Frameworks/AddressBook.framework/Versions/A/AddressBook": {
+   "word-app": 3,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents": {
+   "word-app": 1,
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit": {
+   "parallel-ghostty": 4,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit": {
+   "word-app": 47,
+   "chrome-158": 5,
+   "parallel-ghostty": 6,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices": {
+   "word-app": 13,
+   "chrome-158": 4,
+   "parallel-ghostty": 3,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox": {
+   "word-app": 5,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/AudioUnit.framework/Versions/A/AudioUnit": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/AuthenticationServices.framework/Versions/A/AuthenticationServices": {
+   "word-app": 1,
+   "chrome-158": 1,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork": {
+   "word-app": 6,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CallKit.framework/Versions/A/CallKit": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon": {
+   "chrome-158": 1,
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa": {
+   "word-app": 46,
+   "chrome-158": 2,
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync": {
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Combine.framework/Versions/A/Combine": {
+   "word-app": 7,
+   "parallel-ghostty": 4,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Contacts.framework/Versions/A/Contacts": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio": {
+   "word-app": 2,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation": {
+   "word-app": 72,
+   "chrome-158": 5,
+   "parallel-ghostty": 14,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics": {
+   "word-app": 33,
+   "chrome-158": 4,
+   "parallel-ghostty": 4,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreHaptics.framework/Versions/A/CoreHaptics": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage": {
+   "word-app": 5,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML": {
+   "word-app": 1,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia": {
+   "word-app": 3,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/CoreMediaIO": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices": {
+   "word-app": 27,
+   "chrome-158": 4,
+   "parallel-ghostty": 4,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText": {
+   "word-app": 14,
+   "chrome-158": 4,
+   "parallel-ghostty": 3,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable": {
+   "word-app": 3,
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo": {
+   "word-app": 2,
+   "chrome-158": 1,
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CoreWLAN.framework/Versions/A/CoreWLAN": {
+   "word-app": 1,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit": {
+   "word-app": 1,
+   "chrome-158": 3,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/DeveloperToolsSupport.framework/Versions/A/DeveloperToolsSupport": {
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration": {
+   "word-app": 3,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/ExceptionHandling.framework/Versions/A/ExceptionHandling": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/ForceFeedback.framework/Versions/A/ForceFeedback": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation": {
+   "word-app": 92,
+   "chrome-158": 5,
+   "parallel-ghostty": 12,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/GSS.framework/Versions/A/GSS": {
+   "word-app": 5,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/System/Library/Frameworks/GameController.framework/Versions/A/GameController": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/IOBluetooth.framework/Versions/A/IOBluetooth": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit": {
+   "word-app": 17,
+   "chrome-158": 4,
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface": {
+   "chrome-158": 1,
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO": {
+   "word-app": 12,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/JavaScriptCore": {
+   "word-app": 4,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication": {
+   "chrome-158": 3,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/LocalAuthenticationEmbeddedUI.framework/Versions/A/LocalAuthenticationEmbeddedUI": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/MediaAccessibility.framework/Versions/A/MediaAccessibility": {
+   "word-app": 1,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/MediaPlayer.framework/Versions/A/MediaPlayer": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Metal.framework/Versions/A/Metal": {
+   "word-app": 6,
+   "chrome-158": 2,
+   "parallel-ghostty": 2,
+   "weak_in": [
+    "chrome-158",
+    "word-app"
+   ]
+  },
+  "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit": {
+   "word-app": 4,
+   "chrome-158": 1,
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/MetricKit.framework/Versions/A/MetricKit": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/NetFS.framework/Versions/A/NetFS": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Network.framework/Versions/A/Network": {
+   "word-app": 6,
+   "chrome-158": 1,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory": {
+   "chrome-158": 4,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL": {
+   "word-app": 3,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/PDFKit.framework/Versions/A/PDFKit": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Photos.framework/Versions/A/Photos": {
+   "word-app": 3,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/PhotosUI.framework/Versions/A/PhotosUI": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Quartz.framework/Versions/A/Quartz": {
+   "word-app": 3,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore": {
+   "word-app": 17,
+   "chrome-158": 2,
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/QuickLookThumbnailing.framework/Versions/A/QuickLookThumbnailing": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/SafariServices.framework/Versions/A/SafariServices": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/ScreenCaptureKit.framework/Versions/A/ScreenCaptureKit": {
+   "word-app": 2,
+   "chrome-158": 1,
+   "weak_in": [
+    "chrome-158",
+    "word-app"
+   ]
+  },
+  "/System/Library/Frameworks/ScriptingBridge.framework/Versions/A/ScriptingBridge": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Security.framework/Versions/A/Security": {
+   "word-app": 26,
+   "chrome-158": 4,
+   "parallel-ghostty": 5,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/SecurityInterface.framework/Versions/A/SecurityInterface": {
+   "word-app": 5,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement": {
+   "word-app": 2,
+   "chrome-158": 1,
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/SpriteKit.framework/Versions/A/SpriteKit": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/StoreKit.framework/Versions/A/StoreKit": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI": {
+   "word-app": 8,
+   "parallel-ghostty": 2,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration": {
+   "word-app": 17,
+   "chrome-158": 1,
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers": {
+   "word-app": 7,
+   "chrome-158": 1,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications": {
+   "word-app": 2,
+   "chrome-158": 1,
+   "parallel-ghostty": 2,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/Vision.framework/Versions/A/Vision": {
+   "word-app": 1,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit": {
+   "word-app": 12,
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/WidgetKit.framework/Versions/A/WidgetKit": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "/System/Library/Frameworks/_StoreKit_SwiftUI.framework/Versions/A/_StoreKit_SwiftUI": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight": {
+   "chrome-158": 1,
+   "weak_in": [
+    "chrome-158"
+   ]
+  },
+  "/usr/lib/libCoreFoundation.dylib": {
+   "parallel-ghostty": 3,
+   "weak_in": []
+  },
+  "/usr/lib/libCoreGraphicsObjC.dylib": {
+   "parallel-ghostty": 6,
+   "weak_in": []
+  },
+  "/usr/lib/libFoundation.dylib": {
+   "parallel-ghostty": 5,
+   "weak_in": []
+  },
+  "/usr/lib/libOpenMacGhosttyAppKit.dylib": {
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/usr/lib/libOpenMacGhosttyFoundation.dylib": {
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/usr/lib/libOpenMacGhosttyGraphics.dylib": {
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/usr/lib/libOpenMacGhosttySwiftOverlays.dylib": {
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/usr/lib/libOpenMacGhosttySwiftUI.dylib": {
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/usr/lib/libSystem.B.dylib": {
+   "word-app": 198,
+   "chrome-158": 17,
+   "parallel-ghostty": 20,
+   "weak_in": []
+  },
+  "/usr/lib/libbsm.0.dylib": {
+   "chrome-158": 4,
+   "weak_in": []
+  },
+  "/usr/lib/libbz2.1.0.dylib": {
+   "chrome-158": 1,
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/usr/lib/libc++.1.dylib": {
+   "word-app": 183,
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/usr/lib/libc++abi.dylib": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "/usr/lib/libcompression.dylib": {
+   "word-app": 1,
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/usr/lib/libcups.2.dylib": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/usr/lib/libcurl.4.dylib": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "/usr/lib/libiconv.2.dylib": {
+   "word-app": 3,
+   "weak_in": []
+  },
+  "/usr/lib/libobjc.A.dylib": {
+   "word-app": 92,
+   "chrome-158": 5,
+   "parallel-ghostty": 14,
+   "weak_in": []
+  },
+  "/usr/lib/libpmenergy.dylib": {
+   "chrome-158": 4,
+   "weak_in": []
+  },
+  "/usr/lib/libpmsample.dylib": {
+   "chrome-158": 4,
+   "weak_in": []
+  },
+  "/usr/lib/libresolv.9.dylib": {
+   "word-app": 3,
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "/usr/lib/libsandbox.1.dylib": {
+   "chrome-158": 10,
+   "weak_in": []
+  },
+  "/usr/lib/libsqlite3.dylib": {
+   "word-app": 8,
+   "weak_in": []
+  },
+  "/usr/lib/libxar.1.dylib": {
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/usr/lib/libxml2.2.dylib": {
+   "word-app": 4,
+   "weak_in": []
+  },
+  "/usr/lib/libz.1.dylib": {
+   "word-app": 16,
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/usr/lib/swift/libFoundationEssentials.dylib": {
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/usr/lib/swift/libswiftAVFoundation.dylib": {
+   "word-app": 3,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftAppKit.dylib": {
+   "parallel-ghostty": 3,
+   "weak_in": []
+  },
+  "/usr/lib/swift/libswiftCallKit.dylib": {
+   "word-app": 2,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftCore.dylib": {
+   "word-app": 11,
+   "parallel-ghostty": 6,
+   "weak_in": []
+  },
+  "/usr/lib/swift/libswiftCoreAudio.dylib": {
+   "word-app": 3,
+   "parallel-ghostty": 3,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftCoreFoundation.dylib": {
+   "word-app": 11,
+   "parallel-ghostty": 4,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftCoreGraphics.dylib": {
+   "word-app": 6,
+   "parallel-ghostty": 4,
+   "weak_in": [
+    "parallel-ghostty"
+   ]
+  },
+  "/usr/lib/swift/libswiftCoreImage.dylib": {
+   "word-app": 9,
+   "parallel-ghostty": 3,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftCoreLocation.dylib": {
+   "word-app": 5,
+   "parallel-ghostty": 2,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftCoreMIDI.dylib": {
+   "word-app": 3,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftCoreMedia.dylib": {
+   "word-app": 3,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftDarwin.dylib": {
+   "word-app": 11,
+   "parallel-ghostty": 4,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftDispatch.dylib": {
+   "word-app": 11,
+   "parallel-ghostty": 4,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftFoundation.dylib": {
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/usr/lib/swift/libswiftIOKit.dylib": {
+   "word-app": 11,
+   "parallel-ghostty": 3,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftIntents.dylib": {
+   "word-app": 2,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftMapKit.dylib": {
+   "word-app": 2,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftMetal.dylib": {
+   "word-app": 9,
+   "parallel-ghostty": 3,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftMetalKit.dylib": {
+   "parallel-ghostty": 2,
+   "weak_in": [
+    "parallel-ghostty"
+   ]
+  },
+  "/usr/lib/swift/libswiftModelIO.dylib": {
+   "parallel-ghostty": 2,
+   "weak_in": [
+    "parallel-ghostty"
+   ]
+  },
+  "/usr/lib/swift/libswiftOSLog.dylib": {
+   "word-app": 9,
+   "parallel-ghostty": 3,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftObjectiveC.dylib": {
+   "word-app": 11,
+   "parallel-ghostty": 4,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftObservation.dylib": {
+   "word-app": 5,
+   "parallel-ghostty": 1,
+   "weak_in": []
+  },
+  "/usr/lib/swift/libswiftPDFoundationCF.dylib": {
+   "parallel-ghostty": 1,
+   "weak_in": [
+    "parallel-ghostty"
+   ]
+  },
+  "/usr/lib/swift/libswiftQuartzCore.dylib": {
+   "word-app": 9,
+   "parallel-ghostty": 4,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftRegexBuilder.dylib": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "/usr/lib/swift/libswiftSpatial.dylib": {
+   "word-app": 9,
+   "parallel-ghostty": 3,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftSystem.dylib": {
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": {
+   "word-app": 9,
+   "parallel-ghostty": 4,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftXPC.dylib": {
+   "word-app": 11,
+   "parallel-ghostty": 3,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswift_Concurrency.dylib": {
+   "word-app": 6,
+   "parallel-ghostty": 4,
+   "weak_in": []
+  },
+  "/usr/lib/swift/libswift_StringProcessing.dylib": {
+   "word-app": 3,
+   "parallel-ghostty": 3,
+   "weak_in": [
+    "parallel-ghostty"
+   ]
+  },
+  "/usr/lib/swift/libswiftos.dylib": {
+   "word-app": 9,
+   "parallel-ghostty": 3,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "/usr/lib/swift/libswiftsimd.dylib": {
+   "word-app": 9,
+   "parallel-ghostty": 3,
+   "weak_in": [
+    "parallel-ghostty",
+    "word-app"
+   ]
+  },
+  "@executable_path/../../../../Google Chrome for Testing Framework": {
+   "chrome-158": 4,
+   "weak_in": []
+  },
+  "@executable_path/../../../../Libraries/libaperitif.dylib": {
+   "chrome-158": 4,
+   "weak_in": []
+  },
+  "@executable_path/../Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "@executable_path/../Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/libaperitif.dylib": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "@executable_path/../Google Chrome for Testing Framework": {
+   "chrome-158": 1,
+   "weak_in": []
+  },
+  "@rpath/ADAL4.framework/Versions/A/ADAL4": {
+   "word-app": 5,
+   "weak_in": []
+  },
+  "@rpath/COMBase.framework/Versions/A/COMBase": {
+   "word-app": 31,
+   "weak_in": []
+  },
+  "@rpath/Chart.framework/Versions/A/Chart": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/CocoaUI.framework/Versions/A/CocoaUI": {
+   "word-app": 20,
+   "weak_in": []
+  },
+  "@rpath/FluentUI.framework/Versions/A/FluentUI": {
+   "word-app": 5,
+   "weak_in": []
+  },
+  "@rpath/Forms.framework/Versions/A/Forms": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/Gfx.framework/Versions/A/Gfx": {
+   "word-app": 6,
+   "weak_in": []
+  },
+  "@rpath/Hlink.framework/Versions/A/Hlink": {
+   "word-app": 6,
+   "weak_in": []
+  },
+  "@rpath/MSXML.framework/Versions/A/MSXML": {
+   "word-app": 4,
+   "weak_in": []
+  },
+  "@rpath/MetEx.framework/Versions/A/MetEx": {
+   "word-app": 4,
+   "weak_in": []
+  },
+  "@rpath/MicrosoftCSI.framework/Versions/A/MicrosoftCSI": {
+   "word-app": 3,
+   "weak_in": []
+  },
+  "@rpath/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/MicrosoftConversionLibrary.framework/Versions/A/MicrosoftConversionLibrary": {
+   "word-app": 3,
+   "weak_in": []
+  },
+  "@rpath/MicrosoftCredui.framework/Versions/A/MicrosoftCredui": {
+   "word-app": 5,
+   "weak_in": []
+  },
+  "@rpath/MicrosoftFBA.framework/Versions/A/MicrosoftFBA": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/MicrosoftFontLibrary.framework/Versions/A/MicrosoftFontLibrary": {
+   "word-app": 12,
+   "weak_in": []
+  },
+  "@rpath/MicrosoftIvy.framework/Versions/A/MicrosoftIvy": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/MicrosoftPTLS.framework/Versions/A/MicrosoftPTLS": {
+   "word-app": 3,
+   "weak_in": []
+  },
+  "@rpath/MicrosoftPTLS7.framework/Versions/A/MicrosoftPTLS7": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/MicrosoftProofing.framework/Versions/A/MicrosoftProofing": {
+   "word-app": 118,
+   "weak_in": []
+  },
+  "@rpath/MicrosoftRichEdit.framework/Versions/A/MicrosoftRichEdit": {
+   "word-app": 5,
+   "weak_in": []
+  },
+  "@rpath/MicrosoftWebServices.framework/Versions/A/MicrosoftWebServices": {
+   "word-app": 4,
+   "weak_in": []
+  },
+  "@rpath/MsgrLibClient.framework/Versions/A/MsgrLibClient": {
+   "word-app": 1,
+   "weak_in": [
+    "word-app"
+   ]
+  },
+  "@rpath/MsoCF.framework/Versions/A/MsoCF": {
+   "word-app": 10,
+   "weak_in": []
+  },
+  "@rpath/Netlib.framework/Versions/A/Netlib": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/OLE.framework/Versions/A/OLE": {
+   "word-app": 23,
+   "weak_in": []
+  },
+  "@rpath/OLEAutomation.framework/Versions/A/OLEAutomation": {
+   "word-app": 28,
+   "weak_in": []
+  },
+  "@rpath/OPF.framework/Resources/OPF_Common.dylib": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "@rpath/OPF.framework/Versions/A/OPF": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "@rpath/OcsClient.framework/Versions/A/OcsClient": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/OfficeAddressBook.framework/Versions/A/OfficeAddressBook": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "@rpath/OfficeArt.framework/Versions/A/OfficeArt": {
+   "word-app": 6,
+   "weak_in": []
+  },
+  "@rpath/Oimg.framework/Versions/A/Oimg": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "@rpath/OutlookCore.framework/Versions/A/OutlookCore": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/OutlookFoundation.framework/Versions/A/OutlookFoundation": {
+   "word-app": 3,
+   "weak_in": []
+  },
+  "@rpath/OutlookRightsFramework.framework/Versions/A/OutlookRightsFramework": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/SmartArt.framework/Versions/A/SmartArt": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/Sparkle.framework/Versions/B/Sparkle": {
+   "parallel-ghostty": 2,
+   "weak_in": []
+  },
+  "@rpath/Uniscribe.framework/Versions/A/Uniscribe": {
+   "word-app": 5,
+   "weak_in": []
+  },
+  "@rpath/Visual Basic for Applications.framework/Versions/A/Visual Basic for Applications": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/WLMGraphicsDevice.framework/Versions/A/WLMGraphicsDevice": {
+   "word-app": 17,
+   "weak_in": []
+  },
+  "@rpath/WLMKernel.framework/Versions/A/WLMKernel": {
+   "word-app": 49,
+   "weak_in": []
+  },
+  "@rpath/WLMUser.framework/Versions/A/WLMUser": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/WinCrypto.framework/Versions/A/WinCrypto": {
+   "word-app": 8,
+   "weak_in": []
+  },
+  "@rpath/WordSDKShim.framework/Versions/A/WordSDKShim": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "@rpath/XPG.framework/Versions/A/XPG": {
+   "word-app": 5,
+   "weak_in": []
+  },
+  "@rpath/Xmllite.framework/Versions/A/Xmllite": {
+   "word-app": 11,
+   "weak_in": []
+  },
+  "@rpath/dwrite10.framework/Versions/A/dwrite10": {
+   "word-app": 8,
+   "weak_in": []
+  },
+  "@rpath/libmbupdx2009.dylib": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/mbuinstrument.framework/Versions/A/mbuinstrument": {
+   "word-app": 80,
+   "weak_in": []
+  },
+  "@rpath/mbukernel.framework/Versions/A/mbukernel": {
+   "word-app": 155,
+   "weak_in": []
+  },
+  "@rpath/mbulocale.framework/Versions/A/mbulocale": {
+   "word-app": 24,
+   "weak_in": []
+  },
+  "@rpath/merp.framework/Versions/A/merp": {
+   "word-app": 50,
+   "weak_in": []
+  },
+  "@rpath/molc.framework/Versions/A/molc": {
+   "word-app": 1,
+   "weak_in": []
+  },
+  "@rpath/mso20.framework/Versions/A/mso20": {
+   "word-app": 85,
+   "weak_in": []
+  },
+  "@rpath/mso30.framework/Versions/A/mso30": {
+   "word-app": 77,
+   "weak_in": []
+  },
+  "@rpath/mso40ui.framework/Versions/A/mso40ui": {
+   "word-app": 14,
+   "weak_in": []
+  },
+  "@rpath/mso99.framework/Versions/A/mso99": {
+   "word-app": 13,
+   "weak_in": []
+  },
+  "@rpath/osf.framework/Versions/A/osf": {
+   "word-app": 2,
+   "weak_in": []
+  },
+  "@rpath/osfstorage2.framework/Versions/A/osfstorage2": {
+   "word-app": 3,
+   "weak_in": []
+  },
+  "@rpath/rpcrt4.framework/Versions/A/rpcrt4": {
+   "word-app": 8,
+   "weak_in": []
+  }
+ }
+}

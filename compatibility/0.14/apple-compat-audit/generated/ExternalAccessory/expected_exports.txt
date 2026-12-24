@@ -1,0 +1,5 @@
+_EAAccessoryDidConnectNotification
+_EAAccessoryDidDisconnectNotification
+_OBJC_CLASS_$_EAAccessory
+_OBJC_CLASS_$_EAAccessoryManager
+_OBJC_CLASS_$_EASession

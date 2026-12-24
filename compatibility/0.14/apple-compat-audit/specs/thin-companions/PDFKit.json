@@ -1,0 +1,639 @@
+{
+  "companion": "OMWThin_PDFKit",
+  "target_framework": "PDFKit",
+  "install_name": "/usr/lib/libOMWThin_PDFKit.dylib",
+  "language": "objc",
+  "link_frameworks": [
+    "PDFKit",
+    "AppKit"
+  ],
+  "notes": "Native PureDarwin PDFKit exports only PDFDocument, which implements initWithURL:, initWithData:, pageCount, documentURL, string, dataRepresentation, writeToURL:. overlay-014 chains libOMW_PDFKit.dylib which adds PDFView (document, setDocument:, autoScales, scaleFactor). Missing classes: PDFPage, PDFAnnotation, PDFSelection, PDFOutline, PDFDestination, PDFThumbnailView. App evidence (Word methnames): pageAtIndex:, currentPage, currentSelection, setCurrentSelection:, clearSelection, goToFirstPage:/goToLastPage:/goToNextPage:/goToPreviousPage:, isLocked, isEncrypted, documentAttributes, pageAtIndex:. LIMIT: no PDF parser is added; PDFPage objects are empty placeholders with geometry only if a parser exists.",
+  "classes": [
+    {
+      "name": "PDFPage",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "boundsForBox:",
+          "ret": "NSRect",
+          "args": [
+            [
+              "NSInteger",
+              "b"
+            ]
+          ]
+        },
+        {
+          "sel": "string",
+          "ret": "NSString *",
+          "args": []
+        },
+        {
+          "sel": "attributedString",
+          "ret": "NSAttributedString *",
+          "args": []
+        },
+        {
+          "sel": "numberOfCharacters",
+          "ret": "NSUInteger",
+          "args": []
+        },
+        {
+          "sel": "annotations",
+          "ret": "NSArray *",
+          "args": [],
+          "body": "return [NSArray array];"
+        },
+        {
+          "sel": "addAnnotation:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "a"
+            ]
+          ]
+        },
+        {
+          "sel": "removeAnnotation:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "a"
+            ]
+          ]
+        },
+        {
+          "sel": "thumbnailOfSize:forBox:",
+          "ret": "id",
+          "args": [
+            [
+              "NSSize",
+              "s"
+            ],
+            [
+              "NSInteger",
+              "b"
+            ]
+          ]
+        },
+        {
+          "sel": "selectionForRange:",
+          "ret": "id",
+          "args": [
+            [
+              "NSRange",
+              "r"
+            ]
+          ]
+        },
+        {
+          "sel": "selectionForRect:",
+          "ret": "id",
+          "args": [
+            [
+              "NSRect",
+              "r"
+            ]
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "document",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "label",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "rotation",
+          "type": "NSInteger"
+        }
+      ]
+    },
+    {
+      "name": "PDFAnnotation",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithBounds:forType:withProperties:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSRect",
+              "b"
+            ],
+            [
+              "NSString *",
+              "t"
+            ],
+            [
+              "NSDictionary *",
+              "p"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _bounds = b; _type = [t copy]; (void)p; _shouldDisplay = YES; _shouldPrint = YES; } return self;"
+        }
+      ],
+      "properties": [
+        {
+          "name": "type",
+          "type": "NSString *"
+        },
+        {
+          "name": "bounds",
+          "type": "NSRect"
+        },
+        {
+          "name": "page",
+          "type": "id"
+        },
+        {
+          "name": "contents",
+          "type": "NSString *"
+        },
+        {
+          "name": "userName",
+          "type": "NSString *"
+        },
+        {
+          "name": "shouldDisplay",
+          "type": "BOOL",
+          "default": "YES"
+        },
+        {
+          "name": "shouldPrint",
+          "type": "BOOL",
+          "default": "YES"
+        }
+      ]
+    },
+    {
+      "name": "PDFSelection",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "pages",
+          "ret": "NSArray *",
+          "args": [],
+          "body": "return [NSArray array];"
+        },
+        {
+          "sel": "boundsForPage:",
+          "ret": "NSRect",
+          "args": [
+            [
+              "id",
+              "p"
+            ]
+          ]
+        },
+        {
+          "sel": "addSelection:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "s"
+            ]
+          ]
+        },
+        {
+          "sel": "drawForPage:withBox:active:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "p"
+            ],
+            [
+              "NSInteger",
+              "b"
+            ],
+            [
+              "BOOL",
+              "a"
+            ]
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "string",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "attributedString",
+          "type": "NSAttributedString *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "PDFOutline",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "numberOfChildren",
+          "ret": "NSUInteger",
+          "args": []
+        },
+        {
+          "sel": "childAtIndex:",
+          "ret": "id",
+          "args": [
+            [
+              "NSUInteger",
+              "i"
+            ]
+          ]
+        },
+        {
+          "sel": "index",
+          "ret": "NSUInteger",
+          "args": []
+        },
+        {
+          "sel": "isOpen",
+          "ret": "BOOL",
+          "args": [],
+          "default": "YES"
+        }
+      ],
+      "properties": [
+        {
+          "name": "label",
+          "type": "NSString *"
+        },
+        {
+          "name": "destination",
+          "type": "id"
+        },
+        {
+          "name": "parent",
+          "type": "id",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "PDFDestination",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithPage:atPoint:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "id",
+              "p"
+            ],
+            [
+              "NSPoint",
+              "pt"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _page = p; _point = pt; } return self;"
+        }
+      ],
+      "properties": [
+        {
+          "name": "page",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "point",
+          "type": "NSPoint",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "PDFThumbnailView",
+      "super": "NSView",
+      "properties": [
+        {
+          "name": "PDFView",
+          "type": "id"
+        },
+        {
+          "name": "thumbnailSize",
+          "type": "NSSize"
+        },
+        {
+          "name": "backgroundColor",
+          "type": "id"
+        }
+      ]
+    }
+  ],
+  "runtime_additions": [
+    {
+      "class": "PDFDocument",
+      "methods": [
+        {
+          "sel": "pageAtIndex:",
+          "ret": "id",
+          "args": [
+            [
+              "NSUInteger",
+              "i"
+            ]
+          ],
+          "body": "(void)i; return nil; /* no PDF parser in this companion */"
+        },
+        {
+          "sel": "indexForPage:",
+          "ret": "NSUInteger",
+          "args": [
+            [
+              "id",
+              "p"
+            ]
+          ],
+          "body": "(void)p; return (NSUInteger)NSNotFound;"
+        },
+        {
+          "sel": "isLocked",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "isEncrypted",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "unlockWithPassword:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "NSString *",
+              "p"
+            ]
+          ]
+        },
+        {
+          "sel": "documentAttributes",
+          "ret": "NSDictionary *",
+          "args": [],
+          "body": "return [NSDictionary dictionary];"
+        },
+        {
+          "sel": "outlineRoot",
+          "ret": "id",
+          "args": []
+        },
+        {
+          "sel": "selectionForEntireDocument",
+          "ret": "id",
+          "args": []
+        },
+        {
+          "sel": "findString:withOptions:",
+          "ret": "NSArray *",
+          "args": [
+            [
+              "NSString *",
+              "s"
+            ],
+            [
+              "NSUInteger",
+              "o"
+            ]
+          ],
+          "body": "return [NSArray array];"
+        },
+        {
+          "sel": "allowsPrinting",
+          "ret": "BOOL",
+          "args": [],
+          "default": "YES"
+        },
+        {
+          "sel": "allowsCopying",
+          "ret": "BOOL",
+          "args": [],
+          "default": "YES"
+        },
+        {
+          "sel": "delegate",
+          "ret": "id",
+          "args": [],
+          "body": "return objc_getAssociatedObject(self, @selector(delegate));"
+        },
+        {
+          "sel": "setDelegate:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "d"
+            ]
+          ],
+          "body": "objc_setAssociatedObject(self, @selector(delegate), d, OBJC_ASSOCIATION_ASSIGN);"
+        }
+      ]
+    },
+    {
+      "class": "PDFView",
+      "methods": [
+        {
+          "sel": "currentPage",
+          "ret": "id",
+          "args": []
+        },
+        {
+          "sel": "currentDestination",
+          "ret": "id",
+          "args": []
+        },
+        {
+          "sel": "currentSelection",
+          "ret": "id",
+          "args": [],
+          "body": "return objc_getAssociatedObject(self, @selector(currentSelection));"
+        },
+        {
+          "sel": "setCurrentSelection:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "s"
+            ]
+          ],
+          "body": "objc_setAssociatedObject(self, @selector(currentSelection), s, OBJC_ASSOCIATION_RETAIN_NONATOMIC);"
+        },
+        {
+          "sel": "clearSelection",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "goToPage:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "p"
+            ]
+          ]
+        },
+        {
+          "sel": "goToFirstPage:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "s"
+            ]
+          ]
+        },
+        {
+          "sel": "goToLastPage:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "s"
+            ]
+          ]
+        },
+        {
+          "sel": "goToNextPage:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "s"
+            ]
+          ]
+        },
+        {
+          "sel": "goToPreviousPage:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "s"
+            ]
+          ]
+        },
+        {
+          "sel": "canGoToNextPage",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "canGoToPreviousPage",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "displayMode",
+          "ret": "NSInteger",
+          "args": [],
+          "default": "1"
+        },
+        {
+          "sel": "setDisplayMode:",
+          "ret": "void",
+          "args": [
+            [
+              "NSInteger",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "displayDirection",
+          "ret": "NSInteger",
+          "args": []
+        },
+        {
+          "sel": "setDisplayDirection:",
+          "ret": "void",
+          "args": [
+            [
+              "NSInteger",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "displaysPageBreaks",
+          "ret": "BOOL",
+          "args": [],
+          "default": "YES"
+        },
+        {
+          "sel": "setDisplaysPageBreaks:",
+          "ret": "void",
+          "args": [
+            [
+              "BOOL",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "minScaleFactor",
+          "ret": "CGFloat",
+          "args": [],
+          "default": "0.25"
+        },
+        {
+          "sel": "setMinScaleFactor:",
+          "ret": "void",
+          "args": [
+            [
+              "CGFloat",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "maxScaleFactor",
+          "ret": "CGFloat",
+          "args": [],
+          "default": "4.0"
+        },
+        {
+          "sel": "setMaxScaleFactor:",
+          "ret": "void",
+          "args": [
+            [
+              "CGFloat",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "delegate",
+          "ret": "id",
+          "args": [],
+          "body": "return objc_getAssociatedObject(self, @selector(delegate));"
+        },
+        {
+          "sel": "setDelegate:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "d"
+            ]
+          ],
+          "body": "objc_setAssociatedObject(self, @selector(delegate), d, OBJC_ASSOCIATION_ASSIGN);"
+        }
+      ]
+    }
+  ]
+}

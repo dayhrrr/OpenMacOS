@@ -1,0 +1,58 @@
+{
+  "framework": "VideoSubscriberAccount",
+  "install_name": "/System/Library/Frameworks/VideoSubscriberAccount.framework/Versions/A/VideoSubscriberAccount",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. TV provider account access; status reports access not determined, requests fail with NSError.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "VSErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "VSAccountManagerAccessDidChangeNotification",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "VSAccountManager",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "checkAccessStatusWithOptions:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "NSDictionary *",
+              "o"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)o; if (h) { NSError *e = [NSError errorWithDomain:@\"VSErrorDomain\" code:3 userInfo:@{}]; ((void (^)(NSInteger, NSError *))h)(0, e); }"
+        }
+      ],
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "VSAccountMetadata",
+      "super": "NSObject"
+    },
+    {
+      "name": "VSSubscription",
+      "super": "NSObject"
+    }
+  ]
+}

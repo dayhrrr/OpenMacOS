@@ -1,0 +1,62 @@
+{
+  "framework": "AppTrackingTransparency",
+  "install_name": "/System/Library/Frameworks/AppTrackingTransparency.framework/Versions/A/AppTrackingTransparency",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No ATT prompt exists; status is reported as denied (never authorized) and request completes with denied.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "ATTrackingManagerAuthorizationStatusNotDetermined",
+      "type": "NSUInteger",
+      "kind": "scalar",
+      "value": "0"
+    },
+    {
+      "name": "ATTrackingManagerAuthorizationStatusRestricted",
+      "type": "NSUInteger",
+      "kind": "scalar",
+      "value": "1"
+    },
+    {
+      "name": "ATTrackingManagerAuthorizationStatusDenied",
+      "type": "NSUInteger",
+      "kind": "scalar",
+      "value": "2"
+    },
+    {
+      "name": "ATTrackingManagerAuthorizationStatusAuthorized",
+      "type": "NSUInteger",
+      "kind": "scalar",
+      "value": "3"
+    }
+  ],
+  "classes": [
+    {
+      "name": "ATTrackingManager",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "trackingAuthorizationStatus",
+          "ret": "NSUInteger",
+          "args": [],
+          "body": "return 2;",
+          "cls": true
+        },
+        {
+          "sel": "requestTrackingAuthorizationWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { ((void (^)(NSUInteger))h)(2); }",
+          "cls": true
+        }
+      ]
+    }
+  ]
+}

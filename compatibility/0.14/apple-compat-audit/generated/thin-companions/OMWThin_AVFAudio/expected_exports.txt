@@ -1,0 +1,5 @@
+_AVAudioPlayerDidFinishPlayingNotification
+_OBJC_CLASS_$_AVAudioFile
+_OBJC_CLASS_$_AVAudioFormat
+_OBJC_CLASS_$_AVAudioPCMBuffer
+_OBJC_CLASS_$_AVAudioPlayer

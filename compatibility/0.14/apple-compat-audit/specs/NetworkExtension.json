@@ -1,0 +1,150 @@
+{
+  "framework": "NetworkExtension",
+  "install_name": "/System/Library/Frameworks/NetworkExtension.framework/Versions/A/NetworkExtension",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. VPN/content-filter/hotspot configuration; loading preferences completes with empty list, nothing is installed.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "NEVPNStatusDidChangeNotification",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "NEVPNErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "NEVPNManager",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "sharedManager",
+          "ret": "NEVPNManager *",
+          "args": [],
+          "body": "static NEVPNManager *s; static dispatch_once_t o; dispatch_once(&o, ^{ s = [[NEVPNManager alloc] init]; }); return s;",
+          "cls": true
+        },
+        {
+          "sel": "loadFromPreferencesWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { ((void (^)(NSError *))h)(nil); }"
+        },
+        {
+          "sel": "saveToPreferencesWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { ((void (^)(NSError *))h)(nil); }"
+        }
+      ],
+      "properties": [
+        {
+          "name": "enabled",
+          "type": "BOOL",
+          "getter": "isEnabled"
+        },
+        {
+          "name": "localizedDescription",
+          "type": "NSString *"
+        },
+        {
+          "name": "protocolConfiguration",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "NETunnelProviderManager",
+      "super": "NEVPNManager",
+      "methods": [
+        {
+          "sel": "loadAllFromPreferencesWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { ((void (^)(NSArray *, NSError *))h)([NSArray array], nil); }",
+          "cls": true
+        }
+      ]
+    },
+    {
+      "name": "NEVPNConnection",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "status",
+          "type": "NSInteger",
+          "default": "0",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "NETunnelProviderSession",
+      "super": "NEVPNConnection"
+    },
+    {
+      "name": "NEVPNProtocol",
+      "super": "NSObject"
+    },
+    {
+      "name": "NETunnelProviderProtocol",
+      "super": "NEVPNProtocol"
+    },
+    {
+      "name": "NEVPNProtocolIKEv2",
+      "super": "NEVPNProtocol"
+    },
+    {
+      "name": "NWHostEndpoint",
+      "super": "NSObject"
+    },
+    {
+      "name": "NWEndpoint",
+      "super": "NSObject"
+    },
+    {
+      "name": "NWPath",
+      "super": "NSObject"
+    },
+    {
+      "name": "NEFilterManager",
+      "super": "NSObject"
+    },
+    {
+      "name": "NEHotspotConfigurationManager",
+      "super": "NSObject"
+    },
+    {
+      "name": "NEAppProxyProvider",
+      "super": "NSObject"
+    },
+    {
+      "name": "NEPacketTunnelProvider",
+      "super": "NSObject"
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "framework": "AdSupport",
+  "install_name": "/System/Library/Frameworks/AdSupport.framework/Versions/A/AdSupport",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Advertising identifier; tracking is never authorized, so the identifier is all zeros and tracking is disabled.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "classes": [
+    {
+      "name": "ASIdentifierManager",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "sharedManager",
+          "ret": "ASIdentifierManager *",
+          "args": [],
+          "body": "static ASIdentifierManager *s; static dispatch_once_t o; dispatch_once(&o, ^{ s = [[ASIdentifierManager alloc] init]; }); return s;",
+          "cls": true
+        },
+        {
+          "sel": "advertisingIdentifier",
+          "ret": "NSUUID *",
+          "args": [],
+          "body": "static NSUUID *z; static dispatch_once_t o; dispatch_once(&o, ^{ unsigned char b[16] = {0}; z = [[NSUUID alloc] initWithUUIDBytes:b]; }); return z;"
+        },
+        {
+          "sel": "isAdvertisingTrackingEnabled",
+          "ret": "BOOL",
+          "args": [],
+          "body": "return NO;"
+        }
+      ]
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

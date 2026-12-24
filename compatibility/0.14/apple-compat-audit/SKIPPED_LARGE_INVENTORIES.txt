@@ -1,0 +1,21 @@
+SKIPPED_LARGE_INVENTORIES.txt
+
+These four files are listed in PUBLISH_ALLOWLIST.txt but were left out of this
+repository because each is a large generated JSON inventory (>2 MB). They are
+pure JSON text (no binaries), but they are regenerated locally by the tools in
+tools/ and are not needed to build the stubs.
+
+  inventory/symbols.json              6,075,512 bytes
+  inventory/app_objc_methnames.json   2,539,169 bytes
+  inventory/pd_inventory.json         2,190,061 bytes
+  inventory/app_imports_all.json      2,032,318 bytes
+
+Regenerate them with tools/symbols.py, tools/pd_inventory.py and
+tools/scan_app_imports.py against your own PureDarwin 2026.12 image and local
+app bundles. The smaller summaries (inventory/app_imports_summary.json,
+inventory/audit_gaps.json, framework_matrix.json) are included.
+
+Also never published: inventory/pd-bins/ and inventory/overlay-bins/ (local
+binary reference copies) and all compiled stub dylibs / .o files. Rebuild the
+dylibs with ./build_all.sh. Note: generated/_PhotosUI_SwiftUI needs a local
+PhotosUI binary (inventory/overlay-bins/PhotosUI) to link.

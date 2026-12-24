@@ -1,0 +1,99 @@
+{
+  "framework": "HomeKit",
+  "install_name": "/System/Library/Frameworks/HomeKit.framework/Versions/A/HomeKit",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No HomeKit accessories/homes; home list stays empty.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "HMErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "HMHomeManager",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "updatePrimaryHome:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h0"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)h0; if (h) { NSError *e = [NSError errorWithDomain:@\"HMErrorDomain\" code:1 userInfo:@{}]; ((void (^)(NSError *))h)(e); }"
+        }
+      ],
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        },
+        {
+          "name": "homes",
+          "type": "NSArray *",
+          "readonly": true
+        },
+        {
+          "name": "primaryHome",
+          "type": "id",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "HMHome",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "name",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "accessories",
+          "type": "NSArray *",
+          "readonly": true
+        },
+        {
+          "name": "rooms",
+          "type": "NSArray *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "HMAccessory",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "name",
+          "type": "NSString *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "HMRoom",
+      "super": "NSObject"
+    },
+    {
+      "name": "HMService",
+      "super": "NSObject"
+    },
+    {
+      "name": "HMCharacteristic",
+      "super": "NSObject"
+    }
+  ]
+}

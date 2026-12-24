@@ -1,0 +1,24 @@
+{
+  "framework": "MusicKit",
+  "install_name": "/System/Library/Frameworks/MusicKit.framework/Versions/A/MusicKit",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Mostly Swift; Apple Music authorization reported as denied, no catalog access.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "classes": [
+    {
+      "name": "MusicAuthorization",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "currentStatus",
+          "ret": "NSInteger",
+          "args": [],
+          "body": "return 2;",
+          "cls": true
+        }
+      ]
+    }
+  ]
+}

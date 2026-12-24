@@ -1,0 +1,4 @@
+_OBJC_CLASS_$_IOUSBHostDevice
+_OBJC_CLASS_$_IOUSBHostInterface
+_OBJC_CLASS_$_IOUSBHostPipe
+_OBJC_CLASS_$_IOUSBHostStream

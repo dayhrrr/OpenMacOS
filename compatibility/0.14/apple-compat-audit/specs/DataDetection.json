@@ -1,0 +1,31 @@
+{
+  "framework": "DataDetection",
+  "install_name": "/System/Library/Frameworks/DataDetection.framework/Versions/A/DataDetection",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Data detector matching; the stub returns no matches.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "classes": [
+    {
+      "name": "DDMatch",
+      "super": "NSObject"
+    },
+    {
+      "name": "DDMatchEmailAddress",
+      "super": "DDMatch"
+    },
+    {
+      "name": "DDMatchPhoneNumber",
+      "super": "DDMatch"
+    },
+    {
+      "name": "DDMatchLink",
+      "super": "DDMatch"
+    },
+    {
+      "name": "DDScannerResult",
+      "super": "NSObject"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "framework": "ReplayKit",
+  "install_name": "/System/Library/Frameworks/ReplayKit.framework/Versions/A/ReplayKit",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Screen recording unavailable; isAvailable NO, start completes with NSError.",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "constants": [
+    {
+      "name": "RPRecordingErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "RPScreenRecorder",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "sharedRecorder",
+          "ret": "RPScreenRecorder *",
+          "args": [],
+          "body": "static RPScreenRecorder *s; static dispatch_once_t o; dispatch_once(&o, ^{ s = [[RPScreenRecorder alloc] init]; }); return s;",
+          "cls": true
+        },
+        {
+          "sel": "isAvailable",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "isRecording",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "startRecordingWithHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { NSError *e = [NSError errorWithDomain:@\"RPRecordingErrorDomain\" code:-5801 userInfo:@{}]; ((void (^)(NSError *))h)(e); }"
+        }
+      ],
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        },
+        {
+          "name": "microphoneEnabled",
+          "type": "BOOL",
+          "getter": "isMicrophoneEnabled"
+        }
+      ]
+    },
+    {
+      "name": "RPPreviewViewController",
+      "super": "NSViewController",
+      "properties": [
+        {
+          "name": "previewControllerDelegate",
+          "type": "id"
+        }
+      ]
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "framework": "NaturalLanguage",
+  "install_name": "/System/Library/Frameworks/NaturalLanguage.framework/Versions/A/NaturalLanguage",
+  "language": "objc",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No language models ship; language identification returns nil and token enumeration yields nothing.",
+  "constants": [
+    {
+      "name": "NLLanguageUndetermined",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "und"
+    },
+    {
+      "name": "NLLanguageEnglish",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "en"
+    },
+    {
+      "name": "NLTagSchemeTokenType",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "TokenType"
+    },
+    {
+      "name": "NLTagSchemeLexicalClass",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "LexicalClass"
+    },
+    {
+      "name": "NLTagSchemeLanguage",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "Language"
+    },
+    {
+      "name": "NLTagSchemeNameType",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "NameType"
+    },
+    {
+      "name": "NLTagSchemeLemma",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "Lemma"
+    },
+    {
+      "name": "NLTagSchemeScript",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "Script"
+    }
+  ],
+  "classes": [
+    {
+      "name": "NLLanguageRecognizer",
+      "super": "NSObject",
+      "ivars": [
+        [
+          "NSString *",
+          "_s"
+        ]
+      ],
+      "methods": [
+        {
+          "sel": "processString:",
+          "ret": "void",
+          "args": [
+            [
+              "NSString *",
+              "s"
+            ]
+          ],
+          "body": "_s = [s copy];"
+        },
+        {
+          "sel": "reset",
+          "ret": "void",
+          "args": [],
+          "body": "_s = nil;"
+        },
+        {
+          "sel": "dominantLanguage",
+          "ret": "NSString *",
+          "args": [],
+          "body": "return nil;"
+        },
+        {
+          "sel": "languageHypothesesWithMaximum:",
+          "ret": "NSDictionary *",
+          "args": [
+            [
+              "NSUInteger",
+              "m"
+            ]
+          ],
+          "body": "(void)m;\nreturn [NSDictionary dictionary];"
+        },
+        {
+          "sel": "dominantLanguageForString:",
+          "ret": "NSString *",
+          "args": [
+            [
+              "NSString *",
+              "s"
+            ]
+          ],
+          "cls": true,
+          "body": "(void)s;\nreturn nil;"
+        }
+      ]
+    },
+    {
+      "name": "NLTokenizer",
+      "super": "NSObject",
+      "ivars": [
+        [
+          "NSString *",
+          "_s"
+        ]
+      ],
+      "methods": [
+        {
+          "sel": "initWithUnit:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSInteger",
+              "unit"
+            ]
+          ],
+          "body": "(void)unit;\nreturn [super init];"
+        },
+        {
+          "sel": "setString:",
+          "ret": "void",
+          "args": [
+            [
+              "NSString *",
+              "s"
+            ]
+          ],
+          "body": "_s = [s copy];"
+        },
+        {
+          "sel": "string",
+          "ret": "NSString *",
+          "args": [],
+          "body": "return _s;"
+        },
+        {
+          "sel": "tokensForRange:",
+          "ret": "NSArray *",
+          "args": [
+            [
+              "NSRange",
+              "r"
+            ]
+          ],
+          "body": "(void)r;\nreturn [NSArray array];"
+        }
+      ]
+    },
+    {
+      "name": "NLTagger",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithTagSchemes:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSArray *",
+              "s"
+            ]
+          ],
+          "body": "(void)s;\nreturn [super init];"
+        }
+      ],
+      "properties": [
+        {
+          "name": "string",
+          "type": "NSString *"
+        }
+      ]
+    },
+    {
+      "name": "NLEmbedding",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "wordEmbeddingForLanguage:",
+          "ret": "id",
+          "args": [
+            [
+              "NSString *",
+              "l"
+            ]
+          ],
+          "cls": true,
+          "body": "(void)l;\nreturn nil;"
+        }
+      ]
+    },
+    {
+      "name": "NLModel",
+      "super": "NSObject"
+    }
+  ]
+}

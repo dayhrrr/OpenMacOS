@@ -1,0 +1,249 @@
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/MacOS/Microsoft Word
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/PlugIns/WordPDE.plugin/Contents/MacOS/WordPDE
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Microsoft Relauncher
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/CssSpanishSpeller.proofingtool/Contents/MacOS/Contextual Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/RussianThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/NorwegianBokmaalThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SlovakSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/IberianPortugueseHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/TurkishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/KoreanSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/TurkishSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/GalicianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/GermanThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/GreekSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/EnglishGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/ArabicSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/KiswahiliSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/MalaySpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/FrenchHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/EnglishSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/PolishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/BasqueSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/CzechGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/FinnishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/IsiXhosaSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/ThaiSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/HebrewThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SesothoSaLeboaSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/BrazilianPortugueseHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/UkrainianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/CzechThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/FarsiSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/ItalianHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SetswanaSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/IsiZuluSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SwedishSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/DutchGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/ItalianThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/NorwegianBokmaalGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/TurkishGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/CssFrenchSpeller.proofingtool/Contents/MacOS/Contextual Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SwedishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/TamilSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/RomanianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/GermanSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SerbianCyrillicSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/EstonianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/GenericCssSpeller.proofingtool/Contents/MacOS/Contextual Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/HungarianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/LithuanianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/IndonesianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/KannadaSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/PolishGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/FrenchSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/DutchSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/PolishSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/LanguageIdentification.proofingtool/Contents/MacOS/LAD
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/MarathiSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/HebrewSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/ItalianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/IberianPortugueseThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/GermanHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/FinnishSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/EnglishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/TurkishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SwedishGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SpanishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/BulgarianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/NorwegianNynorskThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/NorwegianBokmaalHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/CroatianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/FrenchGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/FrenchThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/GermanGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/RussianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/CatalanSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/BrazilianPortugueseSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/AfrikaansSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/ArabicGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/CssEnglishSpeller.proofingtool/Contents/MacOS/Contextual Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/ItalianGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/JapaneseProofing.proofingtool/Contents/MacOS/JapaneseProofing
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/DutchHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/DanishGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/BrazilianPortugueseThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/GenericGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/DanishSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/BrazilianPortugueseGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/CatalanThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/CssGermanSpeller.proofingtool/Contents/MacOS/Contextual Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/RussianGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/NorwegianBokmaalSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/DanishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/HungarianGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SerbianLatinSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/DutchThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/GenericSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/NorwegianNynorskSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/BosnianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SpanishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/ArabicThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SpanishGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/EnglishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/GenericThesaurus7.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/DanishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/FinnishGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/CatalanHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SpanishSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/GenericThesaurus8.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/NorwegianNynorskHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/RussianHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/LatvianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/GujaratiSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/FinnishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/SwedishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/IberianPortugueseSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/CzechHyphenator.proofingtool/Contents/MacOS/GenericHyphenator
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/PolishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/IberianPortugueseGrammar.proofingtool/Contents/MacOS/Grammar
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/MacedonianSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/CzechSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Proofing Tools/KazakhSpeller.proofingtool/Contents/MacOS/Speller
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Text Converters/Microsoft Excel 2.x-11.bundle/Contents/MacOS/Microsoft Excel 2.x-11
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Text Converters/Recover Text Converter.bundle/Contents/MacOS/Recover Text Converter
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/libmbupdx2009.dylib
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/mso30.framework/Versions/A/mso30
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/WordSDKShim.framework/Versions/A/WordSDKShim
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MicrosoftCredui.framework/Versions/A/MicrosoftCredui
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/SmartArt.framework/Versions/A/SmartArt
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/ai.framework/Versions/A/ai
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmcpu3.dylib
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmgpu2.dylib
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/ai.framework/Versions/A/Libraries/liblm.dylib
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmcpu1.dylib
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmgpu1.dylib
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmcpu0.dylib
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmcpu4.dylib
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmgpu0.dylib
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmcpu2.dylib
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/WLMUser.framework/Versions/A/WLMUser
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/OfficeAddressBook.framework/Versions/A/OfficeAddressBook
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/mbukernel.framework/Versions/A/mbukernel
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/mbuinstrument.framework/Versions/A/mbuinstrument
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MicrosoftConversionLibrary.framework/Versions/A/MicrosoftConversionLibrary
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/mbulocale.framework/Versions/A/mbulocale
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/OutlookRightsFramework.framework/Versions/A/OutlookRightsFramework
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/Visual Basic for Applications.framework/Versions/A/Visual Basic for Applications
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/OutlookFoundation.framework/Versions/A/OutlookFoundation
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/mso20.framework/Versions/A/mso20
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/XPG.framework/Versions/A/XPG
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/OcsClient.framework/Versions/A/OcsClient
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MicrosoftProofing.framework/Versions/A/MicrosoftProofing
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/osfstorage2.framework/Versions/A/osfstorage2
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/Xmllite.framework/Versions/A/Xmllite
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MsgrLibClient.framework/Versions/A/MsgrLibClient
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MicrosoftWebServices.framework/Versions/A/MicrosoftWebServices
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/ADAL4.framework/Versions/A/ADAL4
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/molc.framework/Versions/A/molc
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MicrosoftFBA.framework/Versions/A/MicrosoftFBA
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/rpcrt4.framework/Versions/A/rpcrt4
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/mso99.framework/Versions/A/mso99
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/msospectre.framework/Versions/A/msospectre
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/Uniscribe.framework/Versions/A/Uniscribe
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/OLEAutomation.framework/Versions/A/OLEAutomation
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/merp.framework/Versions/A/merp
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/dwrite10.framework/Versions/A/dwrite10
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/osf.framework/Versions/A/osf
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/Oimg.framework/Versions/A/Oimg
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MsoCF.framework/Versions/A/MsoCF
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/Gfx.framework/Versions/A/Gfx
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/Netlib.framework/Versions/A/Netlib
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MetEx.framework/Versions/A/MetEx
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MicrosoftFontLibrary.framework/Versions/A/MicrosoftFontLibrary
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/OLE.framework/Versions/A/OLE
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MicrosoftIvy.framework/Versions/A/MicrosoftIvy
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/WLMGraphicsDevice.framework/Versions/A/WLMGraphicsDevice
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MicrosoftRichEdit.framework/Versions/A/MicrosoftRichEdit
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/Hlink.framework/Versions/A/Hlink
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MicrosoftPTLS7.framework/Versions/A/MicrosoftPTLS7
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/WinCrypto.framework/Versions/A/WinCrypto
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MSXML.framework/Versions/A/MSXML
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MicrosoftPTLS.framework/Versions/A/MicrosoftPTLS
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/Chart.framework/Versions/A/Chart
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/COMBase.framework/Versions/A/COMBase
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/OPF.framework/Versions/A/OPF
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/OPF.framework/Versions/A/Resources/OPF_Common.dylib
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/MicrosoftCSI.framework/Versions/A/MicrosoftCSI
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/FluentUI.framework/Versions/A/FluentUI
+/workspace/openmacos-work/word-app/Microsoft Word.app/Contents/Frameworks/Forms.framework/Versions/A/Forms
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/chrome_crashpad_handler
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/web_app_shortcut_copier
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/app_mode_loader
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (Aperitif).app/Contents/MacOS/Google Chrome for Testing Helper (Aperitif)
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (Aperitif GPU).app/Contents/MacOS/Google Chrome for Testing Helper (Aperitif GPU)
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (GPU).app/Contents/MacOS/Google Chrome for Testing Helper (GPU)
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (Alerts).app/Contents/MacOS/Google Chrome for Testing Helper (Alerts)
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Aperitif Renderer)
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (Aperitif Alerts).app/Contents/MacOS/Google Chrome for Testing Helper (Aperitif Alerts)
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer)
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/libvk_swiftshader.dylib
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/libaperitif.dylib
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/libvulkan.dylib
+/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/WidevineCdm/_platform_specific/mac_x64/libwidevinecdm.dylib
+/workspace/openmacos-work/parallel-ghostty/out/libOpenMacGhosttyGraphics.dylib
+/workspace/openmacos-work/parallel-ghostty/out/libOpenMacGhosttyTabFix.dylib
+/workspace/openmacos-work/parallel-ghostty/out/login
+/workspace/openmacos-work/parallel-ghostty/out/libOpenMacGhosttyAppIntents.dylib
+/workspace/openmacos-work/parallel-ghostty/out/ghostty-exit-trace.dylib
+/workspace/openmacos-work/parallel-ghostty/out/libOpenMacGhosttyAppKit.dylib
+/workspace/openmacos-work/parallel-ghostty/out/ghostty-tab-window-fixture
+/workspace/openmacos-work/parallel-ghostty/out/libOpenMacGhosttySwiftUI.dylib
+/workspace/openmacos-work/parallel-ghostty/out/SwiftUI
+/workspace/openmacos-work/parallel-ghostty/out/CoreTransferable
+/workspace/openmacos-work/parallel-ghostty/out/libOpenMacGhosttySwiftOverlays.dylib
+/workspace/openmacos-work/parallel-ghostty/out/libOpenMacGhosttyFoundation.dylib
+/workspace/openmacos-work/parallel-ghostty/work/ghostty-x86_64
+/workspace/openmacos-work/parallel-ghostty/work/dmg-extract/Ghostty.app/Contents/MacOS/ghostty
+/workspace/openmacos-work/parallel-ghostty/work/dmg-extract/Ghostty.app/Contents/PlugIns/DockTilePlugin.plugin/Contents/MacOS/DockTilePlugin
+/workspace/openmacos-work/parallel-ghostty/work/dmg-extract/Ghostty.app/Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate
+/workspace/openmacos-work/parallel-ghostty/work/dmg-extract/Ghostty.app/Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle
+/workspace/openmacos-work/parallel-ghostty/work/dmg-extract/Ghostty.app/Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/MacOS/Updater
+/workspace/openmacos-work/parallel-ghostty/work/dmg-extract/Ghostty.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer
+/workspace/openmacos-work/parallel-ghostty/work/dmg-extract/Ghostty.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader
+/workspace/openmacos-work/parallel-ghostty/work/obj/GhosttySwiftOverlays.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/GhosttyFoundationReal.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/GhosttyAppKitCompat.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/GhosttyTabWindowFixture.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/ExitTrace.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/GhosttySwiftUIReal.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/SessionLogin.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/GhosttyFoundationCompat.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/CoreTransferableShims.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/GhosttySwiftUIShims.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/GhosttyFoundationSwiftShims.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/GhosttyAppIntentsShims.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/GhosttyGraphicsCompat.o
+/workspace/openmacos-work/parallel-ghostty/work/obj/GhosttyTabFix.o

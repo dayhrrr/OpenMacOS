@@ -1,0 +1,20 @@
+{
+  "framework": "UserNotificationsUI",
+  "install_name": "/System/Library/Frameworks/UserNotificationsUI.framework/Versions/A/UserNotificationsUI",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Notification content extension protocol surface; marker classes only. UNNotificationAttachment is defined by UserNotifications on Apple platforms and is intentionally a plain holder here.",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "classes": [
+    {
+      "name": "UNNotificationContentExtensionContext",
+      "super": "NSObject"
+    },
+    {
+      "name": "UNNotificationAttachment",
+      "super": "NSObject"
+    }
+  ]
+}

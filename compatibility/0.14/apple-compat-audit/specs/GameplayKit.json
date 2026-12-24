@@ -1,0 +1,68 @@
+{
+  "framework": "GameplayKit",
+  "install_name": "/System/Library/Frameworks/GameplayKit.framework/Versions/A/GameplayKit",
+  "language": "objc",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Minimal object graph; random sources return deterministic zeros.",
+  "classes": [
+    {
+      "name": "GKEntity",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "addComponent:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "c"
+            ]
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "components",
+          "type": "NSArray *"
+        }
+      ]
+    },
+    {
+      "name": "GKComponent",
+      "super": "NSObject"
+    },
+    {
+      "name": "GKStateMachine",
+      "super": "NSObject"
+    },
+    {
+      "name": "GKState",
+      "super": "NSObject"
+    },
+    {
+      "name": "GKRandomSource",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "sharedRandom",
+          "ret": "id",
+          "args": [],
+          "cls": true,
+          "body": "static id s; if (!s) s = [[[self class] alloc] init]; return s;"
+        },
+        {
+          "sel": "nextInt",
+          "ret": "int32_t",
+          "args": [],
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "name": "GKARC4RandomSource",
+      "super": "NSObject"
+    }
+  ]
+}

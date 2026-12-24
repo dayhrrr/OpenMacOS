@@ -1,0 +1,116 @@
+{
+  "framework": "ClassKit",
+  "install_name": "/System/Library/Frameworks/ClassKit.framework/Versions/A/ClassKit",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Schoolwork context API; no data store, contexts list is empty.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "CLSErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "CLSContextTopicMath",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "math"
+    },
+    {
+      "name": "CLSContextTopicScience",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "science"
+    }
+  ],
+  "classes": [
+    {
+      "name": "CLSDataStore",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "shared",
+          "ret": "CLSDataStore *",
+          "args": [],
+          "body": "static CLSDataStore *s; static dispatch_once_t o; dispatch_once(&o, ^{ s = [[CLSDataStore alloc] init]; }); return s;",
+          "cls": true
+        },
+        {
+          "sel": "mainAppContext",
+          "ret": "id",
+          "args": []
+        },
+        {
+          "sel": "contextsMatchingIdentifierPath:completion:",
+          "ret": "void",
+          "args": [
+            [
+              "NSArray *",
+              "p"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)p; if (h) { ((void (^)(NSArray *, NSError *))h)([NSArray array], nil); }"
+        },
+        {
+          "sel": "saveWithCompletion:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { ((void (^)(NSError *))h)(nil); }"
+        }
+      ]
+    },
+    {
+      "name": "CLSContext",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "title",
+          "type": "NSString *"
+        },
+        {
+          "name": "topic",
+          "type": "NSString *"
+        }
+      ]
+    },
+    {
+      "name": "CLSActivity",
+      "super": "NSObject"
+    },
+    {
+      "name": "CLSActivityItem",
+      "super": "NSObject"
+    },
+    {
+      "name": "CLSScoreItem",
+      "super": "CLSActivityItem"
+    },
+    {
+      "name": "CLSBinaryItem",
+      "super": "CLSActivityItem"
+    },
+    {
+      "name": "CLSQuantityItem",
+      "super": "CLSActivityItem"
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "framework": "Social",
+  "install_name": "/System/Library/Frameworks/Social.framework/Versions/A/Social",
+  "language": "objc",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Deprecated sharing API; no service backends exist, availability checks return NO.",
+  "constants": [
+    {
+      "name": "SLServiceTypeTwitter",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "com.apple.social.twitter"
+    },
+    {
+      "name": "SLServiceTypeFacebook",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "com.apple.social.facebook"
+    },
+    {
+      "name": "SLServiceTypeSinaWeibo",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "com.apple.social.sinaweibo"
+    },
+    {
+      "name": "SLServiceTypeTencentWeibo",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "com.apple.social.tencentweibo"
+    },
+    {
+      "name": "SLServiceTypeLinkedIn",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "com.apple.social.linkedin"
+    }
+  ],
+  "classes": [
+    {
+      "name": "SLComposeViewController",
+      "super": "NSViewController",
+      "methods": [
+        {
+          "sel": "isAvailableForServiceType:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "NSString *",
+              "t"
+            ]
+          ],
+          "cls": true,
+          "default": "NO"
+        },
+        {
+          "sel": "composeViewControllerForServiceType:",
+          "ret": "id",
+          "args": [
+            [
+              "NSString *",
+              "t"
+            ]
+          ],
+          "cls": true,
+          "body": "(void)t;\nreturn nil;"
+        },
+        {
+          "sel": "setInitialText:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "NSString *",
+              "t"
+            ]
+          ],
+          "default": "NO"
+        }
+      ]
+    },
+    {
+      "name": "SLRequest",
+      "super": "NSObject"
+    },
+    {
+      "name": "SLComposeServiceViewController",
+      "super": "NSViewController"
+    }
+  ]
+}

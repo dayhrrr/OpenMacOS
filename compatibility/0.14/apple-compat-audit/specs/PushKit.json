@@ -1,0 +1,90 @@
+{
+  "framework": "PushKit",
+  "install_name": "/System/Library/Frameworks/PushKit.framework/Versions/A/PushKit",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No APNs push registry; registry stores desired push types only.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "PKPushTypeVoIP",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "PKPushTypeVoIP"
+    },
+    {
+      "name": "PKPushTypeFileProvider",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "PKPushTypeFileProvider"
+    },
+    {
+      "name": "PKPushTypeComplication",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "PKPushTypeComplication"
+    }
+  ],
+  "classes": [
+    {
+      "name": "PKPushRegistry",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithQueue:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "id",
+              "q"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _desiredPushTypes = nil; (void)q; } return self;"
+        }
+      ],
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        },
+        {
+          "name": "desiredPushTypes",
+          "type": "NSSet *"
+        }
+      ]
+    },
+    {
+      "name": "PKPushCredentials",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "type",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "token",
+          "type": "NSData *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "PKPushPayload",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "type",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "dictionaryPayload",
+          "type": "NSDictionary *",
+          "readonly": true
+        }
+      ]
+    }
+  ]
+}

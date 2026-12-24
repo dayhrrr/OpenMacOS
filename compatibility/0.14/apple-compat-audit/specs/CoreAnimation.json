@@ -1,0 +1,10 @@
+{
+  "framework": "CoreAnimation",
+  "install_name": "/System/Library/Frameworks/CoreAnimation.framework/Versions/A/CoreAnimation",
+  "language": "c",
+  "notes": "No CoreAnimation.framework directory; CA classes live in PureDarwin's QuartzCore. This stub re-exports QuartzCore.",
+  "reexport": [
+    "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore"
+  ],
+  "functions": []
+}

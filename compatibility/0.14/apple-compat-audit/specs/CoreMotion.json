@@ -1,0 +1,125 @@
+{
+  "framework": "CoreMotion",
+  "install_name": "/System/Library/Frameworks/CoreMotion.framework/Versions/A/CoreMotion",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No motion sensors; availability checks return NO.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "CMErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "CMMotionManager",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "isDeviceMotionAvailable",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "isAccelerometerAvailable",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "isGyroAvailable",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "isMagnetometerAvailable",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "stopDeviceMotionUpdates",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "stopAccelerometerUpdates",
+          "ret": "void",
+          "args": []
+        }
+      ],
+      "properties": [
+        {
+          "name": "deviceMotionUpdateInterval",
+          "type": "NSTimeInterval",
+          "default": "0.1"
+        }
+      ]
+    },
+    {
+      "name": "CMHeadphoneMotionManager",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "isDeviceMotionAvailable",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "stopDeviceMotionUpdates",
+          "ret": "void",
+          "args": []
+        }
+      ]
+    },
+    {
+      "name": "CMPedometer",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "isStepCountingAvailable",
+          "ret": "BOOL",
+          "args": [],
+          "cls": true
+        }
+      ]
+    },
+    {
+      "name": "CMMotionActivityManager",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "isActivityAvailable",
+          "ret": "BOOL",
+          "args": [],
+          "cls": true
+        }
+      ]
+    },
+    {
+      "name": "CMAltimeter",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "isRelativeAltitudeAvailable",
+          "ret": "BOOL",
+          "args": [],
+          "cls": true
+        }
+      ]
+    },
+    {
+      "name": "CMDeviceMotion",
+      "super": "NSObject"
+    },
+    {
+      "name": "CMAccelerometerData",
+      "super": "NSObject"
+    },
+    {
+      "name": "CMGyroData",
+      "super": "NSObject"
+    }
+  ]
+}

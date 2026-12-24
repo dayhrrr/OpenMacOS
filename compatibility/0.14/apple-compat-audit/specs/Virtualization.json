@@ -1,0 +1,118 @@
+{
+  "framework": "Virtualization",
+  "install_name": "/System/Library/Frameworks/Virtualization.framework/Versions/A/Virtualization",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Virtualization.framework; no VM backend, support reported as NO and VM start fails.",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "constants": [
+    {
+      "name": "VZErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "VZVirtualMachine",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "isSupported",
+          "ret": "BOOL",
+          "args": [],
+          "cls": true
+        },
+        {
+          "sel": "initWithConfiguration:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "id",
+              "c"
+            ]
+          ],
+          "body": "(void)c; return [super init];"
+        },
+        {
+          "sel": "startWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { NSError *e = [NSError errorWithDomain:@\"VZErrorDomain\" code:1 userInfo:@{}]; ((void (^)(NSError *))h)(e); }"
+        },
+        {
+          "sel": "stopWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { ((void (^)(NSError *))h)(nil); }"
+        }
+      ],
+      "properties": [
+        {
+          "name": "state",
+          "type": "NSInteger",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "VZVirtualMachineConfiguration",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "validateWithError:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "NSError **",
+              "e"
+            ]
+          ],
+          "body": "if (e) { *e = [NSError errorWithDomain:@\"VZErrorDomain\" code:1 userInfo:@{}]; } return NO;"
+        }
+      ],
+      "properties": [
+        {
+          "name": "CPUCount",
+          "type": "NSUInteger",
+          "default": "1"
+        },
+        {
+          "name": "memorySize",
+          "type": "unsigned long long",
+          "default": "1073741824"
+        }
+      ]
+    },
+    {
+      "name": "VZVirtualMachineView",
+      "super": "NSView",
+      "properties": [
+        {
+          "name": "virtualMachine",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "VZLinuxBootLoader",
+      "super": "NSObject"
+    },
+    {
+      "name": "VZBootLoader",
+      "super": "NSObject"
+    }
+  ]
+}

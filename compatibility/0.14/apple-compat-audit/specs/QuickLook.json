@@ -1,0 +1,11 @@
+{
+  "framework": "QuickLook",
+  "install_name": "/System/Library/Frameworks/QuickLook.framework/Versions/A/QuickLook",
+  "language": "c",
+  "notes": "Missing umbrella; PureDarwin ships QuickLookUI and QuickLookThumbnailing. Stub only re-exports those native frameworks.",
+  "reexport": [
+    "/System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI",
+    "/System/Library/Frameworks/QuickLookThumbnailing.framework/Versions/A/QuickLookThumbnailing"
+  ],
+  "functions": []
+}

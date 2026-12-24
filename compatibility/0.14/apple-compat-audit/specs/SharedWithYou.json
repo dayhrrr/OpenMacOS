@@ -1,0 +1,62 @@
+{
+  "framework": "SharedWithYou",
+  "install_name": "/System/Library/Frameworks/SharedWithYou.framework/Versions/A/SharedWithYou",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Shared with You highlights; highlight centre has no content.",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "classes": [
+    {
+      "name": "SWHighlightCenter",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "highlightCenter",
+          "ret": "SWHighlightCenter *",
+          "args": [],
+          "body": "static SWHighlightCenter *s; static dispatch_once_t o; dispatch_once(&o, ^{ s = [[SWHighlightCenter alloc] init]; }); return s;",
+          "cls": true
+        },
+        {
+          "sel": "getHighlightForURL:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "NSURL *",
+              "u"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)u; if (h) { ((void (^)(id, NSError *))h)(nil, nil); }"
+        }
+      ],
+      "properties": [
+        {
+          "name": "highlightCollectionTitle",
+          "type": "NSString *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "SWHighlight",
+      "super": "NSObject"
+    },
+    {
+      "name": "SWCollaborationHighlight",
+      "super": "SWHighlight"
+    },
+    {
+      "name": "SWHighlightCenterViewController",
+      "super": "NSViewController"
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

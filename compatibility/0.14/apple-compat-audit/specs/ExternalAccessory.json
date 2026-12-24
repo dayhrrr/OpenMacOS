@@ -1,0 +1,81 @@
+{
+  "framework": "ExternalAccessory",
+  "install_name": "/System/Library/Frameworks/ExternalAccessory.framework/Versions/A/ExternalAccessory",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No MFi external accessories; connected accessory list is empty.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "EAAccessoryDidConnectNotification",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "EAAccessoryDidDisconnectNotification",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "EAAccessoryManager",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "sharedAccessoryManager",
+          "ret": "EAAccessoryManager *",
+          "args": [],
+          "body": "static EAAccessoryManager *s; static dispatch_once_t o; dispatch_once(&o, ^{ s = [[EAAccessoryManager alloc] init]; }); return s;",
+          "cls": true
+        },
+        {
+          "sel": "connectedAccessories",
+          "ret": "NSArray *",
+          "args": [],
+          "body": "return [NSArray array];"
+        },
+        {
+          "sel": "registerForLocalNotifications",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "unregisterForLocalNotifications",
+          "ret": "void",
+          "args": []
+        }
+      ]
+    },
+    {
+      "name": "EAAccessory",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "connected",
+          "type": "BOOL",
+          "readonly": true,
+          "getter": "isConnected"
+        },
+        {
+          "name": "name",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "protocolStrings",
+          "type": "NSArray *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "EASession",
+      "super": "NSObject"
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

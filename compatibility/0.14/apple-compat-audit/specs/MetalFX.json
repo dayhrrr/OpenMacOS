@@ -1,0 +1,113 @@
+{
+  "framework": "MetalFX",
+  "install_name": "/System/Library/Frameworks/MetalFX.framework/Versions/A/MetalFX",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. MetalFX upscalers need GPU support; support query returns NO and scaler creation returns nil.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "classes": [
+    {
+      "name": "MTLFXSpatialScalerDescriptor",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "supportsDevice:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "id",
+              "d"
+            ]
+          ],
+          "cls": true
+        },
+        {
+          "sel": "newSpatialScalerWithDevice:",
+          "ret": "id",
+          "args": [
+            [
+              "id",
+              "d"
+            ]
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "inputWidth",
+          "type": "NSUInteger"
+        },
+        {
+          "name": "inputHeight",
+          "type": "NSUInteger"
+        },
+        {
+          "name": "outputWidth",
+          "type": "NSUInteger"
+        },
+        {
+          "name": "outputHeight",
+          "type": "NSUInteger"
+        },
+        {
+          "name": "colorTextureFormat",
+          "type": "NSUInteger"
+        },
+        {
+          "name": "outputTextureFormat",
+          "type": "NSUInteger"
+        },
+        {
+          "name": "colorProcessingMode",
+          "type": "NSInteger"
+        }
+      ]
+    },
+    {
+      "name": "MTLFXTemporalScalerDescriptor",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "supportsDevice:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "id",
+              "d"
+            ]
+          ],
+          "cls": true
+        },
+        {
+          "sel": "newTemporalScalerWithDevice:",
+          "ret": "id",
+          "args": [
+            [
+              "id",
+              "d"
+            ]
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "inputWidth",
+          "type": "NSUInteger"
+        },
+        {
+          "name": "inputHeight",
+          "type": "NSUInteger"
+        },
+        {
+          "name": "outputWidth",
+          "type": "NSUInteger"
+        },
+        {
+          "name": "outputHeight",
+          "type": "NSUInteger"
+        }
+      ]
+    }
+  ]
+}

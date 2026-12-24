@@ -1,0 +1,7 @@
+PASS OMWThin_AVFAudio -> native AVFAudio DYLIB id=/usr/lib/libOMWThin_AVFAudio.dylib exports=30 classes=4 runtime_additions=0 overlap_with_native=0
+PASS OMWThin_AVKit -> native AVKit DYLIB id=/usr/lib/libOMWThin_AVKit.dylib exports=4 classes=1 runtime_additions=12 overlap_with_native=0
+PASS OMWThin_CloudKit -> native CloudKit DYLIB id=/usr/lib/libOMWThin_CloudKit.dylib exports=33 classes=8 runtime_additions=7 overlap_with_native=0
+PASS OMWThin_ColorSync -> native ColorSync DYLIB id=/usr/lib/libOMWThin_ColorSync.dylib exports=19 classes=0 runtime_additions=0 overlap_with_native=0
+PASS OMWThin_PDFKit -> native PDFKit DYLIB id=/usr/lib/libOMWThin_PDFKit.dylib exports=32 classes=6 runtime_additions=37 overlap_with_native=0
+PASS OMWThin_WebKit -> native WebKit DYLIB id=/usr/lib/libOMWThin_WebKit.dylib exports=62 classes=12 runtime_additions=41 overlap_with_native=0
+6/6 passed

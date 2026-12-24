@@ -1,0 +1,9 @@
+_CMErrorDomain
+_OBJC_CLASS_$_CMAccelerometerData
+_OBJC_CLASS_$_CMAltimeter
+_OBJC_CLASS_$_CMDeviceMotion
+_OBJC_CLASS_$_CMGyroData
+_OBJC_CLASS_$_CMHeadphoneMotionManager
+_OBJC_CLASS_$_CMMotionActivityManager
+_OBJC_CLASS_$_CMMotionManager
+_OBJC_CLASS_$_CMPedometer

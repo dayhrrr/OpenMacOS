@@ -1,0 +1,715 @@
+{
+  "companion": "OMWThin_WebKit",
+  "target_framework": "WebKit",
+  "install_name": "/usr/lib/libOMWThin_WebKit.dylib",
+  "language": "objc",
+  "link_frameworks": [
+    "WebKit",
+    "AppKit"
+  ],
+  "notes": "Native PureDarwin WebKit exports 16 classes (WKWebView, WKWebViewConfiguration, WKUserContentController, WKUserScript, WKNavigation, WKPreferences, WKProcessPool, WKSnapshotConfiguration, WKUserContentController, WKWebpagePreferences, WKWebsiteDataStore, WKContentWorld, WKContentRuleListStore, WebView, WebFrame, WebPreferences, WebUndefined) and 9 WKWebsiteDataType* constants. Read-only method inventory (tools/objc_methods.py): WKWebView implements 16 methods (loadRequest:, loadHTMLString:baseURL:, loadFileURL:allowingReadAccessToURL:, evaluateJavaScript:completionHandler:, stopLoading, isLoading, navigation/UI delegates, configuration, init...) but NOT URL, title, estimatedProgress, canGoBack/canGoForward, reload, goBack/goForward, backForwardList or customUserAgent. WKWebViewConfiguration implements only userContentController (+KVC fallback). Classes absent everywhere in PD + overlay-014: WKNavigationAction, WKNavigationResponse, WKScriptMessage, WKDownload, WKFrameInfo, WKSecurityOrigin, WKBackForwardList, WKBackForwardListItem, WKHTTPCookieStore, WKOpenPanelParameters, WKFindConfiguration, WKFindResult. overlay-014 chains libOMW_WebKit.dylib (adds only WebActionNavigationTypeKey, WebElementLinkURLKey). App evidence (Word/Chrome/Ghostty methname tables, inventory/app_objc_methnames.json): webView:decidePolicyForNavigationAction:decisionHandler:, webView:createWebViewWithConfiguration:forNavigationAction:windowFeatures:, webView:navigationAction:didBecomeDownload:, userContentController:didReceiveScriptMessage:[replyHandler:], evaluateJavaScript:completionHandler:, canGoBack, canGoForward, estimatedProgress, websiteDataStore, preferences, processPool, httpCookieStore, takeSnapshotWithConfiguration:completionHandler:. LIMIT: PureDarwin's WebKit has no web content engine in this audit's evidence; these classes/methods only stop 'unrecognized selector' crashes and give delegates well-formed argument objects. They do not render web content.",
+  "classes": [
+    {
+      "name": "WKFrameInfo",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "mainFrame",
+          "type": "BOOL",
+          "readonly": true,
+          "getter": "isMainFrame"
+        },
+        {
+          "name": "request",
+          "type": "NSURLRequest *",
+          "readonly": true
+        },
+        {
+          "name": "securityOrigin",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "webView",
+          "type": "id",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "WKSecurityOrigin",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "protocol",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "host",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "port",
+          "type": "NSInteger",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "WKNavigationAction",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "request",
+          "type": "NSURLRequest *",
+          "readonly": true
+        },
+        {
+          "name": "navigationType",
+          "type": "NSInteger",
+          "default": "-1",
+          "readonly": true
+        },
+        {
+          "name": "sourceFrame",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "targetFrame",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "shouldPerformDownload",
+          "type": "BOOL",
+          "readonly": true
+        },
+        {
+          "name": "modifierFlags",
+          "type": "NSUInteger",
+          "readonly": true
+        },
+        {
+          "name": "buttonNumber",
+          "type": "NSInteger",
+          "default": "-1",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "WKNavigationResponse",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "response",
+          "type": "NSURLResponse *",
+          "readonly": true
+        },
+        {
+          "name": "forMainFrame",
+          "type": "BOOL",
+          "readonly": true,
+          "getter": "isForMainFrame"
+        },
+        {
+          "name": "canShowMIMEType",
+          "type": "BOOL",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "WKScriptMessage",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "body",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "webView",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "frameInfo",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "name",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "world",
+          "type": "id",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "WKDownload",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "cancel:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)h; if (h) { ((void (^)(NSData *))h)(nil); }"
+        }
+      ],
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        },
+        {
+          "name": "originalRequest",
+          "type": "NSURLRequest *",
+          "readonly": true
+        },
+        {
+          "name": "progress",
+          "type": "NSProgress *",
+          "readonly": true
+        },
+        {
+          "name": "webView",
+          "type": "id",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "WKBackForwardListItem",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "URL",
+          "type": "NSURL *",
+          "readonly": true
+        },
+        {
+          "name": "title",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "initialURL",
+          "type": "NSURL *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "WKBackForwardList",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "backList",
+          "ret": "NSArray *",
+          "args": [],
+          "body": "return [NSArray array];"
+        },
+        {
+          "sel": "forwardList",
+          "ret": "NSArray *",
+          "args": [],
+          "body": "return [NSArray array];"
+        },
+        {
+          "sel": "itemAtIndex:",
+          "ret": "id",
+          "args": [
+            [
+              "NSInteger",
+              "i"
+            ]
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "currentItem",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "backItem",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "forwardItem",
+          "type": "id",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "WKOpenPanelParameters",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "allowsMultipleSelection",
+          "type": "BOOL",
+          "readonly": true
+        },
+        {
+          "name": "allowsDirectories",
+          "type": "BOOL",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "WKFindConfiguration",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "backwards",
+          "type": "BOOL"
+        },
+        {
+          "name": "caseSensitive",
+          "type": "BOOL"
+        },
+        {
+          "name": "wraps",
+          "type": "BOOL",
+          "default": "YES"
+        }
+      ]
+    },
+    {
+      "name": "WKFindResult",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "matchFound",
+          "type": "BOOL",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "WKHTTPCookieStore",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "getAllCookies:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { ((void (^)(NSArray *))h)([NSArray array]); }"
+        },
+        {
+          "sel": "setCookie:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "c"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)c; if (h) { ((void (^)(void))h)(); }"
+        },
+        {
+          "sel": "deleteCookie:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "c"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)c; if (h) { ((void (^)(void))h)(); }"
+        },
+        {
+          "sel": "addObserver:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "o"
+            ]
+          ]
+        },
+        {
+          "sel": "removeObserver:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "o"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "runtime_additions": [
+    {
+      "class": "WKWebView",
+      "methods": [
+        {
+          "sel": "URL",
+          "ret": "NSURL *",
+          "args": []
+        },
+        {
+          "sel": "title",
+          "ret": "NSString *",
+          "args": []
+        },
+        {
+          "sel": "estimatedProgress",
+          "ret": "double",
+          "args": []
+        },
+        {
+          "sel": "canGoBack",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "canGoForward",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "reload",
+          "ret": "id",
+          "args": []
+        },
+        {
+          "sel": "reloadFromOrigin",
+          "ret": "id",
+          "args": []
+        },
+        {
+          "sel": "goBack",
+          "ret": "id",
+          "args": []
+        },
+        {
+          "sel": "goForward",
+          "ret": "id",
+          "args": []
+        },
+        {
+          "sel": "backForwardList",
+          "ret": "id",
+          "args": [],
+          "body": "return [[NSClassFromString(@\"WKBackForwardList\") alloc] init];"
+        },
+        {
+          "sel": "allowsBackForwardNavigationGestures",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "setAllowsBackForwardNavigationGestures:",
+          "ret": "void",
+          "args": [
+            [
+              "BOOL",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "customUserAgent",
+          "ret": "NSString *",
+          "args": [],
+          "body": "return objc_getAssociatedObject(self, @selector(customUserAgent));"
+        },
+        {
+          "sel": "setCustomUserAgent:",
+          "ret": "void",
+          "args": [
+            [
+              "NSString *",
+              "v"
+            ]
+          ],
+          "body": "objc_setAssociatedObject(self, @selector(customUserAgent), v, OBJC_ASSOCIATION_COPY_NONATOMIC);"
+        },
+        {
+          "sel": "pageZoom",
+          "ret": "CGFloat",
+          "args": [],
+          "default": "1.0"
+        },
+        {
+          "sel": "setPageZoom:",
+          "ret": "void",
+          "args": [
+            [
+              "CGFloat",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "allowsMagnification",
+          "ret": "BOOL",
+          "args": [],
+          "default": "YES"
+        },
+        {
+          "sel": "setAllowsMagnification:",
+          "ret": "void",
+          "args": [
+            [
+              "BOOL",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "inspectable",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "setInspectable:",
+          "ret": "void",
+          "args": [
+            [
+              "BOOL",
+              "v"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "class": "WKWebViewConfiguration",
+      "methods": [
+        {
+          "sel": "preferences",
+          "ret": "id",
+          "args": [],
+          "body": "id p = objc_getAssociatedObject(self, @selector(preferences)); if (!p) { p = [[NSClassFromString(@\"WKPreferences\") alloc] init]; objc_setAssociatedObject(self, @selector(preferences), p, OBJC_ASSOCIATION_RETAIN_NONATOMIC); } return p;"
+        },
+        {
+          "sel": "setPreferences:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "p"
+            ]
+          ],
+          "body": "objc_setAssociatedObject(self, @selector(preferences), p, OBJC_ASSOCIATION_RETAIN_NONATOMIC);"
+        },
+        {
+          "sel": "websiteDataStore",
+          "ret": "id",
+          "args": [],
+          "body": "id d = objc_getAssociatedObject(self, @selector(websiteDataStore)); if (!d) { Class c = NSClassFromString(@\"WKWebsiteDataStore\"); if ([c respondsToSelector:@selector(defaultDataStore)]) d = ((id (*)(id, SEL))objc_msgSend)(c, @selector(defaultDataStore)); objc_setAssociatedObject(self, @selector(websiteDataStore), d, OBJC_ASSOCIATION_RETAIN_NONATOMIC); } return d;"
+        },
+        {
+          "sel": "setWebsiteDataStore:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "d"
+            ]
+          ],
+          "body": "objc_setAssociatedObject(self, @selector(websiteDataStore), d, OBJC_ASSOCIATION_RETAIN_NONATOMIC);"
+        },
+        {
+          "sel": "processPool",
+          "ret": "id",
+          "args": [],
+          "body": "id p = objc_getAssociatedObject(self, @selector(processPool)); if (!p) { p = [[NSClassFromString(@\"WKProcessPool\") alloc] init]; objc_setAssociatedObject(self, @selector(processPool), p, OBJC_ASSOCIATION_RETAIN_NONATOMIC); } return p;"
+        },
+        {
+          "sel": "setProcessPool:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "p"
+            ]
+          ],
+          "body": "objc_setAssociatedObject(self, @selector(processPool), p, OBJC_ASSOCIATION_RETAIN_NONATOMIC);"
+        },
+        {
+          "sel": "defaultWebpagePreferences",
+          "ret": "id",
+          "args": [],
+          "body": "id p = objc_getAssociatedObject(self, @selector(defaultWebpagePreferences)); if (!p) { p = [[NSClassFromString(@\"WKWebpagePreferences\") alloc] init]; objc_setAssociatedObject(self, @selector(defaultWebpagePreferences), p, OBJC_ASSOCIATION_RETAIN_NONATOMIC); } return p;"
+        },
+        {
+          "sel": "setDefaultWebpagePreferences:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "p"
+            ]
+          ],
+          "body": "objc_setAssociatedObject(self, @selector(defaultWebpagePreferences), p, OBJC_ASSOCIATION_RETAIN_NONATOMIC);"
+        },
+        {
+          "sel": "applicationNameForUserAgent",
+          "ret": "NSString *",
+          "args": [],
+          "body": "return objc_getAssociatedObject(self, @selector(applicationNameForUserAgent));"
+        },
+        {
+          "sel": "setApplicationNameForUserAgent:",
+          "ret": "void",
+          "args": [
+            [
+              "NSString *",
+              "v"
+            ]
+          ],
+          "body": "objc_setAssociatedObject(self, @selector(applicationNameForUserAgent), v, OBJC_ASSOCIATION_COPY_NONATOMIC);"
+        },
+        {
+          "sel": "allowsInlineMediaPlayback",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "setAllowsInlineMediaPlayback:",
+          "ret": "void",
+          "args": [
+            [
+              "BOOL",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "mediaTypesRequiringUserActionForPlayback",
+          "ret": "NSUInteger",
+          "args": []
+        },
+        {
+          "sel": "setMediaTypesRequiringUserActionForPlayback:",
+          "ret": "void",
+          "args": [
+            [
+              "NSUInteger",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "limitsNavigationsToAppBoundDomains",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "setLimitsNavigationsToAppBoundDomains:",
+          "ret": "void",
+          "args": [
+            [
+              "BOOL",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "upgradeKnownHostsToHTTPS",
+          "ret": "BOOL",
+          "args": [],
+          "default": "YES"
+        },
+        {
+          "sel": "setUpgradeKnownHostsToHTTPS:",
+          "ret": "void",
+          "args": [
+            [
+              "BOOL",
+              "v"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "class": "WKWebsiteDataStore",
+      "methods": [
+        {
+          "sel": "httpCookieStore",
+          "ret": "id",
+          "args": [],
+          "body": "id s = objc_getAssociatedObject(self, @selector(httpCookieStore)); if (!s) { s = [[NSClassFromString(@\"WKHTTPCookieStore\") alloc] init]; objc_setAssociatedObject(self, @selector(httpCookieStore), s, OBJC_ASSOCIATION_RETAIN_NONATOMIC); } return s;"
+        }
+      ]
+    },
+    {
+      "class": "WKUserContentController",
+      "methods": [
+        {
+          "sel": "addScriptMessageHandler:contentWorld:name:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ],
+            [
+              "id",
+              "w"
+            ],
+            [
+              "NSString *",
+              "n"
+            ]
+          ],
+          "body": "if ([self respondsToSelector:@selector(addScriptMessageHandler:name:)]) { ((void (*)(id, SEL, id, id))objc_msgSend)(self, @selector(addScriptMessageHandler:name:), h, n); }"
+        },
+        {
+          "sel": "removeScriptMessageHandlerForName:contentWorld:",
+          "ret": "void",
+          "args": [
+            [
+              "NSString *",
+              "n"
+            ],
+            [
+              "id",
+              "w"
+            ]
+          ],
+          "body": "if ([self respondsToSelector:@selector(removeScriptMessageHandlerForName:)]) { ((void (*)(id, SEL, id))objc_msgSend)(self, @selector(removeScriptMessageHandlerForName:), n); }"
+        }
+      ]
+    }
+  ],
+  "imports": [
+    "<objc/message.h>"
+  ]
+}

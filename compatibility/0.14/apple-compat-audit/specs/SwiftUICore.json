@@ -1,0 +1,10 @@
+{
+  "framework": "SwiftUICore",
+  "install_name": "/System/Library/Frameworks/SwiftUICore.framework/Versions/A/SwiftUICore",
+  "language": "c",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Tier 0. SwiftUICore is the Swift-only lower layer that Apple split out of SwiftUI (macOS 15 SDK); it is almost entirely Swift ABI (resilient structs, protocol descriptors/witness tables, generic metadata, opaque return types). Evidence from local apps (read-only scan, inventory/app_link_scan.json + app_imports_summary.json): 0 of 249 x86_64 Mach-O binaries in Word, Chrome and Ghostty link SwiftUICore, and 0 imported symbols are mangled into module SwiftUICore, while 1,979 imported Swift symbols are mangled into module SwiftUI. Word's FluentUI swiftmodule ABI JSON mentions module SwiftUICore 5 times, but FluentUI links SwiftUI and imports 217 $s7SwiftUI symbols and 0 $s11SwiftUICore symbols. This stub is a load/dlopen placeholder only: it re-exports PureDarwin's native SwiftUI (never shadows it) so a client that links SwiftUICore can at least resolve SwiftUI-module symbols that the native SwiftUI exports. It defines NO SwiftUICore Swift symbols: emitting zeroed 'metadata placeholders' under real SwiftUICore mangled names would be unsafe because Swift metadata accessors, witness tables and resilient descriptors are dereferenced by Swift code. A real SwiftUI implementation (layout, rendering, state/observation, animations) is out of scope for any stub.",
+  "reexport": [
+    "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI"
+  ],
+  "functions": []
+}

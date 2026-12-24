@@ -1,0 +1,8 @@
+_ACAccountStoreDidChangeNotification
+_ACAccountTypeIdentifierFacebook
+_ACAccountTypeIdentifierTwitter
+_ACErrorDomain
+_OBJC_CLASS_$_ACAccount
+_OBJC_CLASS_$_ACAccountCredential
+_OBJC_CLASS_$_ACAccountStore
+_OBJC_CLASS_$_ACAccountType

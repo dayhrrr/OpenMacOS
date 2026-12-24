@@ -1,0 +1,98 @@
+{
+  "framework": "CoreTelephony",
+  "install_name": "/System/Library/Frameworks/CoreTelephony.framework/Versions/A/CoreTelephony",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No cellular radio on the target; carrier/subscriber lists are empty.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "CTRadioAccessTechnologyDidChangeNotification",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "CTServiceRadioAccessTechnologyDidChangeNotification",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "CTTelephonyNetworkInfo",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "subscriberCellularProvider",
+          "ret": "id",
+          "args": []
+        }
+      ],
+      "properties": [
+        {
+          "name": "serviceSubscriberCellularProviders",
+          "type": "NSDictionary *",
+          "readonly": true
+        },
+        {
+          "name": "serviceCurrentRadioAccessTechnology",
+          "type": "NSDictionary *",
+          "readonly": true
+        },
+        {
+          "name": "dataServiceIdentifier",
+          "type": "NSString *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "CTCarrier",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "carrierName",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "mobileCountryCode",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "mobileNetworkCode",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "isoCountryCode",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "allowsVOIP",
+          "type": "BOOL",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "CTCellularData",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "cellularDataRestrictionDidUpdateNotifier",
+          "type": "id"
+        },
+        {
+          "name": "restrictedState",
+          "type": "NSUInteger",
+          "default": "0",
+          "readonly": true
+        }
+      ]
+    }
+  ]
+}

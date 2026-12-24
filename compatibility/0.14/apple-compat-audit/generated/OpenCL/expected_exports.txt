@@ -1,0 +1,11 @@
+_clCreateCommandQueue
+_clCreateContext
+_clGetDeviceIDs
+_clGetDeviceInfo
+_clGetPlatformIDs
+_clGetPlatformInfo
+_clReleaseCommandQueue
+_clReleaseContext
+_clReleaseKernel
+_clReleaseMemObject
+_clReleaseProgram

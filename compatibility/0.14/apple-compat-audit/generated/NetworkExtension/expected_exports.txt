@@ -1,0 +1,16 @@
+_NEVPNErrorDomain
+_NEVPNStatusDidChangeNotification
+_OBJC_CLASS_$_NEAppProxyProvider
+_OBJC_CLASS_$_NEFilterManager
+_OBJC_CLASS_$_NEHotspotConfigurationManager
+_OBJC_CLASS_$_NEPacketTunnelProvider
+_OBJC_CLASS_$_NETunnelProviderManager
+_OBJC_CLASS_$_NETunnelProviderProtocol
+_OBJC_CLASS_$_NETunnelProviderSession
+_OBJC_CLASS_$_NEVPNConnection
+_OBJC_CLASS_$_NEVPNManager
+_OBJC_CLASS_$_NEVPNProtocol
+_OBJC_CLASS_$_NEVPNProtocolIKEv2
+_OBJC_CLASS_$_NWEndpoint
+_OBJC_CLASS_$_NWHostEndpoint
+_OBJC_CLASS_$_NWPath

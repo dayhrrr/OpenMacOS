@@ -1,0 +1,10 @@
+_CLSContextTopicMath
+_CLSContextTopicScience
+_CLSErrorDomain
+_OBJC_CLASS_$_CLSActivity
+_OBJC_CLASS_$_CLSActivityItem
+_OBJC_CLASS_$_CLSBinaryItem
+_OBJC_CLASS_$_CLSContext
+_OBJC_CLASS_$_CLSDataStore
+_OBJC_CLASS_$_CLSQuantityItem
+_OBJC_CLASS_$_CLSScoreItem

@@ -1,0 +1,2 @@
+_OBJC_CLASS_$_MTLFXSpatialScalerDescriptor
+_OBJC_CLASS_$_MTLFXTemporalScalerDescriptor

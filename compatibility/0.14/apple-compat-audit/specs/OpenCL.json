@@ -1,0 +1,222 @@
+{
+  "framework": "OpenCL",
+  "install_name": "/System/Library/Frameworks/OpenCL.framework/Versions/A/OpenCL",
+  "language": "c",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. OpenCL C API; no OpenCL runtime, so platform enumeration reports zero platforms (CL_SUCCESS) and other queries fail with CL_INVALID_*.",
+  "typedefs": [
+    "typedef int om_cl_int;",
+    "typedef unsigned int om_cl_uint;",
+    "typedef void *om_cl_ptr;"
+  ],
+  "functions": [
+    {
+      "name": "clGetPlatformIDs",
+      "ret": "int",
+      "args": [
+        [
+          "unsigned int",
+          "n"
+        ],
+        [
+          "void *",
+          "ids"
+        ],
+        [
+          "unsigned int *",
+          "num"
+        ]
+      ],
+      "body": "(void)ids;\nif (n && !ids) return -30; /* CL_INVALID_VALUE */\nif (num) *num = 0;\nreturn 0;"
+    },
+    {
+      "name": "clGetDeviceIDs",
+      "ret": "int",
+      "args": [
+        [
+          "void *",
+          "p"
+        ],
+        [
+          "unsigned long",
+          "t"
+        ],
+        [
+          "unsigned int",
+          "n"
+        ],
+        [
+          "void *",
+          "d"
+        ],
+        [
+          "unsigned int *",
+          "num"
+        ]
+      ],
+      "body": "(void)p; (void)t; (void)n; (void)d; if (num) *num = 0; return -1; /* CL_DEVICE_NOT_FOUND */"
+    },
+    {
+      "name": "clGetPlatformInfo",
+      "ret": "int",
+      "args": [
+        [
+          "void *",
+          "p"
+        ],
+        [
+          "unsigned int",
+          "q"
+        ],
+        [
+          "unsigned long",
+          "s"
+        ],
+        [
+          "void *",
+          "v"
+        ],
+        [
+          "unsigned long *",
+          "r"
+        ]
+      ],
+      "body": "(void)p; (void)q; (void)s; (void)v; (void)r; return -32;"
+    },
+    {
+      "name": "clGetDeviceInfo",
+      "ret": "int",
+      "args": [
+        [
+          "void *",
+          "d"
+        ],
+        [
+          "unsigned int",
+          "q"
+        ],
+        [
+          "unsigned long",
+          "s"
+        ],
+        [
+          "void *",
+          "v"
+        ],
+        [
+          "unsigned long *",
+          "r"
+        ]
+      ],
+      "body": "(void)d; (void)q; (void)s; (void)v; (void)r; return -33;"
+    },
+    {
+      "name": "clCreateContext",
+      "ret": "void *",
+      "args": [
+        [
+          "void *",
+          "props"
+        ],
+        [
+          "unsigned int",
+          "n"
+        ],
+        [
+          "const void *",
+          "d"
+        ],
+        [
+          "void *",
+          "cb"
+        ],
+        [
+          "void *",
+          "u"
+        ],
+        [
+          "int *",
+          "err"
+        ]
+      ],
+      "body": "(void)props; (void)n; (void)d; (void)cb; (void)u; if (err) *err = -34; return (void *)0;"
+    },
+    {
+      "name": "clCreateCommandQueue",
+      "ret": "void *",
+      "args": [
+        [
+          "void *",
+          "c"
+        ],
+        [
+          "void *",
+          "d"
+        ],
+        [
+          "unsigned long",
+          "p"
+        ],
+        [
+          "int *",
+          "err"
+        ]
+      ],
+      "body": "(void)c; (void)d; (void)p; if (err) *err = -34; return (void *)0;"
+    },
+    {
+      "name": "clReleaseContext",
+      "ret": "int",
+      "args": [
+        [
+          "void *",
+          "c"
+        ]
+      ],
+      "default": "-34"
+    },
+    {
+      "name": "clReleaseCommandQueue",
+      "ret": "int",
+      "args": [
+        [
+          "void *",
+          "q"
+        ]
+      ],
+      "default": "-36"
+    },
+    {
+      "name": "clReleaseMemObject",
+      "ret": "int",
+      "args": [
+        [
+          "void *",
+          "m"
+        ]
+      ],
+      "default": "-38"
+    },
+    {
+      "name": "clReleaseProgram",
+      "ret": "int",
+      "args": [
+        [
+          "void *",
+          "p"
+        ]
+      ],
+      "default": "-44"
+    },
+    {
+      "name": "clReleaseKernel",
+      "ret": "int",
+      "args": [
+        [
+          "void *",
+          "k"
+        ]
+      ],
+      "default": "-48"
+    }
+  ]
+}

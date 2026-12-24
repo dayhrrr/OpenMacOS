@@ -1,0 +1,82 @@
+{
+  "framework": "PassKit",
+  "install_name": "/System/Library/Frameworks/PassKit.framework/Versions/A/PassKit",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No Wallet passes; library availability NO and pass list empty.",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "constants": [
+    {
+      "name": "PKPassKitErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "PKPassLibraryDidChangeNotification",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "PKPassLibrary",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "isPassLibraryAvailable",
+          "ret": "BOOL",
+          "args": [],
+          "cls": true
+        },
+        {
+          "sel": "passes",
+          "ret": "NSArray *",
+          "args": [],
+          "body": "return [NSArray array];"
+        }
+      ]
+    },
+    {
+      "name": "PKPass",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "serialNumber",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "localizedName",
+          "type": "NSString *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "PKPaymentAuthorizationViewController",
+      "super": "NSViewController",
+      "methods": [
+        {
+          "sel": "canMakePayments",
+          "ret": "BOOL",
+          "args": [],
+          "cls": true
+        }
+      ]
+    },
+    {
+      "name": "PKPaymentRequest",
+      "super": "NSObject"
+    },
+    {
+      "name": "PKPaymentButton",
+      "super": "NSButton"
+    },
+    {
+      "name": "PKAddPassButton",
+      "super": "NSButton"
+    }
+  ]
+}

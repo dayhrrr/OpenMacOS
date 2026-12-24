@@ -1,0 +1,427 @@
+{
+  "companion": "OMWThin_CloudKit",
+  "target_framework": "CloudKit",
+  "install_name": "/usr/lib/libOMWThin_CloudKit.dylib",
+  "language": "objc",
+  "link_frameworks": [
+    "CloudKit"
+  ],
+  "notes": "Native CloudKit exports 6 symbols: CKContainer, CKDatabase, CKErrorDomain, CKAccountChangedNotification (+ metaclass symbols). CKContainer implements defaultContainer, containerWithIdentifier:, containerIdentifier, private/public/sharedCloudDatabase, accountStatusWithCompletionHandler:; CKDatabase implements no methods. Missing: CKRecord, CKRecordID, CKRecordZone, CKRecordZoneID, CKQuery, CKShare, CKOperation subclasses. OFFLINE/UNAUTHENTICATED ONLY: there is no iCloud access. Every database operation completes with CKErrorDomain code 9 (CKErrorNotAuthenticated). Account status is left to the native CKContainer. No CloudKit app usage was found in Word/Chrome/Ghostty imports.",
+  "constants": [
+    {
+      "name": "CKRecordChangedErrorKey",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "OMWThinCloudKitOfflineOnly",
+      "type": "int",
+      "kind": "scalar",
+      "value": "1"
+    }
+  ],
+  "classes": [
+    {
+      "name": "CKRecordID",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithRecordName:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSString *",
+              "n"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _recordName = [n copy]; } return self;"
+        },
+        {
+          "sel": "initWithRecordName:zoneID:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSString *",
+              "n"
+            ],
+            [
+              "id",
+              "z"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _recordName = [n copy]; _zoneID = z; } return self;"
+        }
+      ],
+      "properties": [
+        {
+          "name": "recordName",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "zoneID",
+          "type": "id",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "CKRecordZoneID",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithZoneName:ownerName:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSString *",
+              "z"
+            ],
+            [
+              "NSString *",
+              "o"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _zoneName = [z copy]; _ownerName = [o copy]; } return self;"
+        },
+        {
+          "sel": "defaultRecordZoneID",
+          "ret": "id",
+          "args": [],
+          "body": "return [[CKRecordZoneID alloc] initWithZoneName:@\"_defaultZone\" ownerName:@\"__defaultOwner__\"];",
+          "cls": true
+        }
+      ],
+      "properties": [
+        {
+          "name": "zoneName",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "ownerName",
+          "type": "NSString *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "CKRecordZone",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithZoneName:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSString *",
+              "z"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _zoneID = [[CKRecordZoneID alloc] initWithZoneName:z ownerName:@\"__defaultOwner__\"]; } return self;"
+        },
+        {
+          "sel": "defaultRecordZone",
+          "ret": "id",
+          "args": [],
+          "body": "return [[CKRecordZone alloc] initWithZoneName:@\"_defaultZone\"];",
+          "cls": true
+        }
+      ],
+      "properties": [
+        {
+          "name": "zoneID",
+          "type": "id",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "CKRecord",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithRecordType:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSString *",
+              "t"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _recordType = [t copy]; _fields = [[NSMutableDictionary alloc] init]; } return self;"
+        },
+        {
+          "sel": "initWithRecordType:recordID:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSString *",
+              "t"
+            ],
+            [
+              "id",
+              "r"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _recordType = [t copy]; _recordID = r; _fields = [[NSMutableDictionary alloc] init]; } return self;"
+        },
+        {
+          "sel": "objectForKey:",
+          "ret": "id",
+          "args": [
+            [
+              "id",
+              "k"
+            ]
+          ],
+          "body": "return [_fields objectForKey:k];"
+        },
+        {
+          "sel": "setObject:forKey:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "o"
+            ],
+            [
+              "id",
+              "k"
+            ]
+          ],
+          "body": "if (o) [_fields setObject:o forKey:k]; else [_fields removeObjectForKey:k];"
+        },
+        {
+          "sel": "objectForKeyedSubscript:",
+          "ret": "id",
+          "args": [
+            [
+              "id",
+              "k"
+            ]
+          ],
+          "body": "return [_fields objectForKey:k];"
+        },
+        {
+          "sel": "setObject:forKeyedSubscript:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "o"
+            ],
+            [
+              "id",
+              "k"
+            ]
+          ],
+          "body": "if (o) [_fields setObject:o forKey:k]; else [_fields removeObjectForKey:k];"
+        },
+        {
+          "sel": "allKeys",
+          "ret": "NSArray *",
+          "args": [],
+          "body": "return [_fields allKeys];"
+        }
+      ],
+      "properties": [
+        {
+          "name": "recordID",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "recordType",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "creationDate",
+          "type": "NSDate *",
+          "readonly": true
+        },
+        {
+          "name": "modificationDate",
+          "type": "NSDate *",
+          "readonly": true
+        },
+        {
+          "name": "recordChangeTag",
+          "type": "NSString *",
+          "readonly": true
+        }
+      ],
+      "ivars": [
+        [
+          "NSMutableDictionary *",
+          "_fields"
+        ]
+      ]
+    },
+    {
+      "name": "CKQuery",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithRecordType:predicate:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSString *",
+              "t"
+            ],
+            [
+              "NSPredicate *",
+              "p"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _recordType = [t copy]; _predicate = p; } return self;"
+        }
+      ],
+      "properties": [
+        {
+          "name": "recordType",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "predicate",
+          "type": "NSPredicate *",
+          "readonly": true
+        },
+        {
+          "name": "sortDescriptors",
+          "type": "NSArray *"
+        }
+      ]
+    },
+    {
+      "name": "CKShare",
+      "super": "NSObject"
+    },
+    {
+      "name": "CKOperation",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "configuration",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "CKDatabaseOperation",
+      "super": "CKOperation"
+    }
+  ],
+  "runtime_additions": [
+    {
+      "class": "CKDatabase",
+      "methods": [
+        {
+          "sel": "fetchRecordWithID:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "r"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)r; if (h) { NSError *e = [NSError errorWithDomain:@\"CKErrorDomain\" code:9 userInfo:@{@\"NSLocalizedDescriptionKey\": @\"CloudKit is unavailable: no iCloud access in this compatibility layer\"}]; ((void (^)(id, NSError *))h)(nil, e); }"
+        },
+        {
+          "sel": "saveRecord:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "r"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)r; if (h) { NSError *e = [NSError errorWithDomain:@\"CKErrorDomain\" code:9 userInfo:@{@\"NSLocalizedDescriptionKey\": @\"CloudKit is unavailable: no iCloud access in this compatibility layer\"}]; ((void (^)(id, NSError *))h)(nil, e); }"
+        },
+        {
+          "sel": "deleteRecordWithID:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "r"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)r; if (h) { NSError *e = [NSError errorWithDomain:@\"CKErrorDomain\" code:9 userInfo:@{@\"NSLocalizedDescriptionKey\": @\"CloudKit is unavailable: no iCloud access in this compatibility layer\"}]; ((void (^)(id, NSError *))h)(nil, e); }"
+        },
+        {
+          "sel": "performQuery:inZoneWithID:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "q"
+            ],
+            [
+              "id",
+              "z"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)q; (void)z; if (h) { NSError *e = [NSError errorWithDomain:@\"CKErrorDomain\" code:9 userInfo:@{@\"NSLocalizedDescriptionKey\": @\"CloudKit is unavailable: no iCloud access in this compatibility layer\"}]; ((void (^)(id, NSError *))h)(nil, e); }"
+        },
+        {
+          "sel": "fetchAllRecordZonesWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { NSError *e = [NSError errorWithDomain:@\"CKErrorDomain\" code:9 userInfo:@{@\"NSLocalizedDescriptionKey\": @\"CloudKit is unavailable: no iCloud access in this compatibility layer\"}]; ((void (^)(id, NSError *))h)(nil, e); }"
+        },
+        {
+          "sel": "addOperation:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "op"
+            ]
+          ],
+          "body": "(void)op; /* offline: operations are not executed */"
+        }
+      ]
+    },
+    {
+      "class": "CKContainer",
+      "methods": [
+        {
+          "sel": "accountStatusWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "if (h) { NSError *e = [NSError errorWithDomain:@\"CKErrorDomain\" code:9 userInfo:@{@\"NSLocalizedDescriptionKey\": @\"No iCloud account: CloudKit compatibility layer is offline only\"}]; ((void (^)(NSInteger, NSError *))h)(3, e); }"
+        }
+      ]
+    }
+  ]
+}

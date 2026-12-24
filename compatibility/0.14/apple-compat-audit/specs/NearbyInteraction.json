@@ -1,0 +1,72 @@
+{
+  "framework": "NearbyInteraction",
+  "install_name": "/System/Library/Frameworks/NearbyInteraction.framework/Versions/A/NearbyInteraction",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No UWB hardware; support reported as NO.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "NIErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "NISession",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "isSupported",
+          "ret": "BOOL",
+          "args": [],
+          "cls": true
+        },
+        {
+          "sel": "runWithConfiguration:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "c"
+            ]
+          ]
+        },
+        {
+          "sel": "invalidate",
+          "ret": "void",
+          "args": []
+        }
+      ],
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        },
+        {
+          "name": "discoveryToken",
+          "type": "id",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "NINearbyObject",
+      "super": "NSObject"
+    },
+    {
+      "name": "NIConfiguration",
+      "super": "NSObject"
+    },
+    {
+      "name": "NINearbyPeerConfiguration",
+      "super": "NIConfiguration"
+    },
+    {
+      "name": "NIDiscoveryToken",
+      "super": "NSObject"
+    }
+  ]
+}

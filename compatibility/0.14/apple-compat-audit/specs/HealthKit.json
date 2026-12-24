@@ -1,0 +1,147 @@
+{
+  "framework": "HealthKit",
+  "install_name": "/System/Library/Frameworks/HealthKit.framework/Versions/A/HealthKit",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No health data store; availability NO, authorization requests fail with NSError.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "HKErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "HKHealthStore",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "isHealthDataAvailable",
+          "ret": "BOOL",
+          "args": [],
+          "cls": true
+        },
+        {
+          "sel": "requestAuthorizationToShareTypes:readTypes:completion:",
+          "ret": "void",
+          "args": [
+            [
+              "NSSet *",
+              "s"
+            ],
+            [
+              "NSSet *",
+              "r"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)s; (void)r; if (h) { NSError *e = [NSError errorWithDomain:@\"HKErrorDomain\" code:1 userInfo:@{}]; ((void (^)(BOOL, NSError *))h)(NO, e); }"
+        },
+        {
+          "sel": "authorizationStatusForType:",
+          "ret": "NSInteger",
+          "args": [
+            [
+              "id",
+              "t"
+            ]
+          ],
+          "body": "(void)t; return 0;"
+        }
+      ]
+    },
+    {
+      "name": "HKObjectType",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "quantityTypeForIdentifier:",
+          "ret": "id",
+          "args": [
+            [
+              "NSString *",
+              "i"
+            ]
+          ],
+          "cls": true
+        },
+        {
+          "sel": "categoryTypeForIdentifier:",
+          "ret": "id",
+          "args": [
+            [
+              "NSString *",
+              "i"
+            ]
+          ],
+          "cls": true
+        },
+        {
+          "sel": "workoutType",
+          "ret": "id",
+          "args": [],
+          "cls": true
+        }
+      ]
+    },
+    {
+      "name": "HKSampleType",
+      "super": "HKObjectType"
+    },
+    {
+      "name": "HKQuantityType",
+      "super": "HKSampleType"
+    },
+    {
+      "name": "HKCategoryType",
+      "super": "HKSampleType"
+    },
+    {
+      "name": "HKWorkoutType",
+      "super": "HKSampleType"
+    },
+    {
+      "name": "HKQuery",
+      "super": "NSObject"
+    },
+    {
+      "name": "HKSampleQuery",
+      "super": "HKQuery"
+    },
+    {
+      "name": "HKAnchoredObjectQuery",
+      "super": "HKQuery"
+    },
+    {
+      "name": "HKObserverQuery",
+      "super": "HKQuery"
+    },
+    {
+      "name": "HKQuantity",
+      "super": "NSObject"
+    },
+    {
+      "name": "HKUnit",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "unitFromString:",
+          "ret": "id",
+          "args": [
+            [
+              "NSString *",
+              "s"
+            ]
+          ],
+          "cls": true
+        }
+      ]
+    }
+  ]
+}

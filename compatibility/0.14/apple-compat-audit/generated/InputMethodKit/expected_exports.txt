@@ -1,0 +1,5 @@
+_IMKCandidatesOpacityAttributeName
+_IMKCandidatesSendServerKeyEventFirst
+_OBJC_CLASS_$_IMKCandidates
+_OBJC_CLASS_$_IMKInputController
+_OBJC_CLASS_$_IMKServer

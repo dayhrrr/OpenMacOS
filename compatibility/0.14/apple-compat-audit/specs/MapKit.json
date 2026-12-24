@@ -1,0 +1,295 @@
+{
+  "framework": "MapKit",
+  "install_name": "/System/Library/Frameworks/MapKit.framework/Versions/A/MapKit",
+  "language": "objc",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Word weakly links /usr/lib/swift/libswiftMapKit.dylib (overlay adds an empty 4 KB placeholder).\nStub classes give apps something to instantiate; no map tiles, geocoding or Apple Maps service access.",
+  "constants": [
+    {
+      "name": "MKErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "MKMapViewDefaultAnnotationViewReuseIdentifier",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "MKMapViewDefaultClusterAnnotationViewReuseIdentifier",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "functions": [
+    {
+      "name": "MKMapPointsPerMeterAtLatitude",
+      "ret": "double",
+      "args": [
+        [
+          "double",
+          "latitude"
+        ]
+      ],
+      "body": "(void)latitude;\nreturn 1.0;"
+    },
+    {
+      "name": "MKMetersPerMapPointAtLatitude",
+      "ret": "double",
+      "args": [
+        [
+          "double",
+          "latitude"
+        ]
+      ],
+      "body": "(void)latitude;\nreturn 1.0;"
+    }
+  ],
+  "classes": [
+    {
+      "name": "MKMapView",
+      "super": "NSView",
+      "ivars": [
+        [
+          "id",
+          "_delegate"
+        ]
+      ],
+      "methods": [
+        {
+          "sel": "delegate",
+          "ret": "id",
+          "args": [],
+          "body": "return _delegate;"
+        },
+        {
+          "sel": "setDelegate:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "d"
+            ]
+          ],
+          "body": "_delegate = d;"
+        },
+        {
+          "sel": "annotations",
+          "ret": "NSArray *",
+          "args": [],
+          "body": "return [NSArray array];"
+        },
+        {
+          "sel": "addAnnotation:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "a"
+            ]
+          ]
+        },
+        {
+          "sel": "removeAnnotation:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "a"
+            ]
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "zoomEnabled",
+          "type": "BOOL",
+          "default": "YES"
+        },
+        {
+          "name": "scrollEnabled",
+          "type": "BOOL",
+          "default": "YES"
+        },
+        {
+          "name": "showsUserLocation",
+          "type": "BOOL",
+          "default": "NO"
+        },
+        {
+          "name": "mapType",
+          "type": "NSUInteger",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "name": "MKPointAnnotation",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "title",
+          "type": "NSString *"
+        },
+        {
+          "name": "subtitle",
+          "type": "NSString *"
+        }
+      ]
+    },
+    {
+      "name": "MKAnnotationView",
+      "super": "NSView",
+      "properties": [
+        {
+          "name": "annotation",
+          "type": "id"
+        },
+        {
+          "name": "canShowCallout",
+          "type": "BOOL",
+          "default": "NO"
+        }
+      ]
+    },
+    {
+      "name": "MKMarkerAnnotationView",
+      "super": "NSView"
+    },
+    {
+      "name": "MKPinAnnotationView",
+      "super": "NSView"
+    },
+    {
+      "name": "MKMapItem",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "openMapsWithItems:launchOptions:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "NSArray *",
+              "items"
+            ],
+            [
+              "NSDictionary *",
+              "opts"
+            ]
+          ],
+          "cls": true,
+          "default": "NO"
+        }
+      ],
+      "properties": [
+        {
+          "name": "name",
+          "type": "NSString *"
+        }
+      ]
+    },
+    {
+      "name": "MKPlacemark",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "title",
+          "type": "NSString *"
+        }
+      ]
+    },
+    {
+      "name": "MKLocalSearch",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "startWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "handler"
+            ]
+          ]
+        },
+        {
+          "sel": "cancel",
+          "ret": "void",
+          "args": []
+        }
+      ],
+      "properties": [
+        {
+          "name": "searching",
+          "type": "BOOL",
+          "getter": "isSearching",
+          "default": "NO"
+        }
+      ]
+    },
+    {
+      "name": "MKLocalSearchRequest",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "naturalLanguageQuery",
+          "type": "NSString *"
+        }
+      ]
+    },
+    {
+      "name": "MKDirections",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "calculateDirectionsWithCompletionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "handler"
+            ]
+          ]
+        },
+        {
+          "sel": "cancel",
+          "ret": "void",
+          "args": []
+        }
+      ]
+    },
+    {
+      "name": "MKDirectionsRequest",
+      "super": "NSObject"
+    },
+    {
+      "name": "MKPolyline",
+      "super": "NSObject"
+    },
+    {
+      "name": "MKPolygon",
+      "super": "NSObject"
+    },
+    {
+      "name": "MKCircle",
+      "super": "NSObject"
+    },
+    {
+      "name": "MKTileOverlay",
+      "super": "NSObject"
+    },
+    {
+      "name": "MKUserLocation",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "title",
+          "type": "NSString *"
+        }
+      ]
+    }
+  ]
+}

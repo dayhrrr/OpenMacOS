@@ -1,0 +1,27 @@
+{
+  "framework": "IOUSBHost",
+  "install_name": "/System/Library/Frameworks/IOUSBHost.framework/Versions/A/IOUSBHost",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. USB host objects; no device access, initializers return nil.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "classes": [
+    {
+      "name": "IOUSBHostDevice",
+      "super": "NSObject"
+    },
+    {
+      "name": "IOUSBHostInterface",
+      "super": "NSObject"
+    },
+    {
+      "name": "IOUSBHostPipe",
+      "super": "NSObject"
+    },
+    {
+      "name": "IOUSBHostStream",
+      "super": "NSObject"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+_AAAttributionErrorDomain
+_OBJC_CLASS_$_AAAttribution

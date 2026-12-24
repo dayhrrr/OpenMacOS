@@ -1,0 +1,23 @@
+{
+  "framework": "Collaboration",
+  "install_name": "/System/Library/Frameworks/Collaboration.framework/Versions/A/Collaboration",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Shared-document collaboration UI/popovers; no collaboration services, views are empty. SWHighlightCenter is declared by SharedWithYou on Apple platforms; it is intentionally NOT defined here to avoid duplicate class symbols if both stubs are loaded.",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "classes": [
+    {
+      "name": "SWCollaborationView",
+      "super": "NSView"
+    },
+    {
+      "name": "SWCollaborationMetadata",
+      "super": "NSObject"
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

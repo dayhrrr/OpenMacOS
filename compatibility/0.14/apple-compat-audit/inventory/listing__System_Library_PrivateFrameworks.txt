@@ -1,0 +1,9 @@
+.	040755	0
+..	040755	0
+CoreAnalytics.framework	040755	0
+ModelCatalog.framework	040755	0
+PreviewsServicesUI.framework	040755	0
+RecapPerformanceTesting.framework	040755	0
+SkyLight.framework	040755	0
+SymptomReporter.framework	040755	0
+TrustEvaluationAgent.framework	040755	0

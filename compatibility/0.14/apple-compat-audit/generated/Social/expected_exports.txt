@@ -1,0 +1,8 @@
+_OBJC_CLASS_$_SLComposeServiceViewController
+_OBJC_CLASS_$_SLComposeViewController
+_OBJC_CLASS_$_SLRequest
+_SLServiceTypeFacebook
+_SLServiceTypeLinkedIn
+_SLServiceTypeSinaWeibo
+_SLServiceTypeTencentWeibo
+_SLServiceTypeTwitter

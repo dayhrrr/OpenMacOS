@@ -1,0 +1,52 @@
+{
+  "framework": "VisionKit",
+  "install_name": "/System/Library/Frameworks/VisionKit.framework/Versions/A/VisionKit",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Document camera / image analysis UI; unsupported, inert views.",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "classes": [
+    {
+      "name": "VNDocumentCameraViewController",
+      "super": "NSViewController",
+      "methods": [
+        {
+          "sel": "isSupported",
+          "ret": "BOOL",
+          "args": [],
+          "cls": true
+        }
+      ],
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "ImageAnalysisOverlayView",
+      "super": "NSView",
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "ImageAnalyzer",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "isSupported",
+          "ret": "BOOL",
+          "args": [],
+          "cls": true
+        }
+      ]
+    }
+  ]
+}

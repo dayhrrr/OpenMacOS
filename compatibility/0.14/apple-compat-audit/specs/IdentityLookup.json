@@ -1,0 +1,42 @@
+{
+  "framework": "IdentityLookup",
+  "install_name": "/System/Library/Frameworks/IdentityLookup.framework/Versions/A/IdentityLookup",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Message/call filter extension support; status reported as unknown.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "ILMessageFilterErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "ILMessageFilterExtension",
+      "super": "NSObject"
+    },
+    {
+      "name": "ILMessageFilterExtensionContext",
+      "super": "NSObject"
+    },
+    {
+      "name": "ILClassificationController",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "sharedInstance",
+          "ret": "ILClassificationController *",
+          "args": [],
+          "body": "static ILClassificationController *x; static dispatch_once_t o; dispatch_once(&o, ^{ x = [[ILClassificationController alloc] init]; }); return x;",
+          "cls": true
+        }
+      ]
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

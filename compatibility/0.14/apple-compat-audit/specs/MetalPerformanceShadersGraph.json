@@ -1,0 +1,93 @@
+{
+  "framework": "MetalPerformanceShadersGraph",
+  "install_name": "/System/Library/Frameworks/MetalPerformanceShadersGraph.framework/Versions/A/MetalPerformanceShadersGraph",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. MPSGraph; graph objects exist but compilation/execution returns nil.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "classes": [
+    {
+      "name": "MPSGraph",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "placeholderWithShape:dataType:name:",
+          "ret": "id",
+          "args": [
+            [
+              "id",
+              "s"
+            ],
+            [
+              "NSUInteger",
+              "t"
+            ],
+            [
+              "NSString *",
+              "n"
+            ]
+          ]
+        },
+        {
+          "sel": "runWithFeeds:targetTensors:targetOperations:",
+          "ret": "id",
+          "args": [
+            [
+              "NSDictionary *",
+              "f"
+            ],
+            [
+              "NSArray *",
+              "t"
+            ],
+            [
+              "NSArray *",
+              "o"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MPSGraphTensor",
+      "super": "NSObject"
+    },
+    {
+      "name": "MPSGraphDevice",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "defaultDevice",
+          "ret": "id",
+          "args": [],
+          "body": "static MPSGraphDevice *d; static dispatch_once_t o; dispatch_once(&o, ^{ d = [[MPSGraphDevice alloc] init]; }); return d;",
+          "cls": true
+        }
+      ]
+    },
+    {
+      "name": "MPSGraphExecutionDescriptor",
+      "super": "NSObject"
+    },
+    {
+      "name": "MPSGraphCompilationDescriptor",
+      "super": "NSObject"
+    },
+    {
+      "name": "MPSGraphTensorData",
+      "super": "NSObject"
+    },
+    {
+      "name": "MPSGraphShapedType",
+      "super": "NSObject"
+    },
+    {
+      "name": "MPSGraphType",
+      "super": "NSObject"
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

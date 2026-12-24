@@ -1,0 +1,4 @@
+_OBJC_CLASS_$_SWCollaborationHighlight
+_OBJC_CLASS_$_SWHighlight
+_OBJC_CLASS_$_SWHighlightCenter
+_OBJC_CLASS_$_SWHighlightCenterViewController

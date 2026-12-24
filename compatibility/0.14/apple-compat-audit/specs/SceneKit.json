@@ -1,0 +1,122 @@
+{
+  "framework": "SceneKit",
+  "install_name": "/System/Library/Frameworks/SceneKit.framework/Versions/A/SceneKit",
+  "language": "objc",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Object graph classes only; no 3D renderer.",
+  "constants": [
+    {
+      "name": "SCNErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "SCNSceneSourceLoadingOptionCreateNormalsIfAbsent",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "SCNScene",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "scene",
+          "ret": "id",
+          "args": [],
+          "cls": true,
+          "body": "return [[[self class] alloc] init];"
+        }
+      ],
+      "properties": [
+        {
+          "name": "rootNode",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "SCNNode",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "node",
+          "ret": "id",
+          "args": [],
+          "cls": true,
+          "body": "return [[[self class] alloc] init];"
+        },
+        {
+          "sel": "addChildNode:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "n"
+            ]
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "name",
+          "type": "NSString *"
+        },
+        {
+          "name": "childNodes",
+          "type": "NSArray *"
+        },
+        {
+          "name": "geometry",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "SCNView",
+      "super": "NSView",
+      "properties": [
+        {
+          "name": "scene",
+          "type": "id"
+        },
+        {
+          "name": "allowsCameraControl",
+          "type": "BOOL"
+        }
+      ]
+    },
+    {
+      "name": "SCNGeometry",
+      "super": "NSObject"
+    },
+    {
+      "name": "SCNBox",
+      "super": "NSObject"
+    },
+    {
+      "name": "SCNSphere",
+      "super": "NSObject"
+    },
+    {
+      "name": "SCNMaterial",
+      "super": "NSObject"
+    },
+    {
+      "name": "SCNLight",
+      "super": "NSObject"
+    },
+    {
+      "name": "SCNCamera",
+      "super": "NSObject"
+    },
+    {
+      "name": "SCNSceneSource",
+      "super": "NSObject"
+    }
+  ]
+}

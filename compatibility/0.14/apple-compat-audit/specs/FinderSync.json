@@ -1,0 +1,92 @@
+{
+  "framework": "FinderSync",
+  "install_name": "/System/Library/Frameworks/FinderSync.framework/Versions/A/FinderSync",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Finder Sync extensions; controller stores badge state in memory only (no Finder integration).",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "classes": [
+    {
+      "name": "FIFinderSync",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "beginObservingDirectoryAtURL:",
+          "ret": "void",
+          "args": [
+            [
+              "NSURL *",
+              "u"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FIFinderSyncController",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "defaultController",
+          "ret": "FIFinderSyncController *",
+          "args": [],
+          "body": "static FIFinderSyncController *s; static dispatch_once_t o; dispatch_once(&o, ^{ s = [[FIFinderSyncController alloc] init]; }); return s;",
+          "cls": true
+        },
+        {
+          "sel": "setBadgeImage:label:forBadgeIdentifier:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "i"
+            ],
+            [
+              "NSString *",
+              "l"
+            ],
+            [
+              "NSString *",
+              "b"
+            ]
+          ]
+        },
+        {
+          "sel": "setBadgeIdentifier:forURL:",
+          "ret": "void",
+          "args": [
+            [
+              "NSString *",
+              "b"
+            ],
+            [
+              "NSURL *",
+              "u"
+            ]
+          ]
+        },
+        {
+          "sel": "selectedItemURLs",
+          "ret": "NSArray *",
+          "args": []
+        },
+        {
+          "sel": "targetedURL",
+          "ret": "NSURL *",
+          "args": []
+        }
+      ],
+      "properties": [
+        {
+          "name": "directoryURLs",
+          "type": "NSSet *"
+        }
+      ]
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

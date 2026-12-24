@@ -1,0 +1,63 @@
+{
+  "framework": "SystemExtensions",
+  "install_name": "/System/Library/Frameworks/SystemExtensions.framework/Versions/A/SystemExtensions",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No system extension daemon; requests are never submitted/activated.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "OSSystemExtensionErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "OSSystemExtensionManager",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "sharedManager",
+          "ret": "OSSystemExtensionManager *",
+          "args": [],
+          "body": "static OSSystemExtensionManager *s; static dispatch_once_t o; dispatch_once(&o, ^{ s = [[OSSystemExtensionManager alloc] init]; }); return s;",
+          "cls": true
+        },
+        {
+          "sel": "submitRequest:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "r"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OSSystemExtensionRequest",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        },
+        {
+          "name": "identifier",
+          "type": "NSString *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "OSSystemExtensionProperties",
+      "super": "NSObject"
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

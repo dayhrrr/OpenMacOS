@@ -1,0 +1,24 @@
+{
+  "framework": "CoreAudioKit",
+  "install_name": "/System/Library/Frameworks/CoreAudioKit.framework/Versions/A/CoreAudioKit",
+  "language": "objc",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Audio unit view controllers render nothing.",
+  "classes": [
+    {
+      "name": "AUViewController",
+      "super": "NSViewController"
+    },
+    {
+      "name": "AUGenericViewController",
+      "super": "NSViewController"
+    },
+    {
+      "name": "CABTLEMIDIWindowController",
+      "super": "NSWindowController"
+    }
+  ]
+}

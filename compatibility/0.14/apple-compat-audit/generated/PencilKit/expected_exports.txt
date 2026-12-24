@@ -1,0 +1,7 @@
+_OBJC_CLASS_$_PKCanvasView
+_OBJC_CLASS_$_PKDrawing
+_OBJC_CLASS_$_PKEraserTool
+_OBJC_CLASS_$_PKInkingTool
+_OBJC_CLASS_$_PKStroke
+_OBJC_CLASS_$_PKTool
+_OBJC_CLASS_$_PKToolPicker

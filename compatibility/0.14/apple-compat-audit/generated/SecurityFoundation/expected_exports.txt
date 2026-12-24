@@ -1,0 +1,3 @@
+_OBJC_CLASS_$_SFAuthorization
+_OBJC_CLASS_$_SFCertificate
+_OBJC_CLASS_$_SFIdentity

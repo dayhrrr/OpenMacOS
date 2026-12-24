@@ -1,0 +1,3 @@
+_OBJC_CLASS_$_INUIAddVoiceShortcutButton
+_OBJC_CLASS_$_INUIAddVoiceShortcutViewController
+_OBJC_CLASS_$_INUIEditVoiceShortcutViewController

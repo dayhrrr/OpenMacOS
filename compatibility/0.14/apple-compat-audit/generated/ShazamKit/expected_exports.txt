@@ -1,0 +1,9 @@
+_OBJC_CLASS_$_SHCatalog
+_OBJC_CLASS_$_SHCustomCatalog
+_OBJC_CLASS_$_SHMatch
+_OBJC_CLASS_$_SHMatchedMediaItem
+_OBJC_CLASS_$_SHMediaItem
+_OBJC_CLASS_$_SHSession
+_OBJC_CLASS_$_SHSignature
+_OBJC_CLASS_$_SHSignatureGenerator
+_SHErrorDomain

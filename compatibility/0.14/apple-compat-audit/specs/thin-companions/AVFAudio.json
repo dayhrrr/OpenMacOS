@@ -1,0 +1,287 @@
+{
+  "companion": "OMWThin_AVFAudio",
+  "target_framework": "AVFAudio",
+  "install_name": "/usr/lib/libOMWThin_AVFAudio.dylib",
+  "language": "objc",
+  "link_frameworks": [
+    "AVFAudio",
+    "AVFoundation"
+  ],
+  "notes": "Native AVFAudio re-exports AVFoundation and exports 11 constants; AVFoundation exports AVAudioEngine, AVAudioRecorder, AVAudioSession and players' asset classes, but AVAudioPlayer is not exported by AVFAudio or AVFoundation (checked _OBJC_CLASS_$_AVAudioPlayer across pd-bins and overlay-bins). Also absent: AVAudioPlayerNode, AVAudioFormat, AVAudioPCMBuffer, AVAudioFile, AVAudioUnit, AVAudioMixerNode. LIMIT: no audio decoding/output is implemented. AVAudioPlayer reports failure to initialise (returns nil + NSError) rather than pretending to play.",
+  "constants": [
+    {
+      "name": "AVAudioPlayerDidFinishPlayingNotification",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "AVAudioPlayer",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithContentsOfURL:error:",
+          "ret": "id",
+          "args": [
+            [
+              "NSURL *",
+              "u"
+            ],
+            [
+              "NSError **",
+              "e"
+            ]
+          ],
+          "body": "(void)u; if (e) { *e = [NSError errorWithDomain:@\"OMWThinAVFAudio\" code:-1 userInfo:@{@\"NSLocalizedDescriptionKey\": @\"audio playback is not implemented\"}]; } [self release]; return nil;"
+        },
+        {
+          "sel": "initWithData:error:",
+          "ret": "id",
+          "args": [
+            [
+              "NSData *",
+              "d"
+            ],
+            [
+              "NSError **",
+              "e"
+            ]
+          ],
+          "body": "(void)d; if (e) { *e = [NSError errorWithDomain:@\"OMWThinAVFAudio\" code:-1 userInfo:@{@\"NSLocalizedDescriptionKey\": @\"audio playback is not implemented\"}]; } [self release]; return nil;"
+        },
+        {
+          "sel": "prepareToPlay",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "play",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "playAtTime:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "NSTimeInterval",
+              "t"
+            ]
+          ]
+        },
+        {
+          "sel": "pause",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "stop",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "setVolume:fadeDuration:",
+          "ret": "void",
+          "args": [
+            [
+              "float",
+              "v"
+            ],
+            [
+              "NSTimeInterval",
+              "d"
+            ]
+          ],
+          "body": "(void)d; _volume = v;"
+        },
+        {
+          "sel": "updateMeters",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "averagePowerForChannel:",
+          "ret": "float",
+          "args": [
+            [
+              "NSUInteger",
+              "c"
+            ]
+          ],
+          "default": "-160.0"
+        },
+        {
+          "sel": "peakPowerForChannel:",
+          "ret": "float",
+          "args": [
+            [
+              "NSUInteger",
+              "c"
+            ]
+          ],
+          "default": "-160.0"
+        },
+        {
+          "sel": "deviceCurrentTime",
+          "ret": "NSTimeInterval",
+          "args": []
+        }
+      ],
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        },
+        {
+          "name": "volume",
+          "type": "float",
+          "default": "1.0"
+        },
+        {
+          "name": "pan",
+          "type": "float"
+        },
+        {
+          "name": "rate",
+          "type": "float",
+          "default": "1.0"
+        },
+        {
+          "name": "enableRate",
+          "type": "BOOL"
+        },
+        {
+          "name": "numberOfLoops",
+          "type": "NSInteger"
+        },
+        {
+          "name": "currentTime",
+          "type": "NSTimeInterval"
+        },
+        {
+          "name": "meteringEnabled",
+          "type": "BOOL",
+          "getter": "isMeteringEnabled"
+        },
+        {
+          "name": "playing",
+          "type": "BOOL",
+          "readonly": true,
+          "getter": "isPlaying"
+        },
+        {
+          "name": "numberOfChannels",
+          "type": "NSUInteger",
+          "readonly": true
+        },
+        {
+          "name": "duration",
+          "type": "NSTimeInterval",
+          "readonly": true
+        },
+        {
+          "name": "url",
+          "type": "NSURL *",
+          "readonly": true
+        },
+        {
+          "name": "data",
+          "type": "NSData *",
+          "readonly": true
+        },
+        {
+          "name": "settings",
+          "type": "NSDictionary *",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "AVAudioFormat",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initStandardFormatWithSampleRate:channels:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "double",
+              "sr"
+            ],
+            [
+              "unsigned int",
+              "ch"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _sampleRate = sr; _channelCount = ch; } return self;"
+        }
+      ],
+      "properties": [
+        {
+          "name": "sampleRate",
+          "type": "double",
+          "readonly": true
+        },
+        {
+          "name": "channelCount",
+          "type": "unsigned int",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "AVAudioPCMBuffer",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithPCMFormat:frameCapacity:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "id",
+              "f"
+            ],
+            [
+              "unsigned int",
+              "c"
+            ]
+          ],
+          "body": "self = [super init]; if (self) { _format = f; _frameCapacity = c; } return self;"
+        }
+      ],
+      "properties": [
+        {
+          "name": "format",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "frameCapacity",
+          "type": "unsigned int",
+          "readonly": true
+        },
+        {
+          "name": "frameLength",
+          "type": "unsigned int"
+        }
+      ]
+    },
+    {
+      "name": "AVAudioFile",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "url",
+          "type": "NSURL *",
+          "readonly": true
+        },
+        {
+          "name": "length",
+          "type": "long long",
+          "readonly": true
+        }
+      ]
+    }
+  ]
+}

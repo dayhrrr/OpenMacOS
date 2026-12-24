@@ -1,0 +1,24 @@
+{
+  "design_only": true,
+  "targets": [
+    "AppKit",
+    "Foundation",
+    "QuartzCore"
+  ],
+  "reason_no_companion_built": "AppKit/Foundation/QuartzCore selector gaps are already handled at runtime by the Word workstream's AppKitRuntimeFixes.m and by overlay-014 companions (libOpenMacAppKitStatusItemFix, libOpenMacGhosttyAppKit, libOpenMacGhosttyFoundation, libOpenMacSharedAppKit, libOMW_AppKit, libOMW_Found). Those files are being edited by other agents. Building a second runtime-injection companion here would risk duplicate or conflicting method installs, so this file is a gap record and design only.",
+  "method_note": "Checked read-only: for each selector listed in specs/appkit_foundation_quartzcore_gap_audit.json, whether it appears as an implemented method in the ObjC metadata of PureDarwin AppKit/Foundation/QuartzCore and overlay-014 binaries, and whether the selector string occurs anywhere in those binaries. Methods installed dynamically at runtime (class_addMethod in constructors) do not appear in ObjC metadata, so 'string present in runtime-fix dylib' is the best static evidence available.",
+  "selectors_with_no_static_evidence_anywhere": {
+    "maxMagnification": "-[ASInternalScrollView maxMagnification] logged as unrecognized in Word r35; ASInternalScrollView is a Word class, so the fix belongs in the class hierarchy Word uses (likely NSScrollView/NSClipView category) - owner: Word runtime fixes.",
+    "initForAppearance:": "Ghostty pre-overlay guaranteed-missing list; not found as a string in PD or overlay binaries.",
+    "initWithRenderPassDescriptor:": "Ghostty pre-overlay guaranteed-missing list; not found as a string in PD or overlay binaries (Metal descriptor init, likely MTL* class)."
+  },
+  "classes_not_exported_by_puredarwin_libFoundation": {
+    "NSPersonNameComponentsFormatter": "still not exported by any PD or overlay-014 binary (checked _OBJC_CLASS_$_ symbols)",
+    "NSExtensionContext": "still not exported by any PD or overlay-014 binary (checked _OBJC_CLASS_$_ symbols)"
+  },
+  "proposed_companion_design": {
+    "install_name": "/usr/lib/libOMWThin_FoundationClasses.dylib",
+    "contents": "Define NSPersonNameComponentsFormatter and NSExtensionContext as minimal NSFormatter/NSObject subclasses with safe defaults, only if still absent when the next wave starts.",
+    "integration": "Chain via LC_REEXPORT_DYLIB onto /usr/lib/libFoundation.dylib only after coordinating with the overlay owners."
+  }
+}

@@ -1,0 +1,4 @@
+_OBJC_CLASS_$_OSSystemExtensionManager
+_OBJC_CLASS_$_OSSystemExtensionProperties
+_OBJC_CLASS_$_OSSystemExtensionRequest
+_OSSystemExtensionErrorDomain

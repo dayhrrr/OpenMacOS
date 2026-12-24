@@ -1,0 +1,109 @@
+{
+  "framework": "LinkPresentation",
+  "install_name": "/System/Library/Frameworks/LinkPresentation.framework/Versions/A/LinkPresentation",
+  "language": "objc",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Metadata fetching never contacts the network; completion handlers receive an NSError in LPErrorDomain.",
+  "constants": [
+    {
+      "name": "LPErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "LPLinkMetadata",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "originalURL",
+          "type": "NSURL *"
+        },
+        {
+          "name": "URL",
+          "type": "NSURL *"
+        },
+        {
+          "name": "title",
+          "type": "NSString *"
+        }
+      ]
+    },
+    {
+      "name": "LPMetadataProvider",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "startFetchingMetadataForURL:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "NSURL *",
+              "u"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)u;\nif (h) { NSError *e = [NSError errorWithDomain:@\"LPErrorDomain\" code:1 userInfo:@{}]; ((void (^)(id, NSError *))h)(nil, e); }"
+        },
+        {
+          "sel": "cancel",
+          "ret": "void",
+          "args": []
+        }
+      ],
+      "properties": [
+        {
+          "name": "timeout",
+          "type": "NSTimeInterval",
+          "default": "30.0"
+        },
+        {
+          "name": "shouldFetchSubresources",
+          "type": "BOOL",
+          "default": "YES"
+        }
+      ]
+    },
+    {
+      "name": "LPLinkView",
+      "super": "NSView",
+      "methods": [
+        {
+          "sel": "initWithMetadata:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "id",
+              "m"
+            ]
+          ],
+          "body": "(void)m;\nreturn [super init];"
+        },
+        {
+          "sel": "initWithURL:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSURL *",
+              "u"
+            ]
+          ],
+          "body": "(void)u;\nreturn [super init];"
+        }
+      ],
+      "properties": [
+        {
+          "name": "metadata",
+          "type": "id"
+        }
+      ]
+    }
+  ]
+}

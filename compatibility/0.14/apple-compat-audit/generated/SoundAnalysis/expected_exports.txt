@@ -1,0 +1,5 @@
+_OBJC_CLASS_$_SNAudioFileAnalyzer
+_OBJC_CLASS_$_SNAudioStreamAnalyzer
+_OBJC_CLASS_$_SNClassification
+_OBJC_CLASS_$_SNClassificationResult
+_OBJC_CLASS_$_SNClassifySoundRequest

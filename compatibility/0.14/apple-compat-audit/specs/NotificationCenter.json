@@ -1,0 +1,41 @@
+{
+  "framework": "NotificationCenter",
+  "install_name": "/System/Library/Frameworks/NotificationCenter.framework/Versions/A/NotificationCenter",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Deprecated Today-widget support (NCWidgetProviding protocol); no widget host. Protocol-only surface; marker class only.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "classes": [
+    {
+      "name": "NCWidgetController",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "defaultWidgetController",
+          "ret": "id",
+          "args": [],
+          "body": "static NCWidgetController *c; static dispatch_once_t o; dispatch_once(&o, ^{ c = [[NCWidgetController alloc] init]; }); return c;",
+          "cls": true
+        },
+        {
+          "sel": "setHasContent:forWidgetWithBundleIdentifier:",
+          "ret": "void",
+          "args": [
+            [
+              "BOOL",
+              "h"
+            ],
+            [
+              "NSString *",
+              "b"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

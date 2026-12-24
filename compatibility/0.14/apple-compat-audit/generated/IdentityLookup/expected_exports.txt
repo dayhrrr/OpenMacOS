@@ -1,0 +1,4 @@
+_ILMessageFilterErrorDomain
+_OBJC_CLASS_$_ILClassificationController
+_OBJC_CLASS_$_ILMessageFilterExtension
+_OBJC_CLASS_$_ILMessageFilterExtensionContext

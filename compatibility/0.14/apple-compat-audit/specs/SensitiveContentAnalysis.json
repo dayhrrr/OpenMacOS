@@ -1,0 +1,37 @@
+{
+  "framework": "SensitiveContentAnalysis",
+  "install_name": "/System/Library/Frameworks/SensitiveContentAnalysis.framework/Versions/A/SensitiveContentAnalysis",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Sensitive content analysis unavailable; policy reported as disabled and analysis returns not-sensitive.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "classes": [
+    {
+      "name": "SCSensitivityAnalyzer",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "analysisPolicy",
+          "ret": "NSInteger",
+          "args": []
+        },
+        {
+          "sel": "analyzeImageFile:completionHandler:",
+          "ret": "void",
+          "args": [
+            [
+              "NSURL *",
+              "u"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)u; if (h) { ((void (^)(id, NSError *))h)(nil, nil); }"
+        }
+      ]
+    }
+  ]
+}

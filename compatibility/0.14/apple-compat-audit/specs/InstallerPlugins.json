@@ -1,0 +1,38 @@
+{
+  "framework": "InstallerPlugins",
+  "install_name": "/System/Library/Frameworks/InstallerPlugins.framework/Versions/A/InstallerPlugins",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Legacy Installer plug-in panes; inert pane.",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "classes": [
+    {
+      "name": "InstallerPane",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "nextEnabled",
+          "type": "BOOL",
+          "default": "YES"
+        },
+        {
+          "name": "previousEnabled",
+          "type": "BOOL",
+          "default": "YES"
+        }
+      ]
+    },
+    {
+      "name": "InstallerSection",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "title",
+          "type": "NSString *"
+        }
+      ]
+    }
+  ]
+}

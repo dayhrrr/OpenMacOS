@@ -1,0 +1,13 @@
+_NLLanguageEnglish
+_NLLanguageUndetermined
+_NLTagSchemeLanguage
+_NLTagSchemeLemma
+_NLTagSchemeLexicalClass
+_NLTagSchemeNameType
+_NLTagSchemeScript
+_NLTagSchemeTokenType
+_OBJC_CLASS_$_NLEmbedding
+_OBJC_CLASS_$_NLLanguageRecognizer
+_OBJC_CLASS_$_NLModel
+_OBJC_CLASS_$_NLTagger
+_OBJC_CLASS_$_NLTokenizer

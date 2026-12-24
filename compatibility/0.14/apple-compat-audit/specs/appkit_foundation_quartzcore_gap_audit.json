@@ -1,0 +1,225 @@
+{
+ "purpose": "Audit list of AppKit / Foundation / QuartzCore gaps. Documentation only: no stub is generated for these, and Word's active AppKitRuntimeFixes.m is not modified.",
+ "runtime_unrecognized_selectors_in_logs": {
+  "-[NSStatusItem _update]": {
+   "occurrences": 12,
+   "apps": [
+    "Google Chrome for Testing"
+   ]
+  },
+  "-[NSTitlebarAccessoryViewController identifier]": {
+   "occurrences": 6,
+   "apps": [
+    "ghostty"
+   ]
+  },
+  "-[ASInternalScrollView maxMagnification]": {
+   "occurrences": 6,
+   "apps": [
+    "Microsoft Word"
+   ]
+  },
+  "-[CUIFlyoutAnchorCell setAccessibilityLabel:]": {
+   "occurrences": 4,
+   "apps": [
+    "Microsoft Word"
+   ]
+  },
+  "-[ASLayerTexture setAffineTransform:]": {
+   "occurrences": 4,
+   "apps": [
+    "Microsoft Word"
+   ]
+  },
+  "-[NSFileManager componentsToDisplayForPath:]": {
+   "occurrences": 4,
+   "apps": [
+    "Microsoft Word"
+   ]
+  },
+  "-[NSLocale regionCode]": {
+   "occurrences": 4,
+   "apps": [
+    "Microsoft Word"
+   ]
+  },
+  "-[NSCFString stringByAddingPercentEscapesUsingEncoding:]": {
+   "occurrences": 4,
+   "apps": [
+    "Microsoft Word"
+   ]
+  },
+  "-[CUITaskPaneSplitView safeAreaLayoutGuide]": {
+   "occurrences": 4,
+   "apps": [
+    "Microsoft Word"
+   ]
+  },
+  "-[NSButtonCell accessibilitySetOverrideValue:forAttribute:]": {
+   "occurrences": 4,
+   "apps": [
+    "Microsoft Word"
+   ]
+  },
+  "-[NSColor_CGColor colorWithSystemEffect:]": {
+   "occurrences": 4,
+   "apps": [
+    "Microsoft Word"
+   ]
+  },
+  "-[NSToolbarItem setBordered:]": {
+   "occurrences": 4,
+   "apps": [
+    "Microsoft Word"
+   ]
+  }
+ },
+ "selectors_referenced_by_sel_registerName_in_current_AppKitRuntimeFixes_m": [
+  "_adjustSubviewHeights",
+  "_adjustSubviewWidths",
+  "_arrange",
+  "accessibilityActionDescription:",
+  "accessibilityActionNames",
+  "accessibilityAttributeNames",
+  "accessibilityAttributeValue:",
+  "accessibilityFocusedUIElement",
+  "accessibilityHitTest:",
+  "accessibilityIsAttributeSettable:",
+  "accessibilityIsIgnored",
+  "accessibilityPerformAction:",
+  "accessibilitySetOverrideValue:forAttribute:",
+  "accessibilitySetValue:forAttribute:",
+  "actions",
+  "adjustSubviews",
+  "affineTransform",
+  "allowsEdgeAntialiasing",
+  "calendarIdentifier",
+  "colorUsingType:",
+  "colorWithCatalogName:colorName:",
+  "colorWithName:dynamicProvider:",
+  "colorWithSystemEffect:",
+  "componentsToDisplayForPath:",
+  "copyWithZone:",
+  "delegate",
+  "displayNameAtPath:",
+  "drawInRect:withAttributes:",
+  "drawWithRect:options:attributes:context:",
+  "drawsAsynchronously",
+  "homeDirectoryForCurrentUser",
+  "intrinsicContentSize",
+  "isMacCatalystApp",
+  "isZoomed",
+  "isiOSAppOnMac",
+  "labelColor",
+  "languageIdentifier",
+  "localizedStringForCalendarIdentifier:",
+  "localizedStringForCollationIdentifier:",
+  "localizedStringForCountryCode:",
+  "localizedStringForCurrencyCode:",
+  "localizedStringForLanguageCode:",
+  "localizedStringForLocaleIdentifier:",
+  "localizedStringForRegionCode:",
+  "localizedStringForScriptCode:",
+  "localizedStringForVariantCode:",
+  "measurementSystem",
+  "mountedVolumeURLsIncludingResourceValuesForKeys:options:",
+  "preferredLocale",
+  "regionCode",
+  "setActions:",
+  "setAffineTransform:",
+  "setAllowsEdgeAntialiasing:",
+  "setDelegate:",
+  "setDrawsAsynchronously:",
+  "setFrame:",
+  "setFrameSize:",
+  "setTransform:",
+  "setValue:forKeyPath:",
+  "stringByAddingPercentEscapesUsingEncoding:",
+  "stringByReplacingPercentEscapesUsingEncoding:",
+  "stringForType:",
+  "temporaryDirectory",
+  "textBackgroundColor",
+  "transform",
+  "type",
+  "unemphasizedSelectedTextColor",
+  "valueForKeyPath:",
+  "zoomedFrame"
+ ],
+ "note_on_runtime_fixes": "AppKitRuntimeFixes.m (2514 lines at audit time) is being edited by the Word work; this list is a snapshot.",
+ "ghostty_guaranteed_missing_selectors_pre_overlay": [
+  "accessibilitySelectedText",
+  "accessibilityStringForRange:",
+  "addTabbedWindow:ordered:",
+  "centeredItemIdentifiers",
+  "classDescription",
+  "initForAppearance:",
+  "initWithCommandDescription:",
+  "initWithRenderPassDescriptor:",
+  "isOverviewVisible",
+  "isTabBarVisible",
+  "loadDataRepresentationForTypeIdentifier:completionHandler:",
+  "mergeAllWindows:",
+  "moveTabToNewWindow:",
+  "removeWindow:",
+  "selectedWindow",
+  "setAccessibilitySubrole:",
+  "setCenteredItemIdentifiers:",
+  "setSelectedWindow:",
+  "setTruncatesLastVisibleLine:",
+  "setUnitOptions:",
+  "setUsesPredominantAxisScrolling:",
+  "sizeThatFits:",
+  "systemMintColor",
+  "tab",
+  "tabGroup",
+  "tabbedWindows",
+  "toggleTabOverview:",
+  "userTabbingPreference"
+ ],
+ "ghostty_selectors_found_as_strings_in_overlay_companions": "26 of 28 appear in overlay-014 companion dylibs (libOpenMacGhosttyAppKit/Foundation); 'initForAppearance:', 'initWithRenderPassDescriptor:' and exact 'tab' not found as strings (may be implemented differently or still missing)",
+ "appkit_static_missing_symbols_word_before_overlay": {
+  "classes_added_by_libOpenMacSharedAppKit": [
+   "NSMediaLibraryBrowserController",
+   "NSScrubberFlowLayout",
+   "NSTextAttachmentViewProvider",
+   "NSTextLayoutFragment",
+   "NSTextLineFragment",
+   "NSTextParagraph"
+  ],
+  "functions": [
+   "NSDrawNinePartImage"
+  ],
+  "weak": [
+   "NSAccessibilityHeadingRole (added by libOpenMacAppKitStatusItemFix)"
+  ],
+  "swift": "34 Swift AppKit attribute-scope symbols (libOMW_AppKit)"
+ },
+ "foundation": {
+  "runtime_selectors": [
+   "-[NSLocale regionCode]",
+   "-[NSCFString stringByAddingPercentEscapesUsingEncoding:]",
+   "-[NSFileManager componentsToDisplayForPath:]"
+  ],
+  "classes_not_exported_by_puredarwin_libFoundation": [
+   "NSPersonNameComponentsFormatter",
+   "NSExtensionContext"
+  ],
+  "overlay_companions": [
+   "libOMW_Found.dylib (11 Swift exports incl. URL bookmark APIs)",
+   "libOpenMacGhosttyFoundation.dylib (NSMeasurementFormatter + Swift format/measurement symbols)"
+  ]
+ },
+ "quartzcore": {
+  "puredarwin_exports": 312,
+  "puredarwin_objc_classes": 35,
+  "runtime": [
+   "-[ASLayerTexture setAffineTransform:] (Word r14)"
+  ],
+  "notes": "CALayer KVC struct-subfield handling and CALayer affineTransform/actions selectors are patched at runtime by AppKitRuntimeFixes.m. No CoreAnimation.framework; specs/CoreAnimation.json is a re-export of QuartzCore."
+ },
+ "word_r36_layout_defects_not_missing_symbols": [
+  "WDFlipView width nan (nanx529)",
+  "CUIRibbonTabBarView stretched to 1120x10002"
+ ],
+ "selector_scan_caveat": "Static selref-vs-methname diffs (e.g. parallel-word/batch-fixes/true_missing_selectors.json: CocoaUI 444, Word 2286) overcount because they include selectors implemented by the app itself, delegates and private classes; only runtime PD-UNRECOGNIZED entries prove a missing system selector."
+}

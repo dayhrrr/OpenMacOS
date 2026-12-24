@@ -1,0 +1,12 @@
+_OBJC_CLASS_$_WKBackForwardList
+_OBJC_CLASS_$_WKBackForwardListItem
+_OBJC_CLASS_$_WKDownload
+_OBJC_CLASS_$_WKFindConfiguration
+_OBJC_CLASS_$_WKFindResult
+_OBJC_CLASS_$_WKFrameInfo
+_OBJC_CLASS_$_WKHTTPCookieStore
+_OBJC_CLASS_$_WKNavigationAction
+_OBJC_CLASS_$_WKNavigationResponse
+_OBJC_CLASS_$_WKOpenPanelParameters
+_OBJC_CLASS_$_WKScriptMessage
+_OBJC_CLASS_$_WKSecurityOrigin

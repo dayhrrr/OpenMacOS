@@ -1,0 +1,120 @@
+{
+  "companion": "OMWThin_AVKit",
+  "target_framework": "AVKit",
+  "install_name": "/usr/lib/libOMWThin_AVKit.dylib",
+  "language": "objc",
+  "link_frameworks": [
+    "AVKit",
+    "AppKit"
+  ],
+  "notes": "Native AVKit exports only AVPlayerView, which implements player, controlsStyle, videoGravity, showsFullScreenToggleButton, allowsPictureInPicturePlayback. Missing: AVRoutePickerView, AVCaptureView, AVPlayerView picture-in-picture delegate accessors. LIMIT: no video rendering is added.",
+  "classes": [
+    {
+      "name": "AVRoutePickerView",
+      "super": "NSView",
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        },
+        {
+          "name": "routePickerButtonColorForStateNormal",
+          "type": "id"
+        }
+      ]
+    }
+  ],
+  "runtime_additions": [
+    {
+      "class": "AVPlayerView",
+      "methods": [
+        {
+          "sel": "updatesNowPlayingInfoCenter",
+          "ret": "BOOL",
+          "args": [],
+          "default": "YES"
+        },
+        {
+          "sel": "setUpdatesNowPlayingInfoCenter:",
+          "ret": "void",
+          "args": [
+            [
+              "BOOL",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "showsSharingServiceButton",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "setShowsSharingServiceButton:",
+          "ret": "void",
+          "args": [
+            [
+              "BOOL",
+              "v"
+            ]
+          ]
+        },
+        {
+          "sel": "pictureInPictureDelegate",
+          "ret": "id",
+          "args": [],
+          "body": "return objc_getAssociatedObject(self, @selector(pictureInPictureDelegate));"
+        },
+        {
+          "sel": "setPictureInPictureDelegate:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "d"
+            ]
+          ],
+          "body": "objc_setAssociatedObject(self, @selector(pictureInPictureDelegate), d, OBJC_ASSOCIATION_ASSIGN);"
+        },
+        {
+          "sel": "delegate",
+          "ret": "id",
+          "args": [],
+          "body": "return objc_getAssociatedObject(self, @selector(delegate));"
+        },
+        {
+          "sel": "setDelegate:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "d"
+            ]
+          ],
+          "body": "objc_setAssociatedObject(self, @selector(delegate), d, OBJC_ASSOCIATION_ASSIGN);"
+        },
+        {
+          "sel": "videoBounds",
+          "ret": "NSRect",
+          "args": [],
+          "body": "return [(NSView *)self bounds];"
+        },
+        {
+          "sel": "isReadyForDisplay",
+          "ret": "BOOL",
+          "args": []
+        },
+        {
+          "sel": "contentOverlayView",
+          "ret": "id",
+          "args": []
+        },
+        {
+          "sel": "canBeginTrimming",
+          "ret": "BOOL",
+          "args": []
+        }
+      ]
+    }
+  ]
+}

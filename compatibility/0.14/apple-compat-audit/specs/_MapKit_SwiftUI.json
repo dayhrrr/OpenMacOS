@@ -1,0 +1,13 @@
+{
+  "framework": "_MapKit_SwiftUI",
+  "install_name": "/System/Library/Frameworks/_MapKit_SwiftUI.framework/Versions/A/_MapKit_SwiftUI",
+  "language": "c",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. SwiftUI overlay glue for MapKit; MapKit itself is missing (Phase 1 stub specs/MapKit.json). Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised.",
+  "reexport": [
+    "/System/Library/Frameworks/MapKit.framework/Versions/A/MapKit"
+  ],
+  "functions": [],
+  "reexport_link_paths": {
+    "/System/Library/Frameworks/MapKit.framework/Versions/A/MapKit": "../MapKit/MapKit"
+  }
+}

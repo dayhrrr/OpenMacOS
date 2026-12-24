@@ -1,0 +1,3 @@
+_OBJC_CLASS_$_ImageAnalysisOverlayView
+_OBJC_CLASS_$_ImageAnalyzer
+_OBJC_CLASS_$_VNDocumentCameraViewController

@@ -1,0 +1,6 @@
+_MCErrorDomain
+_OBJC_CLASS_$_MCBrowserViewController
+_OBJC_CLASS_$_MCNearbyServiceAdvertiser
+_OBJC_CLASS_$_MCNearbyServiceBrowser
+_OBJC_CLASS_$_MCPeerID
+_OBJC_CLASS_$_MCSession

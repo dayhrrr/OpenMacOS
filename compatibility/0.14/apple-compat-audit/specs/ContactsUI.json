@@ -1,0 +1,89 @@
+{
+  "framework": "ContactsUI",
+  "install_name": "/System/Library/Frameworks/ContactsUI.framework/Versions/A/ContactsUI",
+  "language": "objc",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014 (Contacts.framework itself is present with 4 classes). UI classes are inert NSView/NSViewController subclasses.",
+  "classes": [
+    {
+      "name": "CNContactPicker",
+      "super": "NSObject",
+      "ivars": [
+        [
+          "id",
+          "_delegate"
+        ]
+      ],
+      "methods": [
+        {
+          "sel": "delegate",
+          "ret": "id",
+          "args": [],
+          "body": "return _delegate;"
+        },
+        {
+          "sel": "setDelegate:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "d"
+            ]
+          ],
+          "body": "_delegate = d;"
+        },
+        {
+          "sel": "showRelativeToRect:ofView:preferredEdge:",
+          "ret": "void",
+          "args": [
+            [
+              "NSRect",
+              "r"
+            ],
+            [
+              "id",
+              "v"
+            ],
+            [
+              "NSRectEdge",
+              "e"
+            ]
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "displayedKeys",
+          "type": "NSArray *"
+        }
+      ]
+    },
+    {
+      "name": "CNContactViewController",
+      "super": "NSViewController",
+      "properties": [
+        {
+          "name": "contact",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "CNContactPickerViewController",
+      "super": "NSViewController"
+    },
+    {
+      "name": "CNAvatarView",
+      "super": "NSView",
+      "properties": [
+        {
+          "name": "contact",
+          "type": "id"
+        }
+      ]
+    }
+  ]
+}

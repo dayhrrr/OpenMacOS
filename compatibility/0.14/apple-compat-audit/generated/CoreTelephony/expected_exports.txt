@@ -1,0 +1,5 @@
+_CTRadioAccessTechnologyDidChangeNotification
+_CTServiceRadioAccessTechnologyDidChangeNotification
+_OBJC_CLASS_$_CTCarrier
+_OBJC_CLASS_$_CTCellularData
+_OBJC_CLASS_$_CTTelephonyNetworkInfo

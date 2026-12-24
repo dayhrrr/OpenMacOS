@@ -1,0 +1,7 @@
+_HMErrorDomain
+_OBJC_CLASS_$_HMAccessory
+_OBJC_CLASS_$_HMCharacteristic
+_OBJC_CLASS_$_HMHome
+_OBJC_CLASS_$_HMHomeManager
+_OBJC_CLASS_$_HMRoom
+_OBJC_CLASS_$_HMService

@@ -1,0 +1,103 @@
+{
+  "framework": "SoundAnalysis",
+  "install_name": "/System/Library/Frameworks/SoundAnalysis.framework/Versions/A/SoundAnalysis",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Sound classification; analyzers accept requests but produce no results.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "classes": [
+    {
+      "name": "SNAudioFileAnalyzer",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithURL:error:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSURL *",
+              "u"
+            ],
+            [
+              "NSError **",
+              "e"
+            ]
+          ],
+          "body": "(void)u; (void)e; return [super init];"
+        },
+        {
+          "sel": "addRequest:withObserver:error:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "id",
+              "r"
+            ],
+            [
+              "id",
+              "o"
+            ],
+            [
+              "NSError **",
+              "e"
+            ]
+          ],
+          "body": "(void)r; (void)o; (void)e; return YES;"
+        },
+        {
+          "sel": "analyze",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "cancelAnalysis",
+          "ret": "void",
+          "args": []
+        }
+      ]
+    },
+    {
+      "name": "SNAudioStreamAnalyzer",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "addRequest:withObserver:error:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "id",
+              "r"
+            ],
+            [
+              "id",
+              "o"
+            ],
+            [
+              "NSError **",
+              "e"
+            ]
+          ],
+          "body": "(void)r; (void)o; (void)e; return YES;"
+        },
+        {
+          "sel": "removeAllRequests",
+          "ret": "void",
+          "args": []
+        }
+      ]
+    },
+    {
+      "name": "SNClassifySoundRequest",
+      "super": "NSObject"
+    },
+    {
+      "name": "SNClassificationResult",
+      "super": "NSObject"
+    },
+    {
+      "name": "SNClassification",
+      "super": "NSObject"
+    }
+  ]
+}

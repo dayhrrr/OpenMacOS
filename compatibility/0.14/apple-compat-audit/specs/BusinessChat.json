@@ -1,0 +1,43 @@
+{
+  "framework": "BusinessChat",
+  "install_name": "/System/Library/Frameworks/BusinessChat.framework/Versions/A/BusinessChat",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Deprecated Business Chat button view; renders nothing.",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "constants": [
+    {
+      "name": "BCChatButtonStyleLight",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "light"
+    },
+    {
+      "name": "BCChatButtonStyleDark",
+      "type": "NSString *",
+      "kind": "nsstring",
+      "value": "dark"
+    }
+  ],
+  "classes": [
+    {
+      "name": "BCChatButton",
+      "super": "NSView",
+      "methods": [
+        {
+          "sel": "initWithStyle:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSString *",
+              "st"
+            ]
+          ],
+          "body": "(void)st; return [super initWithFrame:NSZeroRect];"
+        }
+      ]
+    }
+  ]
+}

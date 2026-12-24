@@ -1,0 +1,5 @@
+_OBJC_CLASS_$_VSAccountManager
+_OBJC_CLASS_$_VSAccountMetadata
+_OBJC_CLASS_$_VSSubscription
+_VSAccountManagerAccessDidChangeNotification
+_VSErrorDomain

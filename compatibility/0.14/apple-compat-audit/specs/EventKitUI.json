@@ -1,0 +1,70 @@
+{
+  "framework": "EventKitUI",
+  "install_name": "/System/Library/Frameworks/EventKitUI.framework/Versions/A/EventKitUI",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Calendar/reminder UI controllers; inert view controllers (EventKit stub is specs/EventKit.json).",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "classes": [
+    {
+      "name": "EKEventViewController",
+      "super": "NSViewController",
+      "properties": [
+        {
+          "name": "event",
+          "type": "id"
+        },
+        {
+          "name": "delegate",
+          "type": "id"
+        },
+        {
+          "name": "allowsEditing",
+          "type": "BOOL"
+        },
+        {
+          "name": "allowsCalendarPreview",
+          "type": "BOOL"
+        }
+      ]
+    },
+    {
+      "name": "EKEventEditViewController",
+      "super": "NSViewController",
+      "properties": [
+        {
+          "name": "event",
+          "type": "id"
+        },
+        {
+          "name": "eventStore",
+          "type": "id"
+        },
+        {
+          "name": "editViewDelegate",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "EKCalendarChooser",
+      "super": "NSViewController",
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        },
+        {
+          "name": "showsDoneButton",
+          "type": "BOOL"
+        },
+        {
+          "name": "showsCancelButton",
+          "type": "BOOL"
+        }
+      ]
+    }
+  ]
+}

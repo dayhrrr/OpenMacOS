@@ -1,0 +1,138 @@
+{
+  "framework": "BackgroundTasks",
+  "install_name": "/System/Library/Frameworks/BackgroundTasks.framework/Versions/A/BackgroundTasks",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No background task scheduler daemon; registration returns NO and submissions fail with NSError.",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "constants": [
+    {
+      "name": "BGTaskSchedulerErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "BGTaskScheduler",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "sharedScheduler",
+          "ret": "BGTaskScheduler *",
+          "args": [],
+          "body": "static BGTaskScheduler *s; static dispatch_once_t o; dispatch_once(&o, ^{ s = [[BGTaskScheduler alloc] init]; }); return s;",
+          "cls": true
+        },
+        {
+          "sel": "registerForTaskWithIdentifier:usingQueue:launchHandler:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "NSString *",
+              "i"
+            ],
+            [
+              "id",
+              "q"
+            ],
+            [
+              "id",
+              "h"
+            ]
+          ],
+          "body": "(void)i; (void)q; (void)h; return NO;"
+        },
+        {
+          "sel": "submitTaskRequest:error:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "id",
+              "r"
+            ],
+            [
+              "NSError **",
+              "e"
+            ]
+          ],
+          "body": "(void)r; if (e) { *e = [NSError errorWithDomain:@\"BGTaskSchedulerErrorDomain\" code:1 userInfo:@{}]; } return NO;"
+        },
+        {
+          "sel": "cancelTaskRequestWithIdentifier:",
+          "ret": "void",
+          "args": [
+            [
+              "NSString *",
+              "i"
+            ]
+          ]
+        },
+        {
+          "sel": "cancelAllTaskRequests",
+          "ret": "void",
+          "args": []
+        }
+      ]
+    },
+    {
+      "name": "BGTaskRequest",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "NSString *"
+        }
+      ]
+    },
+    {
+      "name": "BGAppRefreshTaskRequest",
+      "super": "BGTaskRequest"
+    },
+    {
+      "name": "BGProcessingTaskRequest",
+      "super": "BGTaskRequest",
+      "properties": [
+        {
+          "name": "requiresNetworkConnectivity",
+          "type": "BOOL"
+        },
+        {
+          "name": "requiresExternalPower",
+          "type": "BOOL"
+        }
+      ]
+    },
+    {
+      "name": "BGTask",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "setTaskCompletedWithSuccess:",
+          "ret": "void",
+          "args": [
+            [
+              "BOOL",
+              "s"
+            ]
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "NSString *",
+          "readonly": true
+        },
+        {
+          "name": "expirationHandler",
+          "type": "id"
+        }
+      ]
+    }
+  ],
+  "imports": [
+    "<dispatch/dispatch.h>"
+  ]
+}

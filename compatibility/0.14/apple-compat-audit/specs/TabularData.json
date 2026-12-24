@@ -1,0 +1,7 @@
+{
+  "framework": "TabularData",
+  "install_name": "/System/Library/Frameworks/TabularData.framework/Versions/A/TabularData",
+  "language": "c",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Data frame library. Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised.",
+  "functions": []
+}

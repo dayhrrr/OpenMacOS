@@ -110,6 +110,9 @@ compatibility/0.14/
 └── tools/                     Overlay merge, VM staging, overlay verification
 ```
 
+**Clean-room framework audit:** [`apple-compat-audit/`](apple-compat-audit/) holds `FRAMEWORK_MATRIX.md`, the stub generator `gen_framework_stub.py`, specs and generated sources for the 72 frameworks missing from PureDarwin 2026.12, 6 thin-framework companions, `NEXT_WAVE_TARGETS.md` and `OVERLAY_NOTES.md`.
+Rebuild the stub dylibs locally with `./build_all.sh`; `_PhotosUI_SwiftUI` needs a local `PhotosUI` binary to link, and four large generated JSON inventories were left out (see `apple-compat-audit/SKIPPED_LARGE_INVENTORIES.txt`). None of these stubs has been loaded in QEMU yet.
+
 ## 5. Build the providers
 
 ```sh

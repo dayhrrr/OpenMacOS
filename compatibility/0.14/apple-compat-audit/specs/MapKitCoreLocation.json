@@ -1,0 +1,14 @@
+{
+  "framework": "MapKitCoreLocation",
+  "install_name": "/System/Library/Frameworks/MapKitCoreLocation.framework/Versions/A/MapKitCoreLocation",
+  "language": "c",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Glue between MapKit and CoreLocation; re-exports the Phase 1 MapKit stub and native CoreLocation (never shadows them). Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised.",
+  "reexport": [
+    "/System/Library/Frameworks/MapKit.framework/Versions/A/MapKit",
+    "/System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation"
+  ],
+  "functions": [],
+  "reexport_link_paths": {
+    "/System/Library/Frameworks/MapKit.framework/Versions/A/MapKit": "../MapKit/MapKit"
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "framework": "EventKit",
+  "install_name": "/System/Library/Frameworks/EventKit.framework/Versions/A/EventKit",
+  "language": "objc",
+  "link_frameworks": [
+    "Foundation"
+  ],
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. No calendar/reminder database or CalendarAgent equivalent exists; authorization requests report 'denied' and fetches return empty arrays.",
+  "constants": [
+    {
+      "name": "EKEventStoreChangedNotification",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "EKErrorDomain",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "EKEventStore",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "authorizationStatusForEntityType:",
+          "ret": "NSInteger",
+          "args": [
+            [
+              "NSUInteger",
+              "t"
+            ]
+          ],
+          "cls": true,
+          "body": "(void)t;\nreturn 2; /* EKAuthorizationStatusDenied */"
+        },
+        {
+          "sel": "requestAccessToEntityType:completion:",
+          "ret": "void",
+          "args": [
+            [
+              "NSUInteger",
+              "t"
+            ],
+            [
+              "id",
+              "completion"
+            ]
+          ],
+          "body": "(void)t;\nif (completion) { ((void (^)(BOOL, NSError *))completion)(NO, nil); }"
+        },
+        {
+          "sel": "requestFullAccessToEventsWithCompletion:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "completion"
+            ]
+          ],
+          "body": "if (completion) { ((void (^)(BOOL, NSError *))completion)(NO, nil); }"
+        },
+        {
+          "sel": "requestFullAccessToRemindersWithCompletion:",
+          "ret": "void",
+          "args": [
+            [
+              "id",
+              "completion"
+            ]
+          ],
+          "body": "if (completion) { ((void (^)(BOOL, NSError *))completion)(NO, nil); }"
+        },
+        {
+          "sel": "eventsMatchingPredicate:",
+          "ret": "NSArray *",
+          "args": [
+            [
+              "id",
+              "p"
+            ]
+          ],
+          "body": "(void)p;\nreturn [NSArray array];"
+        },
+        {
+          "sel": "calendarsForEntityType:",
+          "ret": "NSArray *",
+          "args": [
+            [
+              "NSUInteger",
+              "t"
+            ]
+          ],
+          "body": "(void)t;\nreturn [NSArray array];"
+        },
+        {
+          "sel": "sources",
+          "ret": "NSArray *",
+          "args": [],
+          "body": "return [NSArray array];"
+        },
+        {
+          "sel": "predicateForEventsWithStartDate:endDate:calendars:",
+          "ret": "id",
+          "args": [
+            [
+              "id",
+              "s"
+            ],
+            [
+              "id",
+              "e"
+            ],
+            [
+              "id",
+              "c"
+            ]
+          ],
+          "body": "(void)s; (void)e; (void)c;\nreturn nil;"
+        },
+        {
+          "sel": "saveEvent:span:error:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "id",
+              "e"
+            ],
+            [
+              "NSInteger",
+              "span"
+            ],
+            [
+              "NSError **",
+              "err"
+            ]
+          ],
+          "default": "NO"
+        },
+        {
+          "sel": "removeEvent:span:error:",
+          "ret": "BOOL",
+          "args": [
+            [
+              "id",
+              "e"
+            ],
+            [
+              "NSInteger",
+              "span"
+            ],
+            [
+              "NSError **",
+              "err"
+            ]
+          ],
+          "default": "NO"
+        }
+      ]
+    },
+    {
+      "name": "EKEvent",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "eventWithEventStore:",
+          "ret": "id",
+          "args": [
+            [
+              "id",
+              "store"
+            ]
+          ],
+          "cls": true,
+          "body": "(void)store;\nreturn [[[self class] alloc] init];"
+        }
+      ],
+      "properties": [
+        {
+          "name": "title",
+          "type": "NSString *"
+        },
+        {
+          "name": "startDate",
+          "type": "NSDate *"
+        },
+        {
+          "name": "endDate",
+          "type": "NSDate *"
+        },
+        {
+          "name": "location",
+          "type": "NSString *"
+        },
+        {
+          "name": "allDay",
+          "type": "BOOL",
+          "getter": "isAllDay"
+        }
+      ]
+    },
+    {
+      "name": "EKReminder",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "title",
+          "type": "NSString *"
+        },
+        {
+          "name": "completed",
+          "type": "BOOL"
+        }
+      ]
+    },
+    {
+      "name": "EKCalendar",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "title",
+          "type": "NSString *"
+        }
+      ]
+    },
+    {
+      "name": "EKSource",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "title",
+          "type": "NSString *"
+        }
+      ]
+    },
+    {
+      "name": "EKAlarm",
+      "super": "NSObject"
+    },
+    {
+      "name": "EKRecurrenceRule",
+      "super": "NSObject"
+    },
+    {
+      "name": "EKParticipant",
+      "super": "NSObject"
+    }
+  ]
+}

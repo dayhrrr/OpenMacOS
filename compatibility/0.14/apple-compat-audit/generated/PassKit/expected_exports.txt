@@ -1,0 +1,8 @@
+_OBJC_CLASS_$_PKAddPassButton
+_OBJC_CLASS_$_PKPass
+_OBJC_CLASS_$_PKPassLibrary
+_OBJC_CLASS_$_PKPaymentAuthorizationViewController
+_OBJC_CLASS_$_PKPaymentButton
+_OBJC_CLASS_$_PKPaymentRequest
+_PKPassKitErrorDomain
+_PKPassLibraryDidChangeNotification

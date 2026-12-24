@@ -1,0 +1,6 @@
+{
+  "framework": "ExecutionPolicy",
+  "install_name": "/System/Library/Frameworks/ExecutionPolicy.framework/Versions/A/ExecutionPolicy",
+  "language": "c",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Private-ish execution policy queries (EP developer tools). No policy database; queries return error/unknown."
+}

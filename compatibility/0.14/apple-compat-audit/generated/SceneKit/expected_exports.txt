@@ -1,0 +1,12 @@
+_OBJC_CLASS_$_SCNBox
+_OBJC_CLASS_$_SCNCamera
+_OBJC_CLASS_$_SCNGeometry
+_OBJC_CLASS_$_SCNLight
+_OBJC_CLASS_$_SCNMaterial
+_OBJC_CLASS_$_SCNNode
+_OBJC_CLASS_$_SCNScene
+_OBJC_CLASS_$_SCNSceneSource
+_OBJC_CLASS_$_SCNSphere
+_OBJC_CLASS_$_SCNView
+_SCNErrorDomain
+_SCNSceneSourceLoadingOptionCreateNormalsIfAbsent

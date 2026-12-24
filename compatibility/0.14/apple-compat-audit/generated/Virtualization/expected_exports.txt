@@ -1,0 +1,6 @@
+_OBJC_CLASS_$_VZBootLoader
+_OBJC_CLASS_$_VZLinuxBootLoader
+_OBJC_CLASS_$_VZVirtualMachine
+_OBJC_CLASS_$_VZVirtualMachineConfiguration
+_OBJC_CLASS_$_VZVirtualMachineView
+_VZErrorDomain

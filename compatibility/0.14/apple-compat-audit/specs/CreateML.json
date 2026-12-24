@@ -1,0 +1,7 @@
+{
+  "framework": "CreateML",
+  "install_name": "/System/Library/Frameworks/CreateML.framework/Versions/A/CreateML",
+  "language": "c",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. On-device model training; no training runtime. Swift-dominant framework: only the library itself can be provided for LC_LOAD_DYLIB/dlopen resolution; no Swift ABI symbols (metadata, witness tables, resilient thunks) are synthesised.",
+  "functions": []
+}

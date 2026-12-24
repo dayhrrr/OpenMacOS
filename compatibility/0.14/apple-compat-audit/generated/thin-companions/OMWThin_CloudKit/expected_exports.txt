@@ -1,0 +1,10 @@
+_CKRecordChangedErrorKey
+_OBJC_CLASS_$_CKDatabaseOperation
+_OBJC_CLASS_$_CKOperation
+_OBJC_CLASS_$_CKQuery
+_OBJC_CLASS_$_CKRecord
+_OBJC_CLASS_$_CKRecordID
+_OBJC_CLASS_$_CKRecordZone
+_OBJC_CLASS_$_CKRecordZoneID
+_OBJC_CLASS_$_CKShare
+_OMWThinCloudKitOfflineOnly

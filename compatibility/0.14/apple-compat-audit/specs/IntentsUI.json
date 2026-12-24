@@ -1,0 +1,50 @@
+{
+  "framework": "IntentsUI",
+  "install_name": "/System/Library/Frameworks/IntentsUI.framework/Versions/A/IntentsUI",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Siri shortcut UI buttons; inert view/controller.",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "classes": [
+    {
+      "name": "INUIAddVoiceShortcutButton",
+      "super": "NSButton",
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        },
+        {
+          "name": "shortcut",
+          "type": "id"
+        },
+        {
+          "name": "style",
+          "type": "NSInteger"
+        }
+      ]
+    },
+    {
+      "name": "INUIAddVoiceShortcutViewController",
+      "super": "NSViewController",
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        }
+      ]
+    },
+    {
+      "name": "INUIEditVoiceShortcutViewController",
+      "super": "NSViewController",
+      "properties": [
+        {
+          "name": "delegate",
+          "type": "id"
+        }
+      ]
+    }
+  ]
+}

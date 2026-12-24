@@ -1,0 +1,107 @@
+{
+  "framework": "InputMethodKit",
+  "install_name": "/System/Library/Frameworks/InputMethodKit.framework/Versions/A/InputMethodKit",
+  "language": "objc",
+  "notes": "Missing from PureDarwin 2026.12 and overlay-014. Input method server/client classes; inert objects (no text input session integration).",
+  "link_frameworks": [
+    "Foundation",
+    "AppKit"
+  ],
+  "constants": [
+    {
+      "name": "IMKCandidatesOpacityAttributeName",
+      "type": "NSString *",
+      "kind": "nsstring"
+    },
+    {
+      "name": "IMKCandidatesSendServerKeyEventFirst",
+      "type": "NSString *",
+      "kind": "nsstring"
+    }
+  ],
+  "classes": [
+    {
+      "name": "IMKServer",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithName:bundleIdentifier:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "NSString *",
+              "n"
+            ],
+            [
+              "NSString *",
+              "b"
+            ]
+          ],
+          "body": "(void)n; (void)b; return [super init];"
+        },
+        {
+          "sel": "bundle",
+          "ret": "NSBundle *",
+          "args": []
+        }
+      ]
+    },
+    {
+      "name": "IMKInputController",
+      "super": "NSObject",
+      "properties": [
+        {
+          "name": "server",
+          "type": "id",
+          "readonly": true
+        },
+        {
+          "name": "client",
+          "type": "id",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "name": "IMKCandidates",
+      "super": "NSObject",
+      "methods": [
+        {
+          "sel": "initWithServer:panelType:",
+          "ret": "instancetype",
+          "args": [
+            [
+              "id",
+              "s"
+            ],
+            [
+              "NSInteger",
+              "t"
+            ]
+          ],
+          "body": "(void)s; (void)t; return [super init];"
+        },
+        {
+          "sel": "show:",
+          "ret": "void",
+          "args": [
+            [
+              "NSInteger",
+              "t"
+            ]
+          ]
+        },
+        {
+          "sel": "hide",
+          "ret": "void",
+          "args": []
+        },
+        {
+          "sel": "isVisible",
+          "ret": "BOOL",
+          "args": []
+        }
+      ]
+    }
+  ]
+}

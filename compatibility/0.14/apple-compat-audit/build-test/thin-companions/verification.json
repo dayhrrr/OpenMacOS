@@ -1,0 +1,185 @@
+[
+ {
+  "companion": "OMWThin_AVFAudio",
+  "target_framework": "AVFAudio",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/usr/lib/libOMWThin_AVFAudio.dylib",
+  "install_name_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio",
+   "/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "links_target_framework": true,
+  "n_exports": 30,
+  "expected_exports": 5,
+  "missing_expected": [],
+  "overlap_with_native_exports": [],
+  "objc_classes_defined": [
+   "AVAudioFile",
+   "AVAudioFormat",
+   "AVAudioPCMBuffer",
+   "AVAudioPlayer"
+  ],
+  "runtime_method_additions_in_spec": 0,
+  "class_addMethod_calls_in_source": 0,
+  "bytes": 26992
+ },
+ {
+  "companion": "OMWThin_AVKit",
+  "target_framework": "AVKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/usr/lib/libOMWThin_AVKit.dylib",
+  "install_name_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/AVKit.framework/Versions/A/AVKit",
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "links_target_framework": true,
+  "n_exports": 4,
+  "expected_exports": 1,
+  "missing_expected": [],
+  "overlap_with_native_exports": [],
+  "objc_classes_defined": [
+   "AVRoutePickerView"
+  ],
+  "runtime_method_additions_in_spec": 12,
+  "class_addMethod_calls_in_source": 12,
+  "bytes": 23232
+ },
+ {
+  "companion": "OMWThin_CloudKit",
+  "target_framework": "CloudKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/usr/lib/libOMWThin_CloudKit.dylib",
+  "install_name_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/CloudKit.framework/Versions/A/CloudKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "links_target_framework": true,
+  "n_exports": 33,
+  "expected_exports": 10,
+  "missing_expected": [],
+  "overlap_with_native_exports": [],
+  "objc_classes_defined": [
+   "CKDatabaseOperation",
+   "CKOperation",
+   "CKQuery",
+   "CKRecord",
+   "CKRecordID",
+   "CKRecordZone",
+   "CKRecordZoneID",
+   "CKShare"
+  ],
+  "runtime_method_additions_in_spec": 7,
+  "class_addMethod_calls_in_source": 7,
+  "bytes": 28424
+ },
+ {
+  "companion": "OMWThin_ColorSync",
+  "target_framework": "ColorSync",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/usr/lib/libOMWThin_ColorSync.dylib",
+  "install_name_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync",
+   "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+   "/usr/lib/libSystem.B.dylib"
+  ],
+  "links_target_framework": true,
+  "n_exports": 19,
+  "expected_exports": 19,
+  "missing_expected": [],
+  "overlap_with_native_exports": [],
+  "objc_classes_defined": [],
+  "runtime_method_additions_in_spec": 0,
+  "class_addMethod_calls_in_source": 0,
+  "bytes": 9504
+ },
+ {
+  "companion": "OMWThin_PDFKit",
+  "target_framework": "PDFKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/usr/lib/libOMWThin_PDFKit.dylib",
+  "install_name_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/PDFKit.framework/Versions/A/PDFKit",
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "links_target_framework": true,
+  "n_exports": 32,
+  "expected_exports": 6,
+  "missing_expected": [],
+  "overlap_with_native_exports": [],
+  "objc_classes_defined": [
+   "PDFAnnotation",
+   "PDFDestination",
+   "PDFOutline",
+   "PDFPage",
+   "PDFSelection",
+   "PDFThumbnailView"
+  ],
+  "runtime_method_additions_in_spec": 37,
+  "class_addMethod_calls_in_source": 37,
+  "bytes": 34896
+ },
+ {
+  "companion": "OMWThin_WebKit",
+  "target_framework": "WebKit",
+  "built": true,
+  "filetype": "DYLIB",
+  "cputype": "X86_64",
+  "install_name": "/usr/lib/libOMWThin_WebKit.dylib",
+  "install_name_ok": true,
+  "deps": [
+   "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit",
+   "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+   "/usr/lib/libSystem.B.dylib",
+   "/usr/lib/libobjc.A.dylib",
+   "/usr/lib/libFoundation.dylib"
+  ],
+  "links_target_framework": true,
+  "n_exports": 62,
+  "expected_exports": 12,
+  "missing_expected": [],
+  "overlap_with_native_exports": [],
+  "objc_classes_defined": [
+   "WKBackForwardList",
+   "WKBackForwardListItem",
+   "WKDownload",
+   "WKFindConfiguration",
+   "WKFindResult",
+   "WKFrameInfo",
+   "WKHTTPCookieStore",
+   "WKNavigationAction",
+   "WKNavigationResponse",
+   "WKOpenPanelParameters",
+   "WKScriptMessage",
+   "WKSecurityOrigin"
+  ],
+  "runtime_method_additions_in_spec": 41,
+  "class_addMethod_calls_in_source": 41,
+  "bytes": 43864
+ }
+]
