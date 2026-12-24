@@ -5,11 +5,14 @@
 #include <SDL.h>
 
 #include <chrono>
+#include <cmath>
+#include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <iostream>
 #include <string>
 #include <thread>
+#include <vector>
 
 namespace {
 
@@ -56,9 +59,11 @@ double nowSeconds() {
 int main(int argc, char **argv) {
     std::string screenshot;
     std::string sceneName = "desktop";
+    std::string recordDir;
     int width = 1440;
     int height = 900;
     bool headless = false;
+    bool demo = false;
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--screenshot") == 0 && i + 1 < argc) {
             screenshot = argv[++i];
@@ -71,8 +76,15 @@ int main(int argc, char **argv) {
             height = std::stoi(argv[++i]);
         } else if (std::strcmp(argv[i], "--headless") == 0) {
             headless = true;
+        } else if (std::strcmp(argv[i], "--demo") == 0) {
+            demo = true;
+            headless = true;
+        } else if (std::strcmp(argv[i], "--record-dir") == 0 && i + 1 < argc) {
+            recordDir = argv[++i];
+            demo = true;
+            headless = true;
         } else if (std::strcmp(argv[i], "--help") == 0) {
-            std::cout << "openmacos-desktop [--screenshot PATH] [--scene login|desktop|about|control|spotlight|lock] [--headless]\n";
+            std::cout << "openmacos-desktop [--screenshot PATH] [--scene login|desktop|about|control|spotlight|notifications|lock] [--headless] [--demo] [--record-dir DIR]\n";
             return 0;
         }
     }
@@ -95,20 +107,141 @@ int main(int argc, char **argv) {
         clock += 1.0 / 60.0;
         shell.update(clock);
     };
+    auto renderFrame = [&] {
+        return uiuiRenderer.render(shell.rootLayer(), width, height, 1.0);
+    };
+    auto writeFrame = [&](const openmacos::Framebuffer &framebuffer, const std::string &path) {
+        if (!openmacos::SoftwareCompositor::writePNG(framebuffer, path)) {
+            std::cerr << "failed to write " << path << "\n";
+            return false;
+        }
+        return true;
+    };
+
+    if (demo) {
+        if (!recordDir.empty()) {
+            std::filesystem::create_directories(recordDir);
+        }
+        int frameIndex = 0;
+        auto capture = [&] {
+            tick();
+            if (recordDir.empty()) {
+                return true;
+            }
+            auto framebuffer = renderFrame();
+            char name[64];
+            std::snprintf(name, sizeof(name), "frame_%04d.png", frameIndex++);
+            return writeFrame(framebuffer, (std::filesystem::path(recordDir) / name).string());
+        };
+        auto hold = [&](int frames) {
+            for (int i = 0; i < frames; ++i) {
+                if (!capture()) {
+                    return false;
+                }
+            }
+            return true;
+        };
+        auto moveTo = [&](double x0, double y0, double x1, double y1, int frames) {
+            for (int i = 1; i <= frames; ++i) {
+                const double t = static_cast<double>(i) / static_cast<double>(frames);
+                shell.pointerMoved(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, clock);
+                if (!capture()) {
+                    return false;
+                }
+            }
+            return true;
+        };
+        auto click = [&](double x, double y) {
+            shell.pointerBegan(x, y, clock);
+            if (!hold(4)) {
+                return false;
+            }
+            shell.pointerEnded(x, y, clock);
+            return hold(6);
+        };
+        auto drag = [&](double x0, double y0, double x1, double y1, int frames) {
+            shell.pointerBegan(x0, y0, clock);
+            if (!hold(3)) {
+                return false;
+            }
+            if (!moveTo(x0, y0, x1, y1, frames)) {
+                return false;
+            }
+            shell.pointerEnded(x1, y1, clock);
+            return hold(8);
+        };
+
+        const double dockY = height - 54;
+        const double dockLeft = (width - (16 * 2 + 10 * 62 + 28 + 52)) / 2.0;
+        if (!hold(12)) {
+            return 1;
+        }
+        if (!moveTo(dockLeft + 40, dockY, dockLeft + 40 + 9 * 62, dockY, 48)) {
+            return 1;
+        }
+        if (!hold(10)) {
+            return 1;
+        }
+        if (!click(width - 240, 12)) {
+            return 1;
+        }
+        if (!hold(28)) {
+            return 1;
+        }
+        const double panelLeft = width - 360;
+        const double brightnessY = 32 + 142 + 42 + 16;
+        const double soundY = 32 + 242 + 42 + 16;
+        const double sliderLeft = panelLeft + 16 + 16;
+        const double sliderRight = sliderLeft + 276;
+        if (!drag(sliderLeft + 276 * 0.64, brightnessY, sliderLeft + 36, brightnessY, 28)) {
+            return 1;
+        }
+        if (!drag(sliderLeft + 36, brightnessY, sliderRight - 28, brightnessY, 32)) {
+            return 1;
+        }
+        if (!drag(sliderLeft + 276 * 0.72, soundY, sliderLeft + 40, soundY, 28)) {
+            return 1;
+        }
+        if (!drag(sliderLeft + 40, soundY, sliderRight - 24, soundY, 32)) {
+            return 1;
+        }
+        if (!click(width - 80, 12)) {
+            return 1;
+        }
+        if (!hold(32)) {
+            return 1;
+        }
+        if (!moveTo(dockLeft + 80, dockY, dockLeft + 280, dockY, 24)) {
+            return 1;
+        }
+        if (!hold(12)) {
+            return 1;
+        }
+        std::cout << "demo brightness=" << shell.brightnessValue()
+                  << " volume=" << shell.volumeValue()
+                  << " control=" << shell.controlCenterVisible()
+                  << " notifications=" << shell.notificationCenterVisible()
+                  << " frames=" << frameIndex << "\n";
+        if (shell.brightnessValue() < 0.7f || shell.volumeValue() < 0.7f || !shell.notificationCenterVisible()) {
+            std::cerr << "demo interaction did not reach the expected slider and notification state\n";
+            return 1;
+        }
+        return 0;
+    }
+
     if (sceneName == "desktop") {
         shell.hover(430, 838);
         for (int i = 0; i < 24; ++i) {
             tick();
         }
     }
-    for (int i = 0; i < 36; ++i) {
+    for (int i = 0; i < 48; ++i) {
         tick();
     }
 
-    auto framebuffer = uiuiRenderer.render(shell.rootLayer(), width, height, 1.0);
+    auto framebuffer = renderFrame();
     if (!screenshot.empty()) {
-        if (!openmacos::SoftwareCompositor::writePNG(framebuffer, screenshot)) {
-            std::cerr << "failed to write " << screenshot << "\n";
+        if (!writeFrame(framebuffer, screenshot)) {
             return 1;
         }
         std::cout << "wrote " << screenshot << "\n";
@@ -139,7 +272,6 @@ int main(int argc, char **argv) {
     SDL_Texture *texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, width, height);
 
     bool running = true;
-    bool mouseDown = false;
     while (running) {
         SDL_Event event;
         while (SDL_PollEvent(&event)) {
@@ -148,23 +280,17 @@ int main(int argc, char **argv) {
             } else if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_ESCAPE) {
                 running = false;
             } else if (event.type == SDL_MOUSEMOTION) {
-                uiui::HoverFrame hover;
-                hover.location = {static_cast<double>(event.motion.x), static_cast<double>(event.motion.y)};
-                hover.timestamp = nowSeconds();
-                shell.windowScene()->dispatchHover(hover);
-                shell.hover(hover.location.x, hover.location.y);
+                const double x = static_cast<double>(event.motion.x);
+                const double y = static_cast<double>(event.motion.y);
+                shell.pointerMoved(x, y, nowSeconds());
             } else if (event.type == SDL_MOUSEBUTTONDOWN || event.type == SDL_MOUSEBUTTONUP) {
-                mouseDown = event.type == SDL_MOUSEBUTTONDOWN;
-                uiui::TouchesFrame frame;
-                frame.timestamp = nowSeconds();
-                uiui::TouchContact contact;
-                contact.identifier = 1;
-                contact.location = {static_cast<double>(event.button.x), static_cast<double>(event.button.y)};
-                contact.phase = mouseDown ? uiui::PointerPhase::Began : uiui::PointerPhase::Ended;
-                contact.kind = uiui::PointerKind::IndirectPointer;
-                frame.contacts.push_back(contact);
-                frame.buttonMask = mouseDown ? uiui::EventButtonMask::Primary : uiui::EventButtonMask::None;
-                shell.windowScene()->sendEvent(frame);
+                const double x = static_cast<double>(event.button.x);
+                const double y = static_cast<double>(event.button.y);
+                if (event.type == SDL_MOUSEBUTTONDOWN) {
+                    shell.pointerBegan(x, y, nowSeconds());
+                } else {
+                    shell.pointerEnded(x, y, nowSeconds());
+                }
             }
         }
         shell.update(nowSeconds());

@@ -9,7 +9,8 @@ The shell is built with [UiUi](https://github.com/ktiays/UiUi) (MIT), a UIKit-st
 - Official OpenMacOS Liquid Glass logo assets: PNG sizes 16–512 plus 1024, SVG, iconset, and `.icns`
 - Logo placement on the menu bar, Dock, About panel, login screen, and lock screen
 - Original OpenMacOS desktop layout from the GitHub VM screenshots: salmon wallpaper, light menu bar, classic Finder window, and original-style Dock icons, with Liquid Glass added to the chrome
-- Dock with LiquidLens, Control Center, Notification Center, Spotlight, About, login, and lock scenes
+- Dock with LiquidLens magnification, Control Center Display and Sound sliders, Notification Center, Spotlight, About, login, and lock scenes
+- Spring pop-out for Control Center and Notification Center, and pointer dragging for the glass sliders
 - Linux host that renders the UiUi scene with IPR's WebGPU backend, plus an SDL2 window when a display is available
 - CMake FetchContent of pinned UiUi and IPR commits, with MIT attribution
 
@@ -35,6 +36,7 @@ cmake -S desktop-ui -B desktop-ui/.build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_
 cmake --build desktop-ui/.build -j
 ctest --test-dir desktop-ui/.build --output-on-failure
 desktop-ui/.build/openmacos-desktop --headless --scene desktop --screenshot /tmp/openmacos-desktop.png
+desktop-ui/.build/openmacos-desktop --demo --record-dir /tmp/openmacos-demo
 ```
 
 Interactive preview, when a display is available:
