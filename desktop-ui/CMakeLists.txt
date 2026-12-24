@@ -50,6 +50,25 @@ set(UIUI_BUILD_APPKIT OFF CACHE BOOL "" FORCE)
 set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
 set(TYPESET_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 
+# UiUi draws through IPR. On Linux the UiUi renderer is IPR's WebGPU backend (Dawn).
+set(OPENMACOS_DAWN_ROOT "${ipr_SOURCE_DIR}/External/Dawn")
+if(NOT EXISTS "${OPENMACOS_DAWN_ROOT}/lib/cmake/Dawn/DawnConfig.cmake"
+   AND NOT EXISTS "${OPENMACOS_DAWN_ROOT}/lib64/cmake/Dawn/DawnConfig.cmake")
+    execute_process(
+        COMMAND "${Python3_EXECUTABLE}" "${ipr_SOURCE_DIR}/Scripts/fetch-dawn.py" "${OPENMACOS_DAWN_ROOT}"
+        RESULT_VARIABLE OPENMACOS_DAWN_FETCH_RESULT
+    )
+    if(NOT OPENMACOS_DAWN_FETCH_RESULT EQUAL 0)
+        message(FATAL_ERROR "Failed to fetch the Dawn WebGPU package for the UiUi renderer")
+    endif()
+endif()
+if(EXISTS "${OPENMACOS_DAWN_ROOT}/lib64/cmake/Dawn/DawnConfig.cmake")
+    set(Dawn_DIR "${OPENMACOS_DAWN_ROOT}/lib64/cmake/Dawn" CACHE PATH "Dawn package" FORCE)
+else()
+    set(Dawn_DIR "${OPENMACOS_DAWN_ROOT}/lib/cmake/Dawn" CACHE PATH "Dawn package" FORCE)
+endif()
+set(IPR_WEBGPU ON CACHE BOOL "Build IPR's WebGPU backend for the UiUi renderer" FORCE)
+
 add_subdirectory("${ipr_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/ipr" EXCLUDE_FROM_ALL)
 add_subdirectory("${uiui_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/uiui" EXCLUDE_FROM_ALL)
 
@@ -59,6 +78,7 @@ find_package(SDL2 REQUIRED)
 add_executable(openmacos-desktop
     host/main.cpp
     host/SoftwareCompositor.cpp
+    host/UiUiRenderer.cpp
     shell/DesktopShell.cpp
 )
 target_include_directories(openmacos-desktop PRIVATE
@@ -68,18 +88,19 @@ target_include_directories(openmacos-desktop PRIVATE
 target_compile_definitions(openmacos-desktop PRIVATE
     OPENMACOS_ASSET_DIR="${CMAKE_CURRENT_SOURCE_DIR}/assets"
 )
-target_link_libraries(openmacos-desktop PRIVATE UiUi::UiUi PNG::PNG ${SDL2_LIBRARIES})
+target_link_libraries(openmacos-desktop PRIVATE UiUi::UiUi IPRWebGPU PNG::PNG ${SDL2_LIBRARIES})
 
 add_executable(openmacos-desktop-tests
     tests/DesktopShellTests.cpp
     host/SoftwareCompositor.cpp
+    host/UiUiRenderer.cpp
     shell/DesktopShell.cpp
 )
 target_include_directories(openmacos-desktop-tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 target_compile_definitions(openmacos-desktop-tests PRIVATE
     OPENMACOS_ASSET_DIR="${CMAKE_CURRENT_SOURCE_DIR}/assets"
 )
-target_link_libraries(openmacos-desktop-tests PRIVATE UiUi::UiUi PNG::PNG)
+target_link_libraries(openmacos-desktop-tests PRIVATE UiUi::UiUi IPRWebGPU PNG::PNG)
 
 enable_testing()
 add_test(NAME OpenMacOSDesktopShellTests COMMAND openmacos-desktop-tests)
