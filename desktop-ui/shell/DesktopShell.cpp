@@ -259,6 +259,9 @@ void DesktopShell::build() {
     dockTrash_ = makeIcon("trash");
     dock_->contentView()->addSubview(dockTrash_);
     dockLens_ = std::make_shared<uiui::LiquidLensView>(uiui::LiquidLensStyle::Large);
+    // Dock hover uses the glass glow and icon magnification. The lifted lens stays
+    // hidden because its portal glass currently rasterizes as a rectangle.
+    dockLens_->setHidden(true);
     dock_->contentView()->addSubview(dockLens_);
 
     aboutPanel_ = makeGlass(18);
