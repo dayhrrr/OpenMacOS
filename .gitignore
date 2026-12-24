@@ -5,6 +5,8 @@ compatibility/0.14/providers/*/work/
 compatibility/0.14/providers/word/swift-real/modules/
 compatibility/0.14/providers/word/swift-real/toolchain/
 compatibility/0.14/**/__pycache__/
+compatibility/0.14/framework-compat/build/
+openmacos-work/
 
 # MT7902 shim headers populated locally from a PureDarwin checkout
 # (see compatibility/0.14/hardware/mt7902/src-build/shim-include/README.md)

@@ -1,0 +1,26 @@
+omw-cocoa-smoke rc=0
+2026-12-24 07:44:51.451 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 1
+2026-12-24 07:45:11.080 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 4
+2026-12-24 07:45:21.120 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 61
+2026-12-24 07:45:31.260 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 120
+2026-12-24 07:45:41.409 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 179
+2026-12-24 07:45:51.486 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 238
+2026-12-24 07:46:01.596 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 297
+2026-12-24 07:46:11.706 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 355
+2026-12-24 07:46:21.858 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 414
+omw-cocoa-smoke rc=0
+2026-12-24 07:47:19.040 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 1
+2026-12-24 07:47:38.857 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 4
+2026-12-24 07:47:48.887 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 59
+2026-12-24 07:47:59.043 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 118
+2026-12-24 07:48:09.185 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 177
+2026-12-24 07:48:19.323 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 236
+2026-12-24 07:48:29.453 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 295
+2026-12-24 07:48:39.637 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 353
+2026-12-24 07:48:49.792 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 412
+2026-12-24 07:48:59.967 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 471
+2026-12-24 07:49:10.070 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 530
+2026-12-24 07:49:20.175 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 589
+2026-12-24 07:49:30.273 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 648
+2026-12-24 07:49:40.353 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 707
+2026-12-24 07:49:50.401 omw-cocoa-smoke[5] NSApplication: omw-cocoa-smoke retrying the menu bar server, attempt 765

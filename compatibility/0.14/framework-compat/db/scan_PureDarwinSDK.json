@@ -1,0 +1,821 @@
+{
+  "app": "PureDarwinSDK",
+  "binaries": 3,
+  "top_undefined": [
+    {
+      "symbol": "_CFAbsoluteTimeGetCurrent",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAllocatorAllocate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAllocatorDeallocate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayAppendArray",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayAppendValue",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayContainsValue",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayCreate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayCreateCopy",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayCreateMutable",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayCreateMutableCopy",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayGetCount",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayGetFirstIndexOfValue",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayGetTypeID",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayGetValueAtIndex",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayGetValues",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayInsertValueAtIndex",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayRemoveAllValues",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayRemoveValueAtIndex",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArrayReplaceValues",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArraySetValueAtIndex",
+      "count": 2
+    },
+    {
+      "symbol": "_CFArraySortValues",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringBeginEditing",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringCreate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringCreateCopy",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringCreateMutable",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringCreateMutableCopy",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringEndEditing",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringGetAttributeAndLongestEffectiveRange",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringGetAttributes",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringGetAttributesAndLongestEffectiveRange",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringGetLength",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringGetMutableString",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringGetString",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringGetTypeID",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringRemoveAttribute",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringReplaceAttributedString",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringReplaceString",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringSetAttribute",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAttributedStringSetAttributes",
+      "count": 2
+    },
+    {
+      "symbol": "_CFAutorelease",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBooleanGetTypeID",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBooleanGetValue",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyBuiltInPlugInsURL",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyBundleLocalizations",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyBundleURL",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyExecutableArchitectures",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyExecutableURL",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyLocalizationsForPreferences",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyLocalizedString",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyPreferredLocalizationsFromArray",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyPrivateFrameworksURL",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyResourceURL",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyResourceURLForLocalization",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyResourceURLsOfType",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopyResourcesDirectoryURL",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopySharedFrameworksURL",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCopySharedSupportURL",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleCreate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleGetAllBundles",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleGetBundleWithIdentifier",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleGetIdentifier",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleGetInfoDictionary",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleGetLocalInfoDictionary",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleGetMainBundle",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleGetValueForInfoDictionaryKey",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleIsExecutableLoaded",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleLoadExecutable",
+      "count": 2
+    },
+    {
+      "symbol": "_CFBundleLoadExecutableAndReturnError",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarAddComponents",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarCopyCurrent",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarCopyGregorianStartDate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarCopyLocale",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarCopyTimeZone",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarCreateDateComponentsFromDate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarCreateDateFromComponents",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarCreateWithIdentifier",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarGetComponentDifference",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarGetComponentFromDate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarGetFirstWeekday",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarGetIdentifier",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarGetMaximumRangeOfUnit",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarGetMinimumDaysInFirstWeek",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarGetMinimumRangeOfUnit",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarGetOrdinalityOfUnit",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarGetRangeOfUnit",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarGetTimeRangeOfUnit",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarGetTypeID",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarSetFirstWeekday",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarSetGregorianStartDate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarSetLocale",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarSetMinimumDaysInFirstWeek",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCalendarSetTimeZone",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetAddCharactersInRange",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetAddCharactersInString",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetCreateCopy",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetCreateInvertedSet",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetCreateMutable",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetCreateMutableCopy",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetCreateWithCharactersInRange",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetCreateWithCharactersInString",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetGetPredefined",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetGetTypeID",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetIntersect",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetInvert",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetIsCharacterMember",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetIsLongCharacterMember",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetRemoveCharactersInRange",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetRemoveCharactersInString",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCharacterSetUnion",
+      "count": 2
+    },
+    {
+      "symbol": "_CFCopyDescription",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDataAppendBytes",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDataCreate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDataCreateCopy",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDataCreateMutable",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDataCreateWithBytesNoCopy",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDataGetBytePtr",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDataGetBytes",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDataGetLength",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDataGetMutableBytePtr",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDataGetTypeID",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDataReplaceBytes",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDataSetLength",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsCopyCalendar",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsCopyTimeZone",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsCreate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsCreateCopy",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsGetTypeID",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsGetValue",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsIsLeapMonth",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsIsLeapMonthSet",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsIsValidDate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsIsValidDateInCalendar",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsSetCalendar",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsSetTimeZone",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateComponentsSetValue",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateCreate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateFormatterCopyProperty",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateFormatterCreate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateFormatterCreateDateFormatFromTemplate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateFormatterCreateStringWithAbsoluteTime",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateFormatterGetAbsoluteTimeFromString",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateFormatterGetFormat",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateFormatterSetFormat",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateFormatterSetProperty",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateGetAbsoluteTime",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDateGetTypeID",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDictionaryApplyFunction",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDictionaryCreate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDictionaryCreateCopy",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDictionaryCreateMutable",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDictionaryCreateMutableCopy",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDictionaryGetCount",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDictionaryGetKeysAndValues",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDictionaryGetTypeID",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDictionaryGetValue",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDictionaryRemoveAllValues",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDictionaryRemoveValue",
+      "count": 2
+    },
+    {
+      "symbol": "_CFDictionarySetValue",
+      "count": 2
+    },
+    {
+      "symbol": "_CFEqual",
+      "count": 2
+    },
+    {
+      "symbol": "_CFErrorCopyUserInfo",
+      "count": 2
+    },
+    {
+      "symbol": "_CFErrorGetCode",
+      "count": 2
+    },
+    {
+      "symbol": "_CFErrorGetDomain",
+      "count": 2
+    },
+    {
+      "symbol": "_CFErrorGetTypeID",
+      "count": 2
+    },
+    {
+      "symbol": "_CFFileDescriptorCreate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFFileDescriptorCreateRunLoopSource",
+      "count": 2
+    },
+    {
+      "symbol": "_CFFileDescriptorDisableCallBacks",
+      "count": 2
+    },
+    {
+      "symbol": "_CFFileDescriptorEnableCallBacks",
+      "count": 2
+    },
+    {
+      "symbol": "_CFFileDescriptorGetNativeDescriptor",
+      "count": 2
+    },
+    {
+      "symbol": "_CFFileDescriptorInvalidate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFGetAllocator",
+      "count": 2
+    },
+    {
+      "symbol": "_CFGetRetainCount",
+      "count": 2
+    },
+    {
+      "symbol": "_CFGetTypeID",
+      "count": 2
+    },
+    {
+      "symbol": "_CFHash",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCopyAvailableLocaleIdentifiers",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCopyCommonISOCurrencyCodes",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCopyCurrent",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCopyDisplayNameForPropertyValue",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCopyISOCountryCodes",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCopyISOCurrencyCodes",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCopyISOLanguageCodes",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCopyPreferredLanguages",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCreate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCreateCanonicalLanguageIdentifierFromString",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCreateCanonicalLocaleIdentifierFromString",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCreateComponentsFromLocaleIdentifier",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleCreateLocaleIdentifierFromComponents",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleGetIdentifier",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleGetLanguageCharacterDirection",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleGetLanguageLineDirection",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleGetSystem",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleGetTypeID",
+      "count": 2
+    },
+    {
+      "symbol": "_CFLocaleGetValue",
+      "count": 2
+    },
+    {
+      "symbol": "_CFMachPortCreateRunLoopSource",
+      "count": 2
+    },
+    {
+      "symbol": "_CFMachPortCreateWithPort",
+      "count": 2
+    },
+    {
+      "symbol": "_CFMachPortInvalidate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFMessagePortCreateLocal",
+      "count": 2
+    },
+    {
+      "symbol": "_CFMessagePortCreateRemote",
+      "count": 2
+    },
+    {
+      "symbol": "_CFMessagePortCreateRunLoopSource",
+      "count": 2
+    },
+    {
+      "symbol": "_CFMessagePortInvalidate",
+      "count": 2
+    },
+    {
+      "symbol": "_CFMessagePortIsValid",
+      "count": 2
+    }
+  ],
+  "dylibs": [
+    [
+      "/usr/lib/libSystem.B.dylib",
+      3
+    ],
+    [
+      "/usr/lib/libobjc.A.dylib",
+      2
+    ],
+    [
+      "/usr/lib/libCoreFoundation.dylib",
+      2
+    ]
+  ],
+  "swift_modules": []
+}

@@ -34,7 +34,7 @@
           "latitude"
         ]
       ],
-      "body": "(void)latitude;\nreturn 1.0;"
+      "body": "double m = __builtin_cos(latitude * 3.14159265358979323846 / 180.0);\nif (m < 0.01) m = 0.01;\nreturn 268435456.0 / (40075016.685578488 * m);"
     },
     {
       "name": "MKMetersPerMapPointAtLatitude",
@@ -45,7 +45,7 @@
           "latitude"
         ]
       ],
-      "body": "(void)latitude;\nreturn 1.0;"
+      "body": "double m = __builtin_cos(latitude * 3.14159265358979323846 / 180.0);\nif (m < 0.01) m = 0.01;\nreturn (40075016.685578488 * m) / 268435456.0;"
     }
   ],
   "classes": [

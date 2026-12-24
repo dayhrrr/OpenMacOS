@@ -246,11 +246,13 @@ NSString * const MKMapViewDefaultAnnotationViewReuseIdentifier = @"MKMapViewDefa
 NSString * const MKMapViewDefaultClusterAnnotationViewReuseIdentifier = @"MKMapViewDefaultClusterAnnotationViewReuseIdentifier";
 
 double MKMapPointsPerMeterAtLatitude(double latitude) {
-    (void)latitude;
-    return 1.0;
+    double m = __builtin_cos(latitude * 3.14159265358979323846 / 180.0);
+    if (m < 0.01) m = 0.01;
+    return 268435456.0 / (40075016.685578488 * m);
 }
 double MKMetersPerMapPointAtLatitude(double latitude) {
-    (void)latitude;
-    return 1.0;
+    double m = __builtin_cos(latitude * 3.14159265358979323846 / 180.0);
+    if (m < 0.01) m = 0.01;
+    return (40075016.685578488 * m) / 268435456.0;
 }
 

@@ -1,0 +1,136 @@
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+WindowServer: timed out waiting for the Wayland display
+2026-12-24 07:40:15.639 omw-guest-check[5] Failed to connect to the Wayland compositor
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+WindowServer: timed out waiting for the Wayland display
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+WindowServer: timed out waiting for the Wayland display
+omw-guest-check start
+PASS /usr/lib/libsqlite3.dylib
+PASS sqlite3_open memory
+PASS sqlite3_exec
+PASS /usr/lib/libxml2.2.dylib
+PASS xmlReadMemory
+PASS xmlDocGetRootElement
+PASS EventKit load
+PASS EKEventStore class
+PASS EKEventStore new
+PASS EKEventStore calendars
+PASS AppKit load
+PASS NSApplication class
+PASS NSWindow class
+PASS AppKit launch companion
+cocoa smoke rc=1
+FAIL cocoa window smoke
+omw-guest-check done fail=1
+omw-guest-check start
+PASS /usr/lib/libsqlite3.dylib
+PASS sqlite3_open memory
+PASS sqlite3_exec
+PASS /usr/lib/libxml2.2.dylib
+PASS xmlReadMemory
+PASS xmlDocGetRootElement
+PASS EventKit load
+PASS EKEventStore class
+PASS EKEventStore new
+PASS EKEventStore calendars
+PASS AppKit load
+PASS NSApplication class
+PASS NSWindow class
+PASS AppKit launch companion
+cocoa smoke rc=0
+PASS cocoa window smoke
+omw-guest-check done fail=0
+omw-guest-check start
+PASS /usr/lib/libsqlite3.dylib
+PASS sqlite3_open memory
+PASS sqlite3_exec
+PASS /usr/lib/libxml2.2.dylib
+PASS xmlReadMemory
+PASS xmlDocGetRootElement
+PASS EventKit load
+PASS EKEventStore class
+PASS EKEventStore new
+PASS EKEventStore calendars
+PASS AppKit load
+PASS NSApplication class
+PASS NSWindow class
+PASS AppKit launch companion
+cocoa smoke rc=0
+PASS cocoa window smoke
+omw-guest-check done fail=0
+omw-guest-check start
+PASS /usr/lib/libsqlite3.dylib
+PASS sqlite3_open memory
+PASS sqlite3_exec
+PASS /usr/lib/libxml2.2.dylib
+PASS xmlReadMemory
+PASS xmlDocGetRootElement
+PASS EventKit load
+PASS EKEventStore class
+PASS EKEventStore new
+PASS EKEventStore calendars
+PASS AppKit load
+PASS NSApplication class
+PASS NSWindow class
+PASS AppKit launch companion
+cocoa smoke rc=0
+PASS cocoa window smoke
+omw-guest-check done fail=0
