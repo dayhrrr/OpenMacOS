@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>English</string>
+    <key>CFBundleExecutable</key>
+    <string>PDMT7902</string>
+    <key>CFBundleGetInfoString</key>
+    <string>0.1.0, OpenMacOS / PureDarwin MediaTek MT7902 Wi-Fi 6E Driver</string>
+    <key>CFBundleIdentifier</key>
+    <string>org.openmacos.driver.PDMT7902</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>PDMT7902</string>
+    <key>CFBundlePackageType</key>
+    <string>KEXT</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleSignature</key>
+    <string>????</string>
+    <key>CFBundleVersion</key>
+    <string>0.1.0</string>
+    <key>IOKitPersonalities</key>
+    <dict>
+        <key>MediaTekMT7902</key>
+        <dict>
+            <key>CFBundleIdentifier</key>
+            <string>org.openmacos.driver.PDMT7902</string>
+            <key>IOClass</key>
+            <string>PDMT7902Controller</string>
+            <key>IOProviderClass</key>
+            <string>IOPCIDevice</string>
+            <key>IOPCIMatch</key>
+            <string>0x790214c3</string>
+            <key>IOPCIClassMatch</key>
+            <string>0x02800000&amp;0xffff0000</string>
+            <key>IOProbeScore</key>
+            <integer>6000</integer>
+            <key>MT7902FirmwareDirectory</key>
+            <string>/Library/Firmware/mediatek</string>
+            <key>MT7902RomPatch</key>
+            <string>WIFI_MT7902_patch_mcu_1_1_hdr.bin</string>
+            <key>MT7902RamFirmware</key>
+            <string>WIFI_RAM_CODE_MT7902_1.bin</string>
+        </dict>
+    </dict>
+    <key>OSBundleLibraries</key>
+    <dict>
+        <key>com.apple.iokit.IONetworkingFamily</key>
+        <string>3.4</string>
+        <key>com.apple.iokit.IOPCIFamily</key>
+        <string>2.9</string>
+        <key>com.apple.kpi.bsd</key>
+        <string>25.0</string>
+        <key>com.apple.kpi.iokit</key>
+        <string>25.0</string>
+        <key>com.apple.kpi.libkern</key>
+        <string>25.0</string>
+        <key>com.apple.kpi.mach</key>
+        <string>25.0</string>
+    </dict>
+</dict>
+</plist>

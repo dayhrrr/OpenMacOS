@@ -1171,3 +1171,998 @@ static void om_install_filemanager_compat(void) {
     class_addMethod(cls, sel_registerName("homeDirectoryForCurrentUser"), (IMP)om_fm_homeDirectoryForCurrentUser, "@@:");
     class_addMethod(cls, sel_registerName("temporaryDirectory"), (IMP)om_fm_temporaryDirectory, "@@:");
 }
+
+/* ── NSString legacy macOS percent-escape compat (Word MRU mso99 PlaceItemParser) ── */
+static NSString *om_str_addingPercentEscapes(id self, SEL _cmd, NSUInteger encoding) {
+    (void)_cmd; (void)encoding;
+    NSString *s = (NSString *)self;
+    if (!s) return nil;
+    if ([s respondsToSelector:@selector(stringByAddingPercentEncodingWithAllowedCharacters:)]) {
+        NSCharacterSet *allowed = [NSCharacterSet URLFragmentAllowedCharacterSet];
+        NSString *res = ((NSString *(*)(id, SEL, id))objc_msgSend)(
+            s, @selector(stringByAddingPercentEncodingWithAllowedCharacters:), allowed);
+        if (res) return res;
+    }
+    const char *utf8 = [s UTF8String];
+    if (!utf8) return s;
+    NSMutableString *out = [NSMutableString stringWithCapacity:strlen(utf8) * 3];
+    static const char hex[] = "0123456789ABCDEF";
+    for (const unsigned char *p = (const unsigned char *)utf8; *p; p++) {
+        unsigned char c = *p;
+        if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') ||
+            c == '-' || c == '_' || c == '.' || c == '~' || c == '/' || c == ':') {
+            [out appendFormat:@"%c", (char)c];
+        } else {
+            [out appendFormat:@"%%%c%c", hex[c >> 4], hex[c & 0xF]];
+        }
+    }
+    return out;
+}
+static NSString *om_str_replacingPercentEscapes(id self, SEL _cmd, NSUInteger encoding) {
+    (void)_cmd; (void)encoding;
+    NSString *s = (NSString *)self;
+    if (!s) return nil;
+    if ([s respondsToSelector:@selector(stringByRemovingPercentEncoding)]) {
+        NSString *res = ((NSString *(*)(id, SEL))objc_msgSend)(s, @selector(stringByRemovingPercentEncoding));
+        if (res) return res;
+    }
+    return s;
+}
+__attribute__((constructor))
+static void om_install_string_percent_compat(void) {
+    Class cls = objc_getClass("NSString");
+    if (!cls) return;
+    class_addMethod(cls, sel_registerName("stringByAddingPercentEscapesUsingEncoding:"), (IMP)om_str_addingPercentEscapes, "@@:Q");
+    class_addMethod(cls, sel_registerName("stringByReplacingPercentEscapesUsingEncoding:"), (IMP)om_str_replacingPercentEscapes, "@@:Q");
+}
+
+/* ── NSBitmapImageRep copyWithZone: deep-copy fix (PureDarwin AppKit inherits shallow NSCopyObject -> double-free in dealloc) ── */
+static id om_bitmaprep_copyWithZone(id self, SEL _cmd, NSZone *zone) {
+    struct objc_super sup = { self, class_getSuperclass(object_getClass(self)) };
+    id copy = ((id (*)(struct objc_super *, SEL, NSZone *))objc_msgSendSuper)(&sup, _cmd, zone);
+    if (!copy || copy == self) return copy;
+
+    Class bmCls = objc_getClass("NSBitmapImageRep");
+    Ivar ivPlanes = class_getInstanceVariable(bmCls, "_bitmapPlanes");
+    Ivar ivFree = class_getInstanceVariable(bmCls, "_freeWhenDone");
+    Ivar ivCGImg = class_getInstanceVariable(bmCls, "_cgImage");
+
+    if (ivCGImg) {
+        CGImageRef *cgPtr = (CGImageRef *)((uint8_t *)copy + ivar_getOffset(ivCGImg));
+        if (*cgPtr) {
+            CGImageRetain(*cgPtr);
+        }
+    }
+    if (ivPlanes) {
+        unsigned char ***planesField = (unsigned char ***)((uint8_t *)copy + ivar_getOffset(ivPlanes));
+        unsigned char **origPlanes = *planesField;
+        if (origPlanes) {
+            NSInteger numPlanes = 1;
+            if ([self respondsToSelector:@selector(numberOfPlanes)]) {
+                numPlanes = ((NSInteger (*)(id, SEL))objc_msgSend)(self, @selector(numberOfPlanes));
+                if (numPlanes < 1) numPlanes = 1;
+            }
+            BOOL freeWhenDone = NO;
+            if (ivFree) {
+                freeWhenDone = *(BOOL *)((uint8_t *)copy + ivar_getOffset(ivFree));
+            }
+            NSInteger bytesPerPlane = 0;
+            if (freeWhenDone && [self respondsToSelector:@selector(bytesPerPlane)]) {
+                bytesPerPlane = ((NSInteger (*)(id, SEL))objc_msgSend)(self, @selector(bytesPerPlane));
+            }
+            unsigned char **newPlanes = (unsigned char **)calloc((size_t)numPlanes, sizeof(unsigned char *));
+            if (newPlanes) {
+                for (NSInteger i = 0; i < numPlanes; i++) {
+                    if (origPlanes[i]) {
+                        if (freeWhenDone && bytesPerPlane > 0) {
+                            unsigned char *buf = (unsigned char *)malloc((size_t)bytesPerPlane);
+                            if (buf) {
+                                memcpy(buf, origPlanes[i], (size_t)bytesPerPlane);
+                            }
+                            newPlanes[i] = buf;
+                        } else {
+                            newPlanes[i] = origPlanes[i];
+                        }
+                    }
+                }
+            }
+            *planesField = newPlanes;
+            if (freeWhenDone && bytesPerPlane <= 0 && ivFree) {
+                /* Couldn't determine plane size to deep-copy; don't double-free caller's planes */
+                *(BOOL *)((uint8_t *)copy + ivar_getOffset(ivFree)) = NO;
+            }
+        }
+    }
+    return copy;
+}
+__attribute__((constructor))
+static void om_install_bitmaprep_copy_fix(void) {
+    Class cls = objc_getClass("NSBitmapImageRep");
+    if (!cls) return;
+    /* Add directly on NSBitmapImageRep (only if not already overridden on NSBitmapImageRep itself) */
+    class_addMethod(cls, sel_registerName("copyWithZone:"), (IMP)om_bitmaprep_copyWithZone, "@@:^{_NSZone=}");
+}
+
+/* ── NSStackView & NSSplitView AutoLayout collapse fix (Word 16.106 WDWindow / CocoaUI) ──
+ * PureDarwin's -[NSStackView _wantedSize:] caches initial {0,0} frames in _naturalSizes for
+ * AutoLayout subviews and centers them at x=W/2 with 0x0 size (collapsing Word's Ribbon,
+ * BusinessBar, and CUISplitViewContainerView/WDFlipView/ASInternalDocumentLayer to 0x0),
+ * and leaves placeholder 10000/10002 heights unclamped.
+ *
+ * Uses proper @interface declarations so Clang emits objc_msgSend_stret for CGRect/CGSize/NSEdgeInsets on x86_64.
+ */
+typedef struct {
+    CGFloat top;
+    CGFloat left;
+    CGFloat bottom;
+    CGFloat right;
+} OM_EdgeInsets;
+
+@interface NSObject (OMStackLayoutDecl)
+- (CGRect)om_frame;
+- (CGRect)om_bounds;
+- (void)om_setFrame:(CGRect)f;
+- (CGSize)om_intrinsicContentSize;
+- (OM_EdgeInsets)om_edgeInsets;
+- (NSArray *)om_arrangedSubviews;
+- (NSArray *)om_subviews;
+- (BOOL)om_isHidden;
+- (BOOL)om_isFlipped;
+- (NSInteger)om_orientation;
+- (CGFloat)om_spacing;
+- (BOOL)om_isVertical;
+- (CGFloat)om_dividerThickness;
+- (void)om_setNeedsLayout:(BOOL)flag;
+- (void)om_setNeedsDisplay:(BOOL)flag;
+- (void)om_layoutSubtreeIfNeeded;
+@end
+
+static inline CGRect om_view_frame(id v) {
+    return ((CGRect (*)(id, SEL))objc_msgSend_stret)(v, @selector(frame));
+}
+static inline CGRect om_view_bounds(id v) {
+    return ((CGRect (*)(id, SEL))objc_msgSend_stret)(v, @selector(bounds));
+}
+static inline void om_view_setFrame(id v, CGRect f) {
+    ((void (*)(id, SEL, CGRect))objc_msgSend)(v, @selector(setFrame:), f);
+}
+static inline CGSize om_view_intrinsicSize(id v) {
+    if (![v respondsToSelector:@selector(intrinsicContentSize)]) return CGSizeMake(-1.0, -1.0);
+    return ((CGSize (*)(id, SEL))objc_msgSend)(v, @selector(intrinsicContentSize));
+}
+static inline OM_EdgeInsets om_stack_edgeInsets(id v) {
+    OM_EdgeInsets z = {0, 0, 0, 0};
+    if (![v respondsToSelector:@selector(edgeInsets)]) return z;
+    return ((OM_EdgeInsets (*)(id, SEL))objc_msgSend_stret)(v, @selector(edgeInsets));
+}
+static inline BOOL om_is_sane_dim(CGFloat d) {
+    return isfinite(d) && d > 2.0 && d < 9000.0;
+}
+static inline BOOL om_is_collapsed_or_bogus(CGRect f) {
+    return !isfinite(f.size.width) || !isfinite(f.size.height) ||
+           f.size.width <= 2.0 || f.size.height <= 2.0 ||
+           f.size.width >= 9000.0 || f.size.height >= 9000.0;
+}
+
+/* Estimate a reasonable natural height for a collapsed vertical container (e.g. Word's Toolbar+Ribbon stack). */
+static CGFloat om_estimate_collapsed_height(id v, int depth, CGFloat maxH) {
+    if (!v || depth > 5) return 0.0;
+    CGRect f = om_view_frame(v);
+    if (om_is_sane_dim(f.size.height) && f.size.height <= maxH) {
+        return f.size.height;
+    }
+    CGSize intr = om_view_intrinsicSize(v);
+    if (om_is_sane_dim(intr.height) && intr.height <= maxH) {
+        return intr.height;
+    }
+    const char *cname = class_getName(object_getClass(v));
+    if (cname) {
+        if (strstr(cname, "ToolbarView") != NULL) return 38.0;
+        if (strstr(cname, "RibbonTabBar") != NULL) return 28.0;
+        if (strstr(cname, "StatusBar") != NULL) return 22.0;
+    }
+    if (![v respondsToSelector:@selector(subviews)]) return 0.0;
+    NSArray *subs = ((NSArray *(*)(id, SEL))objc_msgSend)(v, @selector(subviews));
+    if (!subs || [subs count] == 0) return 0.0;
+    BOOL isStack = [v isKindOfClass:objc_getClass("NSStackView")];
+    CGFloat sum = 0.0;
+    CGFloat mx = 0.0;
+    for (id sub in subs) {
+        if ([sub respondsToSelector:@selector(isHidden)] &&
+            ((BOOL (*)(id, SEL))objc_msgSend)(sub, @selector(isHidden))) {
+            continue;
+        }
+        CGFloat sh = om_estimate_collapsed_height(sub, depth + 1, maxH);
+        if (sh > 0.0) {
+            sum += sh;
+            if (sh > mx) mx = sh;
+        }
+    }
+    CGFloat est = isStack ? sum : (sum > mx && sum <= maxH ? sum : mx);
+    if (est > maxH) est = maxH;
+    return est;
+}
+
+static IMP gOrigStackViewArrange = NULL;
+static IMP gOrigSplitViewAdjustSubviews = NULL;
+static int gOMStackLayoutDepth = 0;
+static int gOMSplitLayoutDepth = 0;
+
+static void om_stackview_arrange(id self, SEL _cmd) {
+    if (gOrigStackViewArrange) {
+        ((void (*)(id, SEL))gOrigStackViewArrange)(self, _cmd);
+    }
+    if (gOMStackLayoutDepth > 6) return;
+
+    CGRect b = om_view_bounds(self);
+    if (!om_is_sane_dim(b.size.width) || !om_is_sane_dim(b.size.height)) return;
+
+    NSArray *arranged = nil;
+    if ([self respondsToSelector:@selector(arrangedSubviews)]) {
+        arranged = ((NSArray *(*)(id, SEL))objc_msgSend)(self, @selector(arrangedSubviews));
+    }
+    if (!arranged || [arranged count] == 0) {
+        if ([self respondsToSelector:@selector(subviews)]) {
+            arranged = ((NSArray *(*)(id, SEL))objc_msgSend)(self, @selector(subviews));
+        }
+    }
+    if (!arranged || [arranged count] == 0) return;
+
+    /* Collect visible children and check if ANY child is collapsed or has bogus >9000 dimensions. */
+    NSMutableArray *vis = [NSMutableArray arrayWithCapacity:[arranged count]];
+    BOOL needsFix = NO;
+    for (id v in arranged) {
+        if ([v respondsToSelector:@selector(isHidden)] &&
+            ((BOOL (*)(id, SEL))objc_msgSend)(v, @selector(isHidden))) {
+            continue;
+        }
+        [vis addObject:v];
+        CGRect f = om_view_frame(v);
+        if (om_is_collapsed_or_bogus(f)) {
+            needsFix = YES;
+        }
+    }
+    NSUInteger n = [vis count];
+    if (n == 0 || !needsFix) return;
+
+    OM_EdgeInsets ins = om_stack_edgeInsets(self);
+    if (!isfinite(ins.top) || ins.top < 0 || ins.top > b.size.height * 0.5) ins.top = 0;
+    if (!isfinite(ins.bottom) || ins.bottom < 0 || ins.bottom > b.size.height * 0.5) ins.bottom = 0;
+    if (!isfinite(ins.left) || ins.left < 0 || ins.left > b.size.width * 0.5) ins.left = 0;
+    if (!isfinite(ins.right) || ins.right < 0 || ins.right > b.size.width * 0.5) ins.right = 0;
+
+    CGFloat availW = b.size.width - ins.left - ins.right;
+    CGFloat availH = b.size.height - ins.top - ins.bottom;
+    if (availW <= 2.0 || availH <= 2.0) return;
+
+    CGFloat spacing = 0.0;
+    if ([self respondsToSelector:@selector(spacing)]) {
+        spacing = ((CGFloat (*)(id, SEL))objc_msgSend)(self, @selector(spacing));
+        if (!isfinite(spacing) || spacing < 0.0 || spacing > 64.0) spacing = 0.0;
+    }
+    NSInteger orient = 0; /* 0 = Horizontal, 1 = Vertical */
+    if ([self respondsToSelector:@selector(orientation)]) {
+        orient = ((NSInteger (*)(id, SEL))objc_msgSend)(self, @selector(orientation));
+    }
+    BOOL flipped = NO;
+    if ([self respondsToSelector:@selector(isFlipped)]) {
+        flipped = ((BOOL (*)(id, SEL))objc_msgSend)(self, @selector(isFlipped));
+    }
+
+    gOMStackLayoutDepth++;
+
+    if (orient == 1) {
+        /* Vertical NSStackView: stretch cross-axis width to availW, keep sane fixed heights,
+         * estimate collapsed header/ribbon/bar heights, and give remaining height to flexible views. */
+        CGFloat *heights = (CGFloat *)calloc(n, sizeof(CGFloat));
+        BOOL *isFlex = (BOOL *)calloc(n, sizeof(BOOL));
+        if (heights && isFlex) {
+            CGFloat fixedSum = 0.0;
+            NSUInteger flexCount = 0;
+            CGFloat maxEst = availH * 0.35;
+            if (maxEst < 48.0) maxEst = availH * 0.5;
+
+            for (NSUInteger i = 0; i < n; i++) {
+                id v = [vis objectAtIndex:i];
+                CGRect f = om_view_frame(v);
+                const char *cname = class_getName(object_getClass(v));
+                BOOL looksMainContent = (cname && (strstr(cname, "SplitViewContainer") != NULL ||
+                                                   strstr(cname, "SplitView") != NULL ||
+                                                   strstr(cname, "ScrollView") != NULL ||
+                                                   strstr(cname, "Document") != NULL));
+                if (!looksMainContent && om_is_sane_dim(f.size.height) && f.size.height < availH * 0.85) {
+                    heights[i] = f.size.height;
+                    fixedSum += heights[i];
+                } else if (!looksMainContent) {
+                    CGFloat est = om_estimate_collapsed_height(v, 0, maxEst);
+                    if (om_is_sane_dim(est)) {
+                        heights[i] = est;
+                        fixedSum += est;
+                    } else {
+                        isFlex[i] = YES;
+                        flexCount++;
+                    }
+                } else {
+                    isFlex[i] = YES;
+                    flexCount++;
+                }
+            }
+
+            CGFloat totalSpacing = (n > 1) ? spacing * (CGFloat)(n - 1) : 0.0;
+            CGFloat remH = availH - fixedSum - totalSpacing;
+            if (remH < 0.0) remH = 0.0;
+            if (flexCount > 0) {
+                CGFloat each = floor(remH / (CGFloat)flexCount);
+                if (each < 1.0 && availH > 0.0) each = floor(availH / (CGFloat)n);
+                for (NSUInteger i = 0; i < n; i++) {
+                    if (isFlex[i]) heights[i] = each;
+                }
+            }
+
+            CGFloat cursorY = flipped ? ins.top : (b.size.height - ins.top);
+            for (NSUInteger i = 0; i < n; i++) {
+                id v = [vis objectAtIndex:i];
+                CGFloat h = heights[i];
+                if (!isfinite(h) || h < 0.0) h = 0.0;
+                CGFloat y = flipped ? cursorY : (cursorY - h);
+                CGRect nf = CGRectMake(ins.left, y, availW, h);
+                om_view_setFrame(v, nf);
+                if ([v respondsToSelector:@selector(setNeedsLayout:)]) {
+                    ((void (*)(id, SEL, BOOL))objc_msgSend)(v, @selector(setNeedsLayout:), YES);
+                }
+                if ([v respondsToSelector:@selector(setNeedsDisplay:)]) {
+                    ((void (*)(id, SEL, BOOL))objc_msgSend)(v, @selector(setNeedsDisplay:), YES);
+                }
+                if (flipped) cursorY += h + spacing;
+                else cursorY -= (h + spacing);
+            }
+        }
+        free(heights);
+        free(isFlex);
+    } else {
+        /* Horizontal NSStackView: clamp bogus heights, fill cross-axis height if collapsed, distribute flexible widths. */
+        CGFloat *widths = (CGFloat *)calloc(n, sizeof(CGFloat));
+        BOOL *isFlex = (BOOL *)calloc(n, sizeof(BOOL));
+        if (widths && isFlex) {
+            CGFloat fixedSum = 0.0;
+            NSUInteger flexCount = 0;
+            for (NSUInteger i = 0; i < n; i++) {
+                id v = [vis objectAtIndex:i];
+                CGRect f = om_view_frame(v);
+                CGSize intr = om_view_intrinsicSize(v);
+                if (om_is_sane_dim(f.size.width) && f.size.width < availW) {
+                    widths[i] = f.size.width;
+                    fixedSum += widths[i];
+                } else if (om_is_sane_dim(intr.width) && intr.width < availW) {
+                    widths[i] = intr.width;
+                    fixedSum += widths[i];
+                } else {
+                    isFlex[i] = YES;
+                    flexCount++;
+                }
+            }
+            CGFloat totalSpacing = (n > 1) ? spacing * (CGFloat)(n - 1) : 0.0;
+            CGFloat remW = availW - fixedSum - totalSpacing;
+            if (remW < 0.0) remW = 0.0;
+            if (flexCount > 0) {
+                CGFloat each = floor(remW / (CGFloat)flexCount);
+                if (each < 1.0 && availW > 0.0) each = floor(availW / (CGFloat)n);
+                for (NSUInteger i = 0; i < n; i++) {
+                    if (isFlex[i]) widths[i] = each;
+                }
+            }
+            CGFloat cursorX = ins.left;
+            for (NSUInteger i = 0; i < n; i++) {
+                id v = [vis objectAtIndex:i];
+                CGRect f = om_view_frame(v);
+                CGFloat h = om_is_sane_dim(f.size.height) && f.size.height <= availH ? f.size.height : availH;
+                CGFloat y = ins.bottom + floor((availH - h) * 0.5);
+                CGRect nf = CGRectMake(cursorX, y, widths[i], h);
+                om_view_setFrame(v, nf);
+                if ([v respondsToSelector:@selector(setNeedsDisplay:)]) {
+                    ((void (*)(id, SEL, BOOL))objc_msgSend)(v, @selector(setNeedsDisplay:), YES);
+                }
+                cursorX += widths[i] + spacing;
+            }
+        }
+        free(widths);
+        free(isFlex);
+    }
+
+    gOMStackLayoutDepth--;
+}
+
+/* NSSplitView safety post-pass: if a visible NSSplitView has positive bounds but ALL its visible
+ * subviews collapsed to 0x0 (e.g. CUITaskPaneSplitView / WDSplitView / WDDocumentSplitView),
+ * expand visible subviews to fill bounds cleanly. */
+static void om_splitview_adjustSubviews(id self, SEL _cmd) {
+    if (gOrigSplitViewAdjustSubviews) {
+        ((void (*)(id, SEL))gOrigSplitViewAdjustSubviews)(self, _cmd);
+    }
+    if (gOMSplitLayoutDepth > 6) return;
+
+    CGRect b = om_view_bounds(self);
+    if (!om_is_sane_dim(b.size.width) || !om_is_sane_dim(b.size.height)) return;
+    if (![self respondsToSelector:@selector(subviews)]) return;
+    NSArray *subs = ((NSArray *(*)(id, SEL))objc_msgSend)(self, @selector(subviews));
+    if (!subs || [subs count] == 0) return;
+
+    NSMutableArray *vis = [NSMutableArray arrayWithCapacity:[subs count]];
+    BOOL allCollapsed = YES;
+    for (id v in subs) {
+        if ([v respondsToSelector:@selector(isHidden)] &&
+            ((BOOL (*)(id, SEL))objc_msgSend)(v, @selector(isHidden))) {
+            continue;
+        }
+        [vis addObject:v];
+        CGRect f = om_view_frame(v);
+        if (om_is_sane_dim(f.size.width) && om_is_sane_dim(f.size.height)) {
+            allCollapsed = NO;
+        }
+    }
+    NSUInteger n = [vis count];
+    if (n == 0 || !allCollapsed) return;
+
+    BOOL isVert = YES;
+    if ([self respondsToSelector:@selector(isVertical)]) {
+        isVert = ((BOOL (*)(id, SEL))objc_msgSend)(self, @selector(isVertical));
+    }
+    CGFloat div = 1.0;
+    if ([self respondsToSelector:@selector(dividerThickness)]) {
+        div = ((CGFloat (*)(id, SEL))objc_msgSend)(self, @selector(dividerThickness));
+        if (!isfinite(div) || div < 0.0 || div > 16.0) div = 1.0;
+    }
+
+    gOMSplitLayoutDepth++;
+    if (isVert) {
+        CGFloat availW = b.size.width - div * (CGFloat)(n > 1 ? n - 1 : 0);
+        if (availW < 1.0) availW = b.size.width;
+        CGFloat eachW = floor(availW / (CGFloat)n);
+        CGFloat x = 0.0;
+        for (NSUInteger i = 0; i < n; i++) {
+            id v = [vis objectAtIndex:i];
+            CGFloat w = (i == n - 1) ? (b.size.width - x) : eachW;
+            if (w < 1.0) w = 1.0;
+            om_view_setFrame(v, CGRectMake(x, 0.0, w, b.size.height));
+            if ([v respondsToSelector:@selector(setNeedsDisplay:)]) {
+                ((void (*)(id, SEL, BOOL))objc_msgSend)(v, @selector(setNeedsDisplay:), YES);
+            }
+            x += w + div;
+        }
+    } else {
+        CGFloat availH = b.size.height - div * (CGFloat)(n > 1 ? n - 1 : 0);
+        if (availH < 1.0) availH = b.size.height;
+        CGFloat eachH = floor(availH / (CGFloat)n);
+        CGFloat y = 0.0;
+        for (NSUInteger i = 0; i < n; i++) {
+            id v = [vis objectAtIndex:i];
+            CGFloat h = (i == n - 1) ? (b.size.height - y) : eachH;
+            if (h < 1.0) h = 1.0;
+            om_view_setFrame(v, CGRectMake(0.0, y, b.size.width, h));
+            if ([v respondsToSelector:@selector(setNeedsDisplay:)]) {
+                ((void (*)(id, SEL, BOOL))objc_msgSend)(v, @selector(setNeedsDisplay:), YES);
+            }
+            y += h + div;
+        }
+    }
+    gOMSplitLayoutDepth--;
+}
+
+__attribute__((constructor))
+static void om_install_stack_and_split_layout_fix(void) {
+    Class stackCls = objc_getClass("NSStackView");
+    if (stackCls) {
+        Method m = class_getInstanceMethod(stackCls, sel_registerName("_arrange"));
+        if (m) {
+            gOrigStackViewArrange = method_setImplementation(m, (IMP)om_stackview_arrange);
+        }
+    }
+    Class splitCls = objc_getClass("NSSplitView");
+    if (splitCls) {
+        Method m = class_getInstanceMethod(splitCls, sel_registerName("adjustSubviews"));
+        if (m) {
+            gOrigSplitViewAdjustSubviews = method_setImplementation(m, (IMP)om_splitview_adjustSubviews);
+        }
+    }
+    fprintf(stderr, "[OpenMac] Installed NSStackView & NSSplitView layout collapse fix\n");
+}
+
+/* ── CALayer struct-subfield KVC fix (Word 16.106 mso40ui AirSpace) ──
+ * PureDarwin's CALayer inherits NSObject(NSKeyValueCoding), which cannot traverse struct subfields
+ * like "bounds.size.width", "position.x", "transform.scale.x", "transform.rotation.z", etc.
+ * Declaring proper @interface prototypes ensures Clang emits objc_msgSend_stret for CGRect (32 B)
+ * and OM_CATransform3D (128 B) on x86_64 macOS, and objc_msgSend (xmm0/xmm1) for CGPoint/CGSize (16 B).
+ */
+
+@interface NSObject (OMCALayerKVCAPI)
+- (CGRect)bounds;
+- (void)setBounds:(CGRect)r;
+- (CGRect)frame;
+- (void)setFrame:(CGRect)r;
+- (CGPoint)position;
+- (void)setPosition:(CGPoint)p;
+- (CGPoint)anchorPoint;
+- (void)setAnchorPoint:(CGPoint)p;
+- (CGSize)shadowOffset;
+- (void)setShadowOffset:(CGSize)s;
+- (CGRect)contentsRect;
+- (void)setContentsRect:(CGRect)r;
+- (CGRect)contentsCenter;
+- (void)setContentsCenter:(CGRect)r;
+- (OM_CATransform3D)transform;
+- (void)setTransform:(OM_CATransform3D)t;
+- (OM_CATransform3D)sublayerTransform;
+- (void)setSublayerTransform:(OM_CATransform3D)t;
+@end
+
+static inline double om_kvc_double(id val) {
+    if (!val) return 0.0;
+    if ([val respondsToSelector:@selector(doubleValue)]) {
+        double d = [val doubleValue];
+        return isfinite(d) ? d : 0.0;
+    }
+    return 0.0;
+}
+
+/* Decompose / update 4x4 CATransform3D for CoreAnimation transform.{scale,rotation,translation}[.{x,y,z}] */
+static BOOL om_t3d_get_subfield(OM_CATransform3D t, const char *sub, id *outVal) {
+    double sx = sqrt(t.m11*t.m11 + t.m12*t.m12 + t.m13*t.m13);
+    double sy = sqrt(t.m21*t.m21 + t.m22*t.m22 + t.m23*t.m23);
+    double sz = sqrt(t.m31*t.m31 + t.m32*t.m32 + t.m33*t.m33);
+    if (strcmp(sub, "scale") == 0) {
+        *outVal = [NSNumber numberWithDouble:(sx + sy + sz) / 3.0];
+        return YES;
+    }
+    if (strcmp(sub, "scale.x") == 0) { *outVal = [NSNumber numberWithDouble:sx]; return YES; }
+    if (strcmp(sub, "scale.y") == 0) { *outVal = [NSNumber numberWithDouble:sy]; return YES; }
+    if (strcmp(sub, "scale.z") == 0) { *outVal = [NSNumber numberWithDouble:sz]; return YES; }
+    if (strcmp(sub, "translation") == 0) {
+        *outVal = [NSValue valueWithSize:NSMakeSize(t.m41, t.m42)];
+        return YES;
+    }
+    if (strcmp(sub, "translation.x") == 0) { *outVal = [NSNumber numberWithDouble:t.m41]; return YES; }
+    if (strcmp(sub, "translation.y") == 0) { *outVal = [NSNumber numberWithDouble:t.m42]; return YES; }
+    if (strcmp(sub, "translation.z") == 0) { *outVal = [NSNumber numberWithDouble:t.m43]; return YES; }
+    if (strcmp(sub, "rotation") == 0 || strcmp(sub, "rotation.z") == 0) {
+        *outVal = [NSNumber numberWithDouble:atan2(t.m12, t.m11)];
+        return YES;
+    }
+    if (strcmp(sub, "rotation.x") == 0) {
+        *outVal = [NSNumber numberWithDouble:atan2(t.m23, t.m33)];
+        return YES;
+    }
+    if (strcmp(sub, "rotation.y") == 0) {
+        *outVal = [NSNumber numberWithDouble:atan2(-t.m13, sqrt(t.m23*t.m23 + t.m33*t.m33))];
+        return YES;
+    }
+    return NO;
+}
+
+static BOOL om_t3d_set_subfield(OM_CATransform3D *t, const char *sub, id val) {
+    if (strcmp(sub, "translation") == 0) {
+        if (val && [val isKindOfClass:[NSValue class]]) {
+            NSSize sz = [val sizeValue];
+            t->m41 = isfinite(sz.width) ? sz.width : 0.0;
+            t->m42 = isfinite(sz.height) ? sz.height : 0.0;
+        }
+        return YES;
+    }
+    double d = om_kvc_double(val);
+    if (strcmp(sub, "translation.x") == 0) { t->m41 = d; return YES; }
+    if (strcmp(sub, "translation.y") == 0) { t->m42 = d; return YES; }
+    if (strcmp(sub, "translation.z") == 0) { t->m43 = d; return YES; }
+
+    double sx = sqrt(t->m11*t->m11 + t->m12*t->m12 + t->m13*t->m13);
+    double sy = sqrt(t->m21*t->m21 + t->m22*t->m22 + t->m23*t->m23);
+    double sz = sqrt(t->m31*t->m31 + t->m32*t->m32 + t->m33*t->m33);
+
+    if (strcmp(sub, "scale") == 0) {
+        double fx = (sx > 1e-6) ? (d / sx) : d;
+        double fy = (sy > 1e-6) ? (d / sy) : d;
+        double fz = (sz > 1e-6) ? (d / sz) : d;
+        if (sx > 1e-6) { t->m11 *= fx; t->m12 *= fx; t->m13 *= fx; } else { t->m11 = d; t->m12 = 0; t->m13 = 0; }
+        if (sy > 1e-6) { t->m21 *= fy; t->m22 *= fy; t->m23 *= fy; } else { t->m21 = 0; t->m22 = d; t->m23 = 0; }
+        if (sz > 1e-6) { t->m31 *= fz; t->m32 *= fz; t->m33 *= fz; } else { t->m31 = 0; t->m32 = 0; t->m33 = d; }
+        return YES;
+    }
+    if (strcmp(sub, "scale.x") == 0) {
+        if (sx > 1e-6) { double f = d / sx; t->m11 *= f; t->m12 *= f; t->m13 *= f; }
+        else { t->m11 = d; t->m12 = 0; t->m13 = 0; }
+        return YES;
+    }
+    if (strcmp(sub, "scale.y") == 0) {
+        if (sy > 1e-6) { double f = d / sy; t->m21 *= f; t->m22 *= f; t->m23 *= f; }
+        else { t->m21 = 0; t->m22 = d; t->m23 = 0; }
+        return YES;
+    }
+    if (strcmp(sub, "scale.z") == 0) {
+        if (sz > 1e-6) { double f = d / sz; t->m31 *= f; t->m32 *= f; t->m33 *= f; }
+        else { t->m31 = 0; t->m32 = 0; t->m33 = d; }
+        return YES;
+    }
+    if (strcmp(sub, "rotation") == 0 || strcmp(sub, "rotation.z") == 0) {
+        double c = cos(d), s = sin(d);
+        double curSx = (sx > 1e-6) ? sx : 1.0;
+        double curSy = (sy > 1e-6) ? sy : 1.0;
+        t->m11 =  c * curSx; t->m12 = s * curSx; t->m13 = 0.0;
+        t->m21 = -s * curSy; t->m22 = c * curSy; t->m23 = 0.0;
+        return YES;
+    }
+    if (strcmp(sub, "rotation.x") == 0) {
+        double c = cos(d), s = sin(d);
+        double curSy = (sy > 1e-6) ? sy : 1.0;
+        double curSz = (sz > 1e-6) ? sz : 1.0;
+        t->m22 =  c * curSy; t->m23 = s * curSy;
+        t->m32 = -s * curSz; t->m33 = c * curSz;
+        return YES;
+    }
+    if (strcmp(sub, "rotation.y") == 0) {
+        double c = cos(d), s = sin(d);
+        double curSx = (sx > 1e-6) ? sx : 1.0;
+        double curSz = (sz > 1e-6) ? sz : 1.0;
+        t->m11 =  c * curSx; t->m13 = -s * curSx;
+        t->m31 =  s * curSz; t->m33 =  c * curSz;
+        return YES;
+    }
+    return NO;
+}
+
+static BOOL om_rect_get_subfield(CGRect r, const char *sub, id *outVal) {
+    if (strcmp(sub, "origin.x") == 0)    { *outVal = [NSNumber numberWithDouble:r.origin.x]; return YES; }
+    if (strcmp(sub, "origin.y") == 0)    { *outVal = [NSNumber numberWithDouble:r.origin.y]; return YES; }
+    if (strcmp(sub, "size.width") == 0)  { *outVal = [NSNumber numberWithDouble:r.size.width]; return YES; }
+    if (strcmp(sub, "size.height") == 0) { *outVal = [NSNumber numberWithDouble:r.size.height]; return YES; }
+    if (strcmp(sub, "origin") == 0)      { *outVal = [NSValue valueWithPoint:NSMakePoint(r.origin.x, r.origin.y)]; return YES; }
+    if (strcmp(sub, "size") == 0)        { *outVal = [NSValue valueWithSize:NSMakeSize(r.size.width, r.size.height)]; return YES; }
+    return NO;
+}
+
+static BOOL om_rect_set_subfield(CGRect *r, const char *sub, id val) {
+    if (strcmp(sub, "origin.x") == 0)    { r->origin.x = om_kvc_double(val); return YES; }
+    if (strcmp(sub, "origin.y") == 0)    { r->origin.y = om_kvc_double(val); return YES; }
+    if (strcmp(sub, "size.width") == 0)  { r->size.width = om_kvc_double(val); return YES; }
+    if (strcmp(sub, "size.height") == 0) { r->size.height = om_kvc_double(val); return YES; }
+    if (strcmp(sub, "origin") == 0) {
+        if (val && [val isKindOfClass:[NSValue class]]) {
+            NSPoint p = [val pointValue];
+            r->origin.x = isfinite(p.x) ? p.x : 0.0;
+            r->origin.y = isfinite(p.y) ? p.y : 0.0;
+        }
+        return YES;
+    }
+    if (strcmp(sub, "size") == 0) {
+        if (val && [val isKindOfClass:[NSValue class]]) {
+            NSSize s = [val sizeValue];
+            r->size.width = isfinite(s.width) ? s.width : 0.0;
+            r->size.height = isfinite(s.height) ? s.height : 0.0;
+        }
+        return YES;
+    }
+    return NO;
+}
+
+static IMP gOrigCALayerSetValueForKeyPath = NULL;
+static IMP gOrigCALayerValueForKeyPath = NULL;
+static BOOL gOMCALayerKVCFirstHitLogged = NO;
+
+static void om_calayer_setValueForKeyPath(id self, SEL _cmd, id value, NSString *keyPath) {
+    if (keyPath && [keyPath isKindOfClass:[NSString class]]) {
+        const char *kp = [keyPath UTF8String];
+        if (kp && strchr(kp, '.') != NULL) {
+            BOOL handled = NO;
+            if (strncmp(kp, "bounds.", 7) == 0 && [self respondsToSelector:@selector(bounds)] && [self respondsToSelector:@selector(setBounds:)]) {
+                CGRect r = [self bounds];
+                if (om_rect_set_subfield(&r, kp + 7, value)) { [self setBounds:r]; handled = YES; }
+            } else if (strncmp(kp, "frame.", 6) == 0 && [self respondsToSelector:@selector(frame)] && [self respondsToSelector:@selector(setFrame:)]) {
+                CGRect r = [self frame];
+                if (om_rect_set_subfield(&r, kp + 6, value)) { [self setFrame:r]; handled = YES; }
+            } else if (strncmp(kp, "contentsRect.", 13) == 0 && [self respondsToSelector:@selector(contentsRect)] && [self respondsToSelector:@selector(setContentsRect:)]) {
+                CGRect r = [self contentsRect];
+                if (om_rect_set_subfield(&r, kp + 13, value)) { [self setContentsRect:r]; handled = YES; }
+            } else if (strncmp(kp, "contentsCenter.", 15) == 0 && [self respondsToSelector:@selector(contentsCenter)] && [self respondsToSelector:@selector(setContentsCenter:)]) {
+                CGRect r = [self contentsCenter];
+                if (om_rect_set_subfield(&r, kp + 15, value)) { [self setContentsCenter:r]; handled = YES; }
+            } else if (strncmp(kp, "position.", 9) == 0 && [self respondsToSelector:@selector(position)] && [self respondsToSelector:@selector(setPosition:)]) {
+                CGPoint p = [self position];
+                if (strcmp(kp + 9, "x") == 0)      { p.x = om_kvc_double(value); [self setPosition:p]; handled = YES; }
+                else if (strcmp(kp + 9, "y") == 0) { p.y = om_kvc_double(value); [self setPosition:p]; handled = YES; }
+            } else if (strncmp(kp, "anchorPoint.", 12) == 0 && [self respondsToSelector:@selector(anchorPoint)] && [self respondsToSelector:@selector(setAnchorPoint:)]) {
+                CGPoint p = [self anchorPoint];
+                if (strcmp(kp + 12, "x") == 0)      { p.x = om_kvc_double(value); [self setAnchorPoint:p]; handled = YES; }
+                else if (strcmp(kp + 12, "y") == 0) { p.y = om_kvc_double(value); [self setAnchorPoint:p]; handled = YES; }
+            } else if (strncmp(kp, "shadowOffset.", 13) == 0 && [self respondsToSelector:@selector(shadowOffset)] && [self respondsToSelector:@selector(setShadowOffset:)]) {
+                CGSize s = [self shadowOffset];
+                if (strcmp(kp + 13, "width") == 0)       { s.width = om_kvc_double(value); [self setShadowOffset:s]; handled = YES; }
+                else if (strcmp(kp + 13, "height") == 0) { s.height = om_kvc_double(value); [self setShadowOffset:s]; handled = YES; }
+            } else if (strncmp(kp, "transform.", 10) == 0 && [self respondsToSelector:@selector(transform)] && [self respondsToSelector:@selector(setTransform:)]) {
+                OM_CATransform3D t = [self transform];
+                if (om_t3d_set_subfield(&t, kp + 10, value)) { [self setTransform:t]; handled = YES; }
+            } else if (strncmp(kp, "sublayerTransform.", 18) == 0 && [self respondsToSelector:@selector(sublayerTransform)] && [self respondsToSelector:@selector(setSublayerTransform:)]) {
+                OM_CATransform3D t = [self sublayerTransform];
+                if (om_t3d_set_subfield(&t, kp + 18, value)) { [self setSublayerTransform:t]; handled = YES; }
+            }
+            if (handled) {
+                if (!gOMCALayerKVCFirstHitLogged) {
+                    gOMCALayerKVCFirstHitLogged = YES;
+                    fprintf(stderr, "[OpenMac] CALayer KVC struct-subfield active (first set keyPath=%s)\n", kp);
+                }
+                return;
+            }
+        }
+    }
+    if (gOrigCALayerSetValueForKeyPath) {
+        ((void (*)(id, SEL, id, id))gOrigCALayerSetValueForKeyPath)(self, _cmd, value, keyPath);
+    } else {
+        Class caCls = objc_getClass("CALayer");
+        struct objc_super sup = { self, caCls ? class_getSuperclass(caCls) : [NSObject class] };
+        ((void (*)(struct objc_super *, SEL, id, id))objc_msgSendSuper)(&sup, _cmd, value, keyPath);
+    }
+}
+
+static id om_calayer_valueForKeyPath(id self, SEL _cmd, NSString *keyPath) {
+    if (keyPath && [keyPath isKindOfClass:[NSString class]]) {
+        const char *kp = [keyPath UTF8String];
+        if (kp && strchr(kp, '.') != NULL) {
+            id outVal = nil;
+            BOOL handled = NO;
+            if (strncmp(kp, "bounds.", 7) == 0 && [self respondsToSelector:@selector(bounds)]) {
+                handled = om_rect_get_subfield([self bounds], kp + 7, &outVal);
+            } else if (strncmp(kp, "frame.", 6) == 0 && [self respondsToSelector:@selector(frame)]) {
+                handled = om_rect_get_subfield([self frame], kp + 6, &outVal);
+            } else if (strncmp(kp, "contentsRect.", 13) == 0 && [self respondsToSelector:@selector(contentsRect)]) {
+                handled = om_rect_get_subfield([self contentsRect], kp + 13, &outVal);
+            } else if (strncmp(kp, "contentsCenter.", 15) == 0 && [self respondsToSelector:@selector(contentsCenter)]) {
+                handled = om_rect_get_subfield([self contentsCenter], kp + 15, &outVal);
+            } else if (strncmp(kp, "position.", 9) == 0 && [self respondsToSelector:@selector(position)]) {
+                CGPoint p = [self position];
+                if (strcmp(kp + 9, "x") == 0)      { outVal = [NSNumber numberWithDouble:p.x]; handled = YES; }
+                else if (strcmp(kp + 9, "y") == 0) { outVal = [NSNumber numberWithDouble:p.y]; handled = YES; }
+            } else if (strncmp(kp, "anchorPoint.", 12) == 0 && [self respondsToSelector:@selector(anchorPoint)]) {
+                CGPoint p = [self anchorPoint];
+                if (strcmp(kp + 12, "x") == 0)      { outVal = [NSNumber numberWithDouble:p.x]; handled = YES; }
+                else if (strcmp(kp + 12, "y") == 0) { outVal = [NSNumber numberWithDouble:p.y]; handled = YES; }
+            } else if (strncmp(kp, "shadowOffset.", 13) == 0 && [self respondsToSelector:@selector(shadowOffset)]) {
+                CGSize s = [self shadowOffset];
+                if (strcmp(kp + 13, "width") == 0)       { outVal = [NSNumber numberWithDouble:s.width]; handled = YES; }
+                else if (strcmp(kp + 13, "height") == 0) { outVal = [NSNumber numberWithDouble:s.height]; handled = YES; }
+            } else if (strncmp(kp, "transform.", 10) == 0 && [self respondsToSelector:@selector(transform)]) {
+                handled = om_t3d_get_subfield([self transform], kp + 10, &outVal);
+            } else if (strncmp(kp, "sublayerTransform.", 18) == 0 && [self respondsToSelector:@selector(sublayerTransform)]) {
+                handled = om_t3d_get_subfield([self sublayerTransform], kp + 18, &outVal);
+            }
+            if (handled) {
+                return outVal;
+            }
+        }
+    }
+    if (gOrigCALayerValueForKeyPath) {
+        return ((id (*)(id, SEL, id))gOrigCALayerValueForKeyPath)(self, _cmd, keyPath);
+    }
+    Class caCls = objc_getClass("CALayer");
+    struct objc_super sup = { self, caCls ? class_getSuperclass(caCls) : [NSObject class] };
+    return ((id (*)(struct objc_super *, SEL, id))objc_msgSendSuper)(&sup, _cmd, keyPath);
+}
+
+static BOOL gOMCALayerKVCInstalled = NO;
+
+static void om_try_install_calayer_kvc(void) {
+    if (gOMCALayerKVCInstalled) return;
+    Class caCls = objc_getClass("CALayer");
+    if (!caCls) return;
+    gOMCALayerKVCInstalled = YES;
+
+    SEL sSet = sel_registerName("setValue:forKeyPath:");
+    if (!class_addMethod(caCls, sSet, (IMP)om_calayer_setValueForKeyPath, "v@:@@")) {
+        Method m = class_getInstanceMethod(caCls, sSet);
+        if (m) gOrigCALayerSetValueForKeyPath = method_setImplementation(m, (IMP)om_calayer_setValueForKeyPath);
+    }
+    SEL sGet = sel_registerName("valueForKeyPath:");
+    if (!class_addMethod(caCls, sGet, (IMP)om_calayer_valueForKeyPath, "@@:@")) {
+        Method m = class_getInstanceMethod(caCls, sGet);
+        if (m) gOrigCALayerValueForKeyPath = method_setImplementation(m, (IMP)om_calayer_valueForKeyPath);
+    }
+    fprintf(stderr, "[OpenMac] Installed CALayer struct-subfield KVC fix\n");
+}
+
+__attribute__((constructor))
+static void om_install_calayer_kvc_fix(void) {
+    om_try_install_calayer_kvc();
+}
+
+/* ── NSScrollView Magnification + AirSpace (mso40ui) Batch Selector Fixes ──
+ * PureDarwin's NSScrollView(PDMagnification) stubs setAllowsMagnification:/setMaxMagnification:/setMinMagnification:
+ * as no-ops and omits maxMagnification, minMagnification, magnifyToFitRect:, setMagnification:centeredAtPoint:,
+ * usesPredominantAxisScrolling/setUsesPredominantAxisScrolling:.
+ * Also adds genuine missing mso40ui AirSpace selectors on NSView, CALayer, and NSValue(CATransform3DAdditions).
+ */
+static char kOMScrollAllowsMagKey;
+static char kOMScrollMagKey;
+static char kOMScrollMaxMagKey;
+static char kOMScrollMinMagKey;
+static char kOMScrollPredomAxisKey;
+static char kOMViewCanDrawSubviewsIntoLayerKey;
+static char kOMViewUsesCIFiltersKey;
+
+static BOOL om_scroll_allowsMagnification(id self, SEL _cmd) {
+    (void)_cmd;
+    NSNumber *n = objc_getAssociatedObject(self, &kOMScrollAllowsMagKey);
+    return n ? [n boolValue] : NO;
+}
+static void om_scroll_setAllowsMagnification(id self, SEL _cmd, BOOL v) {
+    (void)_cmd;
+    objc_setAssociatedObject(self, &kOMScrollAllowsMagKey, [NSNumber numberWithBool:v], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+static CGFloat om_scroll_maxMagnification(id self, SEL _cmd) {
+    (void)_cmd;
+    NSNumber *n = objc_getAssociatedObject(self, &kOMScrollMaxMagKey);
+    return n ? (CGFloat)[n doubleValue] : 4.0;
+}
+static void om_scroll_setMaxMagnification(id self, SEL _cmd, CGFloat v) {
+    (void)_cmd;
+    if (!isfinite(v) || v <= 0.0) v = 4.0;
+    objc_setAssociatedObject(self, &kOMScrollMaxMagKey, [NSNumber numberWithDouble:(double)v], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+static CGFloat om_scroll_minMagnification(id self, SEL _cmd) {
+    (void)_cmd;
+    NSNumber *n = objc_getAssociatedObject(self, &kOMScrollMinMagKey);
+    return n ? (CGFloat)[n doubleValue] : 0.25;
+}
+static void om_scroll_setMinMagnification(id self, SEL _cmd, CGFloat v) {
+    (void)_cmd;
+    if (!isfinite(v) || v <= 0.0) v = 0.25;
+    objc_setAssociatedObject(self, &kOMScrollMinMagKey, [NSNumber numberWithDouble:(double)v], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+static CGFloat om_scroll_magnification(id self, SEL _cmd) {
+    (void)_cmd;
+    NSNumber *n = objc_getAssociatedObject(self, &kOMScrollMagKey);
+    return n ? (CGFloat)[n doubleValue] : 1.0;
+}
+static void om_scroll_setMagnification(id self, SEL _cmd, CGFloat v) {
+    (void)_cmd;
+    if (!isfinite(v) || v <= 0.0) v = 1.0;
+    CGFloat lo = om_scroll_minMagnification(self, _cmd);
+    CGFloat hi = om_scroll_maxMagnification(self, _cmd);
+    if (lo > hi) { CGFloat tmp = lo; lo = hi; hi = tmp; }
+    if (v < lo) v = lo;
+    if (v > hi) v = hi;
+    objc_setAssociatedObject(self, &kOMScrollMagKey, [NSNumber numberWithDouble:(double)v], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+static void om_scroll_setMagnificationCenteredAtPoint(id self, SEL _cmd, CGFloat mag, NSPoint pt) {
+    (void)pt;
+    om_scroll_setMagnification(self, _cmd, mag);
+}
+static void om_scroll_magnifyToFitRect(id self, SEL _cmd, NSRect rect) {
+    (void)_cmd;
+    if (!isfinite(rect.size.width) || !isfinite(rect.size.height) || rect.size.width <= 0.0 || rect.size.height <= 0.0) {
+        return;
+    }
+    CGRect b = om_view_bounds(self);
+    if (b.size.width > 1.0 && b.size.height > 1.0) {
+        CGFloat sx = b.size.width / rect.size.width;
+        CGFloat sy = b.size.height / rect.size.height;
+        CGFloat m = sx < sy ? sx : sy;
+        om_scroll_setMagnification(self, _cmd, m);
+    }
+}
+static BOOL om_scroll_usesPredominantAxis(id self, SEL _cmd) {
+    (void)_cmd;
+    NSNumber *n = objc_getAssociatedObject(self, &kOMScrollPredomAxisKey);
+    return n ? [n boolValue] : NO;
+}
+static void om_scroll_setUsesPredominantAxis(id self, SEL _cmd, BOOL v) {
+    (void)_cmd;
+    objc_setAssociatedObject(self, &kOMScrollPredomAxisKey, [NSNumber numberWithBool:v], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+
+/* NSView AirSpace properties */
+static BOOL om_view_canDrawSubviewsIntoLayer(id self, SEL _cmd) {
+    (void)_cmd;
+    NSNumber *n = objc_getAssociatedObject(self, &kOMViewCanDrawSubviewsIntoLayerKey);
+    return n ? [n boolValue] : NO;
+}
+static void om_view_setCanDrawSubviewsIntoLayer(id self, SEL _cmd, BOOL v) {
+    (void)_cmd;
+    objc_setAssociatedObject(self, &kOMViewCanDrawSubviewsIntoLayerKey, [NSNumber numberWithBool:v], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+static BOOL om_view_usesCIFilters(id self, SEL _cmd) {
+    (void)_cmd;
+    NSNumber *n = objc_getAssociatedObject(self, &kOMViewUsesCIFiltersKey);
+    return n ? [n boolValue] : NO;
+}
+static void om_view_setUsesCIFilters(id self, SEL _cmd, BOOL v) {
+    (void)_cmd;
+    objc_setAssociatedObject(self, &kOMViewUsesCIFiltersKey, [NSNumber numberWithBool:v], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+
+/* CALayer presentationLayer / modelLayer / convertRect:fromLayer: / convertRect:toLayer: */
+static id om_calayer_self_layer(id self, SEL _cmd) {
+    (void)_cmd;
+    return self;
+}
+static CGRect om_calayer_convertRect(id self, SEL _cmd, CGRect rect, id layer) {
+    (void)self; (void)_cmd; (void)layer;
+    return rect;
+}
+
+/* NSValue(CATransform3DAdditions) */
+static OM_CATransform3D om_nsvalue_CATransform3DValue(id self, SEL _cmd) {
+    (void)_cmd;
+    OM_CATransform3D t = {
+        1,0,0,0,
+        0,1,0,0,
+        0,0,1,0,
+        0,0,0,1
+    };
+    if ([self isKindOfClass:[NSValue class]]) {
+        const char *enc = [(NSValue *)self objCType];
+        if (enc && strstr(enc, "CATransform3D") != NULL) {
+            [(NSValue *)self getValue:&t];
+        } else {
+            NSUInteger sz = 0;
+            if (enc) {
+                NSGetSizeAndAlignment(enc, &sz, NULL);
+                if (sz == sizeof(OM_CATransform3D)) {
+                    [(NSValue *)self getValue:&t];
+                }
+            }
+        }
+    }
+    return t;
+}
+static id om_nsvalue_valueWithCATransform3D(id self, SEL _cmd, OM_CATransform3D t) {
+    (void)self; (void)_cmd;
+    return [NSValue valueWithBytes:&t objCType:@encode(OM_CATransform3D)];
+}
+
+static void om_replace_or_add(Class cls, const char *selName, IMP imp, const char *types) {
+    if (!cls) return;
+    SEL sel = sel_registerName(selName);
+    if (!class_addMethod(cls, sel, imp, types)) {
+        Method m = class_getInstanceMethod(cls, sel);
+        if (m) method_setImplementation(m, imp);
+    }
+}
+
+__attribute__((constructor))
+static void om_install_scrollview_magnification_fix(void) {
+    Class svCls = objc_getClass("NSScrollView");
+    if (svCls) {
+        /* Replace PureDarwin's no-op PDMagnification stubs with real associated-object state + add missing getters/methods */
+        om_replace_or_add(svCls, "allowsMagnification",               (IMP)om_scroll_allowsMagnification,              "c@:");
+        om_replace_or_add(svCls, "setAllowsMagnification:",           (IMP)om_scroll_setAllowsMagnification,           "v@:c");
+        om_replace_or_add(svCls, "magnification",                     (IMP)om_scroll_magnification,                    "d@:");
+        om_replace_or_add(svCls, "setMagnification:",                 (IMP)om_scroll_setMagnification,                 "v@:d");
+        om_replace_or_add(svCls, "maxMagnification",                  (IMP)om_scroll_maxMagnification,                 "d@:");
+        om_replace_or_add(svCls, "setMaxMagnification:",              (IMP)om_scroll_setMaxMagnification,              "v@:d");
+        om_replace_or_add(svCls, "minMagnification",                  (IMP)om_scroll_minMagnification,                 "d@:");
+        om_replace_or_add(svCls, "setMinMagnification:",              (IMP)om_scroll_setMinMagnification,              "v@:d");
+        add_if_missing(svCls,    "setMagnification:centeredAtPoint:", (IMP)om_scroll_setMagnificationCenteredAtPoint,  "v@:d{CGPoint=dd}");
+        add_if_missing(svCls,    "magnifyToFitRect:",                 (IMP)om_scroll_magnifyToFitRect,                 "v@:{CGRect={CGPoint=dd}{CGSize=dd}}");
+        add_if_missing(svCls,    "usesPredominantAxisScrolling",      (IMP)om_scroll_usesPredominantAxis,              "c@:");
+        add_if_missing(svCls,    "setUsesPredominantAxisScrolling:",  (IMP)om_scroll_setUsesPredominantAxis,           "v@:c");
+    }
+
+    Class vCls = objc_getClass("NSView");
+    if (vCls) {
+        add_if_missing(vCls, "canDrawSubviewsIntoLayer",      (IMP)om_view_canDrawSubviewsIntoLayer,    "c@:");
+        add_if_missing(vCls, "setCanDrawSubviewsIntoLayer:",  (IMP)om_view_setCanDrawSubviewsIntoLayer, "v@:c");
+        add_if_missing(vCls, "layerUsesCoreImageFilters",     (IMP)om_view_usesCIFilters,               "c@:");
+        add_if_missing(vCls, "setLayerUsesCoreImageFilters:", (IMP)om_view_setUsesCIFilters,            "v@:c");
+    }
+
+    Class caCls = objc_getClass("CALayer");
+    if (caCls) {
+        add_if_missing(caCls, "presentationLayer",     (IMP)om_calayer_self_layer,  "@@:");
+        add_if_missing(caCls, "modelLayer",            (IMP)om_calayer_self_layer,  "@@:");
+        add_if_missing(caCls, "convertRect:fromLayer:",(IMP)om_calayer_convertRect, "{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}@");
+        add_if_missing(caCls, "convertRect:toLayer:",  (IMP)om_calayer_convertRect, "{CGRect={CGPoint=dd}{CGSize=dd}}@:{CGRect={CGPoint=dd}{CGSize=dd}}@");
+    }
+
+    Class valCls = objc_getClass("NSValue");
+    if (valCls) {
+        add_if_missing(valCls,       "CATransform3DValue",       (IMP)om_nsvalue_CATransform3DValue,       "{OM_CATransform3D=dddddddddddddddd}@:");
+        add_class_if_missing(valCls, "valueWithCATransform3D:",  (IMP)om_nsvalue_valueWithCATransform3D,   "@@:{OM_CATransform3D=dddddddddddddddd}");
+    }
+
+    fprintf(stderr, "[OpenMac] Installed NSScrollView magnification + AirSpace batch fixes\n");
+}

@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "file": "libOpenMacAppKitCompat.dylib",
+      "target": "/usr/lib/libOpenMacAppKitCompat.dylib",
+      "sha256": "dd0328e87fc5fb20a0a49ba0f7e52a681e4856f8fa7138ea6a8a30f9d46b3765",
+      "size": 33736
+    },
+    {
+      "file": "AppKit",
+      "target": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "sha256": "d614aba115267db6a32f74c7b8fc73403d9e4e8e36514248c326143b98ab53b0",
+      "previous": "785667c13cf0fbc1c0e73498e8ca0f89112c5fdc982caeaa7f4bfaa00ebff5a7",
+      "size": 4152
+    },
+    {
+      "file": "libOpenMacSandboxExtCompat.dylib",
+      "target": "/usr/lib/libOpenMacSandboxExtCompat.dylib",
+      "sha256": "5721a3df1cad7ad4993f886b1a9f96ce6e16c9c910f4e7fcff738df7a3bac4bb",
+      "size": 17304
+    },
+    {
+      "file": "libSystem.B.dylib",
+      "target": "/usr/lib/libSystem.B.dylib",
+      "sha256": "ecb8ce152f14421865fe73883e462a3c541882390d79c52f0d0834e3800b8ba0",
+      "previous": "1a083b46cb0bf9863a37dbdb72bec96df3ff49ab8de151ebe214b40221fca1a3",
+      "size": 111136
+    },
+    {
+      "file": "SkyLight",
+      "target": "/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight",
+      "sha256": "f22061165e550d7886ff043df34042e30a41f8666db1423ad3e0d03a1ef26bc7",
+      "previous": "91e94df1cfd3d5310d754add5005303d9cd9738557e65db2b3add4d71d6e83d9",
+      "size": 16776
+    }
+  ],
+  "version": "3.2",
+  "verified_launch_flags": [
+    "--no-sandbox",
+    "--disable-gpu",
+    "--disable-gpu-compositing",
+    "--enable-features=NetworkServiceInProcess2",
+    "--disable-crash-reporter",
+    "--disable-dev-shm-usage",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-background-networking",
+    "--disable-sync",
+    "--window-size=1024,700",
+    "--window-position=80,60"
+  ]
+}
