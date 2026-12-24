@@ -1,0 +1,23 @@
+{
+  "name": "OpenMacOS Liquid Glass logo",
+  "source": "assets/logo/source/openmacos-logo.jpg",
+  "png": [
+    "assets/logo/png/openmacos-16.png",
+    "assets/logo/png/openmacos-32.png",
+    "assets/logo/png/openmacos-64.png",
+    "assets/logo/png/openmacos-128.png",
+    "assets/logo/png/openmacos-256.png",
+    "assets/logo/png/openmacos-512.png",
+    "assets/logo/png/openmacos-1024.png"
+  ],
+  "svg": "assets/logo/svg/openmacos-logo.svg",
+  "iconset": "assets/logo/iconset/OpenMacOS.iconset",
+  "icns": "assets/logo/icns/OpenMacOS.icns",
+  "wallpaper": "assets/wallpaper/openmacos-desktop.png",
+  "usage": [
+    "menu bar system button",
+    "dock launcher / About badge",
+    "About OpenMacOS panel",
+    "login, boot, and lock screen branding"
+  ]
+}
