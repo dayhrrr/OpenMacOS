@@ -10,6 +10,9 @@ compatibility/0.14/**/__pycache__/
 # (see compatibility/0.14/hardware/mt7902/src-build/shim-include/README.md)
 compatibility/0.14/hardware/mt7902/src-build/shim-include/IOKit/
 
+# Local PureDarwin image, SDK extract, and app downloads used for VM tests
+openmacos-work/
+
 # Never commit VM images, app bundles, or compiled Mach-O/kext outputs
 *.img
 *.qcow2

@@ -176,6 +176,17 @@ paths; edit those paths or pass explicit arguments before using them elsewhere.
   blobs come from upstream `linux-firmware` and are not included.
 - **MT7902 host unit tests**: `bash hardware/mt7902/driver-src/build-mt7902.sh`.
 
+## Liquid Glass on the real desktop
+
+The real OpenMacOS desktop draws app title bars with AppKit's `NSThemeFrame`. `providers/liquid-glass` redraws those title bars as Liquid Glass, so the wallpaper shows through real windows such as Terminal. The menu bar, Dock, and Finder also read `themes/LiquidGlass.plist`.
+
+```sh
+OPENMAC_SDK=/path/to/sdk bash compatibility/0.14/providers/liquid-glass/build-liquid-glass.sh
+python3 compatibility/0.14/tools/install-liquid-glass.py puredarwin-2026.12.img puredarwin-liquid-glass.img
+```
+
+Boot the new image. AppKit loads the glass renderer, so Terminal and other real AppKit windows pick up the glass title bars on the next desktop session.
+
 ## 7. Running in QEMU
 
 There is no one-command "boot everything" script yet. The flow used by the
