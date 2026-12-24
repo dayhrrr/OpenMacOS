@@ -24,7 +24,7 @@ struct omw_a64_cpu {
     int exit_code;
     char out[4096];
     size_t out_len;
-    const uint8_t *image;
+    uint8_t *image_rw;
     size_t image_len;
 };
 
@@ -137,10 +137,15 @@ omw_a64_cpu *omw_a64_load(const uint8_t *data, size_t len) {
     if (!c) return NULL;
     c->mem = calloc(1, MEM_SIZE);
     if (!c->mem) { free(c); return NULL; }
-    c->image = slice;
+    c->image_rw = malloc(slen);
+    if (!c->image_rw) { free(c->mem); free(c); return NULL; }
+    memcpy(c->image_rw, slice, slen);
     c->image_len = slen;
-    map_ctx mc = {c, slice};
-    omw_macho_foreach_segment(slice, slen, map_seg, &mc);
+    map_ctx mc = {c, c->image_rw};
+    omw_macho_foreach_segment(c->image_rw, slen, map_seg, &mc);
+    omw_a64_bind_libsystem(c);
+    mc.data = c->image_rw;
+    omw_macho_foreach_segment(c->image_rw, slen, map_seg, &mc);
     /* LC_MAIN entryoff is a file offset; TEXT typically starts at 0. */
     uint64_t text_vm = c->mem_base ? c->mem_base : 0x100000000ULL;
     c->pc = text_vm + kind.entry;
@@ -153,6 +158,7 @@ omw_a64_cpu *omw_a64_load(const uint8_t *data, size_t len) {
 void omw_a64_destroy(omw_a64_cpu *cpu) {
     if (!cpu) return;
     free(cpu->mem);
+    free(cpu->image_rw);
     free(cpu);
 }
 
@@ -462,6 +468,32 @@ static int step(omw_a64_cpu *c) {
     c->exited = 1;
     c->exit_code = 127;
     return 1;
+}
+
+static uint64_t libsystem_resolve(const char *name, void *ctx) {
+    omw_a64_cpu *c = ctx;
+    uint64_t base = c->mem_base + 0x800000;
+    if (!name) return 0;
+    if (!strcmp(name, "___stack_chk_guard") || !strcmp(name, "__stack_chk_guard"))
+        return base;
+    if (!strcmp(name, "___stack_chk_fail") || !strcmp(name, "__stack_chk_fail"))
+        return base + 16;
+    if (!strcmp(name, "_malloc")) return base + 32;
+    if (!strcmp(name, "_memcpy")) return base + 48;
+    return 0;
+}
+
+int omw_a64_bind_libsystem(omw_a64_cpu *cpu) {
+    if (!cpu || !cpu->image_rw) return -1;
+    uint64_t base = cpu->mem_base + 0x800000;
+    /* Install a tiny libSystem island in the mapped window. */
+    uint64_t guard = 0xC0DEC0DE5A5A5A5AULL;
+    if (base + 64 < cpu->mem_base + MEM_SIZE) {
+        memcpy(cpu->mem + (base - cpu->mem_base), &guard, 8);
+        uint32_t loop = 0x14000000; /* b . */
+        memcpy(cpu->mem + (base + 16 - cpu->mem_base), &loop, 4);
+    }
+    return omw_dyld_apply_chained(cpu->image_rw, cpu->image_len, 0, libsystem_resolve, cpu);
 }
 
 int omw_a64_run(omw_a64_cpu *cpu, uint64_t max_steps) {

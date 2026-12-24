@@ -418,6 +418,15 @@ int omw_screencapture_allowed(void);
 int omw_present_layers(omw_layer *root, omw_cgctx *fb);
 int omw_present_ppm_bytes(omw_cgctx *fb, uint8_t **out, size_t *len);
 
+/* ---------- SwiftUI hosting runtime ---------- */
+typedef struct omw_swiftui_host omw_swiftui_host;
+omw_swiftui_host *omw_swiftui_host_create(omw_float width, omw_float height);
+void omw_swiftui_host_destroy(omw_swiftui_host *h);
+void omw_swiftui_host_set_root(omw_swiftui_host *h, omw_view *root);
+int omw_swiftui_host_render(omw_swiftui_host *h);
+omw_cgctx *omw_swiftui_host_framebuffer(omw_swiftui_host *h);
+int omw_gpu_present(omw_cgctx *fb, uint8_t **ppm, size_t *len);
+
 #ifdef __cplusplus
 }
 #endif

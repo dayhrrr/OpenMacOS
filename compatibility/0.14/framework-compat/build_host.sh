@@ -68,6 +68,19 @@ ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main -o build/a64/
 ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main -o build/a64/hello build/a64/hello.o
 ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main -o build/a64/sum build/a64/sum.o
 ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main -o build/a64/more build/a64/more.o
+# dyld-linked ARM64 binary that needs chained fixups + libSystem
+clang-19 -target arm64-apple-macos26.5 -O2 -fPIC -ffreestanding -c translate/libsystem_arm64.c -o build/a64/libsystem_arm64.o
+ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -dylib -install_name /usr/lib/libSystem.B.dylib \
+  build/a64/libsystem_arm64.o -o build/a64/libSystem.B.dylib
+clang-19 -target arm64-apple-macos26.5 -O0 -c build/a64/more.c -o build/a64/more_dyld.o
+ld64.lld-19 -arch arm64 -platform_version macos 26.5 26.5 -e _main \
+  build/a64/more_dyld.o build/a64/libSystem.B.dylib -o build/a64/more_dyld
+set +e
+./build/host/omw-run build/a64/more_dyld | tee /tmp/omw-dyld.out
+dyld_rc=${PIPESTATUS[0]}
+set -e
+grep -q 'exit=34' /tmp/omw-dyld.out
+[[ "$dyld_rc" -eq 34 ]]
 ./build/host/test_translate build/a64/ret42 build/a64/hello build/a64/sum
 ./build/host/omw-run build/a64/hello
 set +e

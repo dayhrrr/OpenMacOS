@@ -43,6 +43,9 @@ int omw_a64_translate_insn(uint32_t insn, uint64_t pc, uint8_t *out, size_t cap)
 int omw_a64_run_translated(omw_a64_cpu *cpu, uint64_t max_steps);
 
 int omw_dyld_list_undefined(const uint8_t *data, size_t len, char *out, size_t cap);
+int omw_dyld_apply_chained(uint8_t *image, size_t len, uint64_t slide,
+                           uint64_t (*resolver)(const char *name, void *ctx), void *ctx);
+int omw_a64_bind_libsystem(omw_a64_cpu *cpu);
 
 #ifdef __cplusplus
 }

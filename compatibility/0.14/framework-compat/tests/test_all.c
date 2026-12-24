@@ -307,6 +307,16 @@ int main(void) {
     uint8_t *ppm = NULL; size_t ppmlen = 0;
     CHECK(omw_present_ppm_bytes(fb, &ppm, &ppmlen) == 0 && ppmlen > 16 && ppm[0] == 'P', "present ppm");
     free(ppm);
+
+    omw_swiftui_host *host = omw_swiftui_host_create(80, 40);
+    omw_view *swiftstack = omw_view_stack(OMW_VIEW_VSTACK, 2);
+    omw_view_add_child(swiftstack, omw_view_text("SwiftUI", 10));
+    omw_swiftui_host_set_root(host, swiftstack);
+    CHECK(omw_swiftui_host_render(host) == 0, "swiftui runtime render");
+    uint8_t *gp = NULL; size_t glen = 0;
+    CHECK(omw_gpu_present(omw_swiftui_host_framebuffer(host), &gp, &glen) == 0 && glen > 16, "gpu present");
+    free(gp);
+    omw_swiftui_host_destroy(host);
     omw_cg_bitmap_destroy(fb);
     omw_layer_destroy(layerwin);
 

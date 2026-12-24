@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T07:12:38.662841+00:00",
+  "generated_at": "2026-12-24T07:22:36.032123+00:00",
   "status_legend": [
     "missing",
     "placeholder",
@@ -46322,7 +46322,7 @@
     {
       "name": "host_unit_tests",
       "ok": true,
-      "output": "79 passed, 0 failed\nobjc foundation tests ok\nhello arm64\ntranslate tests ok\nfat=0 x86_64=0 arm64=1 entry=0x290\ntranslated mov x0,#42 -> 17 x86 bytes\nhello arm64\nexit=0 x0=0 stdout=hello arm64\n\nfat=0 x86_64=0 arm64=1 entry=0x2e0\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=55 x0=55 stdout=\nfat=0 x86_64=0 arm64=1 entry=0x350\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=34 x0=34 stdout=\n{\"symbols\": 1991, \"metadata_exports\": 692, \"function_exports\": 1299, \"dylib\": \"build/swift-abi/SwiftUI\"}\n1991\nhost tests ok\n"
+      "output": "81 passed, 0 failed\nobjc foundation tests ok\nfat=0 x86_64=0 arm64=1 entry=0x470\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=34 x0=34 stdout=\nhello arm64\ntranslate tests ok\nfat=0 x86_64=0 arm64=1 entry=0x290\ntranslated mov x0,#42 -> 17 x86 bytes\nhello arm64\nexit=0 x0=0 stdout=hello arm64\n\nfat=0 x86_64=0 arm64=1 entry=0x2e0\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=55 x0=55 stdout=\nfat=0 x86_64=0 arm64=1 entry=0x350\ntranslated mov x0,#42 -> 17 x86 bytes\nexit=34 x0=34 stdout=\n{\"symbols\": 1991, \"metadata_exports\": 692, \"function_exports\": 1299, \"dylib\": \"build/swift-abi/SwiftUI\"}\n1991\nhost tests ok\n"
     },
     {
       "name": "darwin_macho_build",
