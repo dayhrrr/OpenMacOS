@@ -12,41 +12,41 @@
   },
   "artifacts": {
     "kext_binary": {
-      "path": "/workspace/openmacos-work/parallel-mt7902/out/System/Library/Extensions/PDFBSDmt7902.kext/Contents/MacOS/PDFBSDmt7902",
+      "path": "build/PDFBSDmt7902.kext/Contents/MacOS/PDFBSDmt7902",
       "install_path": "/System/Library/Extensions/PDFBSDmt7902.kext/Contents/MacOS/PDFBSDmt7902",
       "bytes": 459408,
-      "sha256": "9609ccf218d08604715160c0ebbff59d2f7477f5b72bd44b77c47f1cb43c14fc"
+      "sha256": "9609ccf218d08604715160c0ebbff59d2f7477f5b72bd44b77c47f1cb43c14fc",
+      "note": "Historical hash from the December 23, 2026 local kext build. Rebuild from source; do not expect this binary in git."
     },
     "kext_plist": {
-      "path": "/workspace/openmacos-work/parallel-mt7902/out/System/Library/Extensions/PDFBSDmt7902.kext/Contents/Info.plist",
-      "install_path": "/System/Library/Extensions/PDFBSDmt7902.kext/Contents/Info.plist",
-      "bytes": 2517,
-      "sha256": "87ddbe624a3a5821896a65f141bf5f3fa71fb43dcdbcb34e2cc00a76230045e7"
+      "path": "hardware/mt7902/driver-src/fbsdkpi-port/Info.plist",
+      "install_path": "/System/Library/Extensions/PDFBSDmt7902.kext/Contents/Info.plist"
     },
     "patch_file": {
-      "path": "/workspace/openmacos-work/parallel-mt7902/out/patches/mt76-puredarwin.patch",
-      "install_path": "/patches/mt76-puredarwin.patch",
-      "bytes": 5586,
-      "sha256": "f5e92956319731292eb00925b81de8b24e913d75847e7d8e8f246270c64f4d8c"
+      "path": "compatibility/0.14/hardware/mt7902/patches/mt76-puredarwin.patch",
+      "install_path": "/patches/mt76-puredarwin.patch"
     },
     "firmware": [
       {
-        "path": "/workspace/openmacos-work/parallel-mt7902/out/Library/Firmware/mediatek/WIFI_MT7902_patch_mcu_1_1_hdr.bin",
+        "source": "linux-firmware mediatek/WIFI_MT7902_patch_mcu_1_1_hdr.bin",
         "install_path": "/Library/Firmware/mediatek/WIFI_MT7902_patch_mcu_1_1_hdr.bin",
         "bytes": 119328,
-        "sha256": "d73ba9e982f781221a2b9f10c42031f20a9dce046929fc0d55c791a417efe30a"
+        "sha256": "d73ba9e982f781221a2b9f10c42031f20a9dce046929fc0d55c791a417efe30a",
+        "redistributed": false
       },
       {
-        "path": "/workspace/openmacos-work/parallel-mt7902/out/Library/Firmware/mediatek/WIFI_RAM_CODE_MT7902_1.bin",
+        "source": "linux-firmware mediatek/WIFI_RAM_CODE_MT7902_1.bin",
         "install_path": "/Library/Firmware/mediatek/WIFI_RAM_CODE_MT7902_1.bin",
         "bytes": 716944,
-        "sha256": "b5958ac72c71fb8405e080f52d378d02b484812b9f1010c8843727056bbfc998"
+        "sha256": "b5958ac72c71fb8405e080f52d378d02b484812b9f1010c8843727056bbfc998",
+        "redistributed": false
       },
       {
-        "path": "/workspace/openmacos-work/parallel-mt7902/out/Library/Firmware/mediatek/BT_RAM_CODE_MT7902_1_1_hdr.bin",
+        "source": "linux-firmware mediatek/BT_RAM_CODE_MT7902_1_1_hdr.bin",
         "install_path": "/Library/Firmware/mediatek/BT_RAM_CODE_MT7902_1_1_hdr.bin",
         "bytes": 509320,
-        "sha256": "4f53b5e02fbd933172e18caf952bda410a877eaad00561781528cb4aff58dc38"
+        "sha256": "4f53b5e02fbd933172e18caf952bda410a877eaad00561781528cb4aff58dc38",
+        "redistributed": false
       }
     ]
   },
@@ -56,7 +56,9 @@
     "unresolved_mt76_symbols": 0,
     "total_dynamic_imports": 648,
     "real_firmware_parsed_ok": true,
-    "host_unit_tests_passed": "5/5",
+    "host_unit_tests_passed": "7/7",
+    "mcu_download_protocol": "connac2",
+    "nondl_region_skipped": true,
     "physical_acer_hardware_tested": false
   },
   "hardware_test_steps": [

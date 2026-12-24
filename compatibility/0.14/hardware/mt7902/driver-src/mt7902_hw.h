@@ -25,12 +25,16 @@ typedef enum {
     MT7902_ERR_FW_BOUNDS = -6,
     MT7902_ERR_NO_MEM = -7,
     MT7902_ERR_UNMAPPED_ADDR = -8,
+    MT7902_ERR_MCU = -9,
+    MT7902_ERR_NO_FW = -10,
 } mt7902_status_t;
 
 struct mt7902_bus_ops {
     uint32_t (*rr)(void *ctx, uint32_t bar_offset);
     void     (*wr)(void *ctx, uint32_t bar_offset, uint32_t val);
     void     (*udelay)(void *ctx, uint32_t usec);
+    /* Optional: translate a 32-bit DMA address to a CPU pointer (host tests / kext). */
+    void    *(*dma_ptr)(void *ctx, uint32_t dma_addr, uint32_t len);
 };
 
 struct mt7902_ring {
@@ -68,6 +72,7 @@ struct mt7902_fw_region_info {
     uint8_t  type;
     uint8_t  feature_set;
     bool     override_addr;
+    bool     non_dl;
 };
 
 struct mt7902_fw_parsed {
@@ -109,6 +114,23 @@ struct mt7902_dev {
     struct mt7902_ring    tx_fwdl;
     struct mt7902_ring    rx_mcu;
     struct mt7902_ring    rx_data;
+
+    uint8_t              *mcu_tx_buf;
+    uint32_t              mcu_tx_dma;
+    uint32_t              mcu_tx_cap;
+    uint8_t              *rx_mcu_buf;
+    uint32_t              rx_mcu_dma;
+    uint32_t              rx_mcu_buf_len;
+    uint32_t              last_mcu_status;
+};
+
+struct mt7902_fw_bundle {
+    uint8_t *patch;
+    size_t   patch_len;
+    uint8_t *wm;
+    size_t   wm_len;
+    uint8_t *bt;
+    size_t   bt_len;
 };
 
 /* PCI matching helper */
@@ -137,6 +159,8 @@ mt7902_status_t mt7902_ring_enqueue(struct mt7902_dev *dev, struct mt7902_ring *
                                     uint32_t buf1_dma, uint16_t len1,
                                     bool kick_hw);
 uint32_t        mt7902_ring_reap(struct mt7902_ring *ring, uint32_t budget);
+mt7902_status_t mt7902_rx_fill(struct mt7902_dev *dev, struct mt7902_ring *ring,
+                               uint32_t buf_dma, uint16_t buf_len);
 
 /* Firmware parsers (Connac2 ROM patch + RAM image) */
 mt7902_status_t mt7902_parse_rom_patch(const uint8_t *buf, size_t len, struct mt7902_patch_parsed *out);
@@ -150,7 +174,25 @@ mt7902_status_t mt7902_fwdl_enqueue_region(struct mt7902_dev *dev, uint32_t targ
                                            uint32_t region_len, uint32_t dl_mode,
                                            uint32_t dma_scratch_base, uint32_t *chunks_sent);
 
-/* End-to-end hardware bring-up & teardown */
+/* Connac2 MCU firmware download (openwrt/mt76 mt76_connac2_load_patch / load_ram) */
+void            mt7902_attach_mcu_bufs(struct mt7902_dev *dev,
+                                       uint8_t *tx_buf, uint32_t tx_dma, uint32_t tx_cap,
+                                       uint8_t *rx_buf, uint32_t rx_dma, uint32_t rx_len);
+mt7902_status_t mt7902_mcu_send(struct mt7902_dev *dev, uint8_t cid,
+                                const void *payload, size_t payload_len, bool wait_resp);
+mt7902_status_t mt7902_download_firmware(struct mt7902_dev *dev,
+                                         const uint8_t *patch_buf, size_t patch_len,
+                                         const uint8_t *fw_buf, size_t fw_len);
+
+/* Firmware discovery (never redistributes blobs; caller supplies a directory) */
+bool            mt7902_usb_bt_match(uint16_t vendor_id, uint16_t product_id);
+mt7902_status_t mt7902_parse_bt_fw(const uint8_t *buf, size_t len);
+mt7902_status_t mt7902_fw_search_paths(const char *filename, char *out, size_t out_sz);
+mt7902_status_t mt7902_load_firmware_dir(const char *dir, struct mt7902_fw_bundle *out);
+void            mt7902_free_firmware(struct mt7902_fw_bundle *fw);
+
+/* Probe without firmware, then full bring-up & teardown */
+mt7902_status_t mt7902_hw_probe(struct mt7902_dev *dev);
 mt7902_status_t mt7902_hw_init(struct mt7902_dev *dev,
                                const uint8_t *patch_buf, size_t patch_len,
                                const uint8_t *fw_buf, size_t fw_len,

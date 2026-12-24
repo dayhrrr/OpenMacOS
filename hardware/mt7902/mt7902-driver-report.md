@@ -16,11 +16,11 @@
    - `mediatek/BT_RAM_CODE_MT7902_1_1_hdr.bin` (Bluetooth USB controller firmware)
 3. **Shortest real path on PureDarwin 2026.12 is `fbsdkpi` + `linuxkpi` + `net80211` (`PDFBSDmt7902.kext`):** Inspecting PureDarwin's `src/Kernel/fbsdkpi/fbsdkpi.cmake` and `src/Kernel/Extensions/PDFBSDiwlwifi/CMakeLists.txt` shows PureDarwin **already ships a full LinuxKPI + `linux_80211` + FreeBSD `net80211` + `pd_wpa.c` wireless stack** that runs upstream Linux `mac80211` PCIe drivers (`iwlwifi`, `rtw89`) directly as PureDarwin kexts with `wifiutil` and Argon menu-bar support. PureDarwin does **not** ship Apple's proprietary `IO80211Family` or `Skywalk`.
 4. **What is built & verified here:**
-   - A real, portable C99 MT7902 hardware/firmware/WFDMA0/MCU core (`driver-src/mt7902_regs.h`, `mt7902_hw.h`, `mt7902_hw.c`) grounded 100% in `openwrt/mt76` (`BSD-3-Clause-Clear`), verified by 5 host unit test suites with a virtual MT7902 MMIO/WFDMA0 simulator (`test_mt7902.c`, compiled with `gcc -Wall -Wextra -Werror`).
+   - A real, portable C99 MT7902 hardware/firmware/WFDMA0/MCU core (`driver-src/mt7902_regs.h`, `mt7902_hw.h`, `mt7902_hw.c`) grounded 100% in `openwrt/mt76` (`BSD-3-Clause-Clear`), verified by 7 host unit test suites with a virtual MT7902 MMIO/WFDMA0 simulator (`test_mt7902.c`, compiled with `gcc -Wall -Wextra -Werror`). Firmware download now follows the Connac2 MCU sequence (`PATCH_SEM_CONTROL`, `PATCH_START_REQ` at `0x900000`, `FW_SCATTER`, `PATCH_FINISH_REQ`, RAM `TARGET_ADDRESS_LEN_REQ`, `FW_START_REQ`) and skips `FW_FEATURE_NON_DL` regions.
    - A native Darwin/XNU IOKit `IOEthernetController` + `IOPCIDevice` kext binding (`driver-src/PDMT7902Controller.hpp/.cpp`, `Info.plist`).
    - A PureDarwin `fbsdkpi` port blueprint (`driver-src/fbsdkpi-port/CMakeLists.txt`, `Info.plist`, `glue.c`) modeled directly after `PDFBSDiwlwifi`.
 5. **What is NOT yet done (brutally honest):**
-   - No `.kext` binary was linked on this Linux box because `clang++` (Darwin target) and PureDarwin's `IOPCIFamily` / `IONetworkingFamily` / `fbsdkpi` kernel headers (which live in the PureDarwin source tree, not in `/workspace/openmacos-work/sdk`) are not present here.
+   - No `.kext` binary was linked on this Linux box because a complete Darwin kext sysroot (`Kernel.framework` plus PureDarwin `IOPCIFamily` / `IONetworkingFamily` / `fbsdkpi` headers) is not installed. Set `PUREDARWIN_SRC` and `PUREDARWIN_SDK` when those trees are available.
    - **No real radio association, scanning, or DHCP has been tested on physical Acer Aspire A315-24P hardware yet.** Real hardware testing is required once the kext is built inside PureDarwin's Nix/CMake tree.
 
 ---
@@ -65,7 +65,7 @@ Verified from `openwrt/mt76/mt7921/pci.c` lines 203-215 and `mt7921/mt7921.h` li
 ## 4. PureDarwin 2026.12 Kernel & SDK Findings
 
 1. **Kernel Version:** Darwin 25.5.0 / XNU 12377 (`PureDarwin/PureDarwin` commit `4edd63a20f65ca941233ee7cd4da01fe5e4f0953`).
-2. **What is in `/workspace/openmacos-work/sdk`:**
+2. **What is in a PureDarwin 2026.12 extracted SDK (`OPENMAC_SDK` / `PUREDARWIN_SDK`):**
    - Core `Kernel.framework/Versions/A/Headers/IOKit/` (`IOService.h`, `IOBufferMemoryDescriptor.h`, `IOInterruptEventSource.h`, `IOWorkLoop.h`, `IODMACommand.h`, etc.).
    - **Missing from extracted SDK:** `IOKit/pci/IOPCIDevice.h` (lives in PureDarwin source at `src/Kernel/Extensions/IOPCIFamily/include`) and `IOKit/network/IOEthernetController.h` (lives in `src/Kernel/Extensions/IONetworkingFamily`).
    - **Absent by design on PureDarwin:** Apple's proprietary `IO80211Family` and `Skywalk`.
@@ -99,7 +99,7 @@ Verified from `openwrt/mt76/mt7921/pci.c` lines 203-215 and `mt7921/mt7921.h` li
 
 Following owner approval, we fetched PureDarwin `4edd63a20f65ca941233ee7cd4da01fe5e4f0953` (sparse kernel/fbsdkpi/IO80211Family/IOPCIFamily/IONetworkingFamily checkout), `openwrt/mt76` `ddead0a725dee429bfd4a07be0402c880325ae27`, and official `linux-firmware` `b50f6f2c307df1b7338fae0122ba8fc37df819e7` blobs, and compiled/linked the real `x86_64` Mach-O kext using `clang-19`, `clang++-19`, and `ld64.lld-19`:
 
-- **Built Kext Binary:** `/workspace/openmacos-work/parallel-mt7902/out/System/Library/Extensions/PDFBSDmt7902.kext/Contents/MacOS/PDFBSDmt7902`
+- **Built Kext Binary (historical local build, not in git):** `PDFBSDmt7902.kext/Contents/MacOS/PDFBSDmt7902`
   - Format: `Mach-O 64-bit x86_64 MH_BUNDLE` (`NOUNDEFS DYLDLINK TWOLEVEL`, matching PureDarwin `cmake/kext.cmake`)
   - Size: `459,408` bytes | SHA-256: `9609ccf218d08604715160c0ebbff59d2f7477f5b72bd44b77c47f1cb43c14fc`
   - Sources compiled: **26 upstream `openwrt/mt76` files** (`mmio.c`, `util.c`, `dma.c`, `mac80211.c`, `eeprom.c`, `tx.c`, `agg-rx.c`, `mcu.c`, `pci.c`, `scan.c`, `channel.c`, `mt76_connac_mcu.c`, `mt76_connac_mac.c`, `mt76_connac3_mac.c`, `mt792x_core.c`, `mt792x_mac.c`, `mt792x_dma.c`, `mt792x_acpi_sar.c`, `mt7921/pci.c`, `mt7921/pci_mac.c`, `mt7921/pci_mcu.c`, `mt7921/init.c`, `mt7921/main.c`, `mt7921/mac.c`, `mt7921/mcu.c`, `mt7921/regd.c`) — **100% verified `SPDX-License-Identifier: BSD-3-Clause-Clear` (zero GPL files)** — plus PureDarwin's real `PDFBSDEthernet.cpp`, `PDFBSDWlan.cpp` (`IO80211Controller` / `apple80211Request`), `pd_fbsd_driver_record.c`, `glue.c`, and `kmod_info.c`.
@@ -109,5 +109,14 @@ Following owner approval, we fetched PureDarwin `4edd63a20f65ca941233ee7cd4da01f
   - `WIFI_MT7902_patch_mcu_1_1_hdr.bin` — `119,328` bytes | SHA-256 `d73ba9e982f781221a2b9f10c42031f20a9dce046929fc0d55c791a417efe30a` (parsed cleanly by `mt7902_parse_rom_patch`: `ALPS`, `hw_sw_ver=0x8a108a10`, 1 AES region `0x00900000`, 119,168 bytes)
   - `WIFI_RAM_CODE_MT7902_1.bin` — `716,944` bytes | SHA-256 `b5958ac72c71fb8405e080f52d378d02b484812b9f1010c8843727056bbfc998` (parsed cleanly by `mt7902_parse_ram_fw`: 4 regions, `override=0x00918400`)
   - `BT_RAM_CODE_MT7902_1_1_hdr.bin` — `509,320` bytes | SHA-256 `4f53b5e02fbd933172e18caf952bda410a877eaad00561781528cb4aff58dc38`
-- **Manifest:** `/workspace/openmacos-work/parallel-mt7902/out/manifest-mt7902.json`.
+- **Manifest:** `compatibility/0.14/hardware/mt7902/manifest-mt7902.json`.
 - **Honest Remaining Blocker:** Real AuxKC linking (`kc-builder` inside a PureDarwin image build) and **physical Acer Aspire A315-24P laptop testing** (probe, live firmware download, `wifiutil scan`, WPA2 association, DHCP) have NOT been executed yet because this box has no physical MT7902 PCIe hardware.
+
+---
+
+## 7. Continuation (December 24, 2026)
+
+- Connac2 MCU firmware download is implemented in the portable core and covered by the simulated bring-up test.
+- Official linux-firmware blobs were re-fetched locally (not committed) and parsed: patch 119328 bytes, WM 716944 bytes with 3 downloadable regions + 1 `FW_FEATURE_NON_DL` region, BT 509320 bytes with `ALPS` header.
+- Bluetooth USB ID for the Acer combo is `13d3:3594`. Firmware upload for BT is still unimplemented.
+- Host tests: 7/7. Physical association remains unverified.

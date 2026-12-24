@@ -59,6 +59,8 @@ private:
     IOBufferMemoryDescriptor *fRxMcuMem;
     IOBufferMemoryDescriptor *fRxDataMem;
     IOBufferMemoryDescriptor *fFwdlScratchMem;
+    IOBufferMemoryDescriptor *fMcuTxMem;
+    IOBufferMemoryDescriptor *fMcuRxMem;
 
     struct mt7902_dev         fHw;
     bool                      fAttached;
