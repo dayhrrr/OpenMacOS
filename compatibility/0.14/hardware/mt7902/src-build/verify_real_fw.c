@@ -15,13 +15,27 @@ static uint8_t *slurp(const char *path, size_t *out_len) {
     return buf;
 }
 
-int main(void) {
+/* Usage: verify_real_fw [patch_mcu.bin] [ram_code.bin]
+ * Defaults: $MT7902_FW_DIR/{WIFI_MT7902_patch_mcu_1_1_hdr.bin,WIFI_RAM_CODE_MT7902_1.bin}
+ * (firmware blobs come from upstream linux-firmware and are not in this repository), else the
+ * original author path under /workspace/openmacos-work/parallel-mt7902/out/Library/Firmware/mediatek/. */
+int main(int argc, char **argv) {
+    static char patch_buf[4096], fw_buf[4096];
+    const char *fw_dir = getenv("MT7902_FW_DIR");
     const char *patch_path = "/workspace/openmacos-work/parallel-mt7902/out/Library/Firmware/mediatek/WIFI_MT7902_patch_mcu_1_1_hdr.bin";
     const char *fw_path    = "/workspace/openmacos-work/parallel-mt7902/out/Library/Firmware/mediatek/WIFI_RAM_CODE_MT7902_1.bin";
+    if (fw_dir && *fw_dir) {
+        snprintf(patch_buf, sizeof patch_buf, "%s/WIFI_MT7902_patch_mcu_1_1_hdr.bin", fw_dir);
+        snprintf(fw_buf, sizeof fw_buf, "%s/WIFI_RAM_CODE_MT7902_1.bin", fw_dir);
+        patch_path = patch_buf;
+        fw_path = fw_buf;
+    }
+    if (argc > 1) patch_path = argv[1];
+    if (argc > 2) fw_path = argv[2];
     size_t plen = 0, flen = 0;
     uint8_t *pbuf = slurp(patch_path, &plen);
     uint8_t *fbuf = slurp(fw_path, &flen);
-    if (!pbuf || !fbuf) { fprintf(stderr, "Failed to read firmware files\n"); return 1; }
+    if (!pbuf || !fbuf) { fprintf(stderr, "Failed to read firmware files: %s, %s\n(pass paths as arguments or set MT7902_FW_DIR)\n", patch_path, fw_path); return 1; }
 
     struct mt7902_patch_parsed pp;
     mt7902_status_t st1 = mt7902_parse_rom_patch(pbuf, plen, &pp);

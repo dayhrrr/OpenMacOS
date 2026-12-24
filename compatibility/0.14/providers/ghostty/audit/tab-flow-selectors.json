@@ -1,0 +1,301 @@
+{
+  "_$s7Ghostty11AppDelegateC16ghosttyNewWindow33_73A53EF113C0C433F1075B7224266ED7LLyy10Foundation12NotificationVF": {
+    "all_sels": [],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty11AppDelegateC13ghosttyNewTab33_73A53EF113C0C433F1075B7224266ED7LLyy10Foundation12NotificationVF": {
+    "all_sels": [
+      "window",
+      "windowController"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC15tabBarDidAppear33_2082C0DC0B8A001927485B0B52CEC17BLLyyF": {
+    "all_sels": [
+      "titlebarAccessoryViewControllers",
+      "removeTitlebarAccessoryViewControllerAtIndex:"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC18tabBarDidDisappear33_2082C0DC0B8A001927485B0B52CEC17BLLyyF": {
+    "all_sels": [
+      "styleMask",
+      "titlebarAccessoryViewControllers",
+      "addTitlebarAccessoryViewController:"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC12titlebarFontSo6NSFontCSgvg": {
+    "all_sels": [],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC12titlebarFontSo6NSFontCSgvs": {
+    "all_sels": [],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC18titlebarTextFields33_2082C0DC0B8A001927485B0B52CEC17BLLSaySo11NSTextFieldCGvg": {
+    "all_sels": [
+      "superview",
+      "className"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC17titlebarContainerSo6NSViewCSgvg": {
+    "all_sels": [
+      "styleMask",
+      "contentView",
+      "sharedApplication",
+      "windows",
+      "className",
+      "parentWindow"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC04syncC15TitleAppearance4fontySo6NSFontCSg_tF": {
+    "all_sels": [
+      "setFont:",
+      "frame",
+      "setFrame:",
+      "superview",
+      "bounds",
+      "sizeThatFits:",
+      "setPostsFrameChangedNotifications:",
+      "defaultCenter"
+    ],
+    "missing_from_sdk": [
+      "sizeThatFits:"
+    ]
+  },
+  "_$s7Ghostty14TerminalWindowC7toolbarSo9NSToolbarCSgvgTo": {
+    "all_sels": [
+      "toolbar"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC7toolbarSo9NSToolbarCSgvsTo": {
+    "all_sels": [
+      "setToolbar:"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC7toolbarSo9NSToolbarCSgvW": {
+    "all_sels": [],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC12awakeFromNibyyF": {
+    "all_sels": [
+      "defaultCenter",
+      "postNotificationName:object:",
+      "mainQueue",
+      "addObserverForName:object:queue:usingBlock:",
+      "setTabbingMode:",
+      "delegate",
+      "setTitle:",
+      "styleMask",
+      "setStyleMask:",
+      "setLayoutAttribute:",
+      "setView:",
+      "addTitlebarAccessoryViewController:",
+      "view",
+      "setTranslatesAutoresizingMaskIntoConstraints:",
+      "init",
+      "setOrientation:",
+      "setHuggingPriority:forOrientation:",
+      "setSpacing:",
+      "setAlignment:",
+      "addArrangedSubview:",
+      "tab",
+      "setAccessoryView:",
+      "standardUserDefaults",
+      "valueForKey:",
+      "setLevel:"
+    ],
+    "missing_from_sdk": [
+      "tab"
+    ]
+  },
+  "_$s7Ghostty14TerminalWindowC12awakeFromNibyyFyycfU1_": {
+    "all_sels": [
+      "windowController"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC16tabBarIdentifier_WZ": {
+    "all_sels": [],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC5titleSSvsTo": {
+    "all_sels": [],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC5titleSSvs": {
+    "all_sels": [
+      "title",
+      "setTitle:",
+      "tab",
+      "setAttributedTitle:"
+    ],
+    "missing_from_sdk": [
+      "tab"
+    ]
+  },
+  "_$s7Ghostty14TerminalWindowC04syncC15TitleAppearance4fontySo6NSFontCSg_tFySo11NSTextFieldCXEfU1_yAJcfU0_": {
+    "all_sels": [],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty14TerminalWindowC12titlebarFontSo6NSFontCSgvsTf4gn_n": {
+    "all_sels": [
+      "systemFontSize",
+      "titleBarFontOfSize:",
+      "tab",
+      "setAttributedTitle:"
+    ],
+    "missing_from_sdk": [
+      "tab"
+    ]
+  },
+  "_$s7Ghostty31TitlebarTabsTahoeTerminalWindowC12awakeFromNibyyF": {
+    "all_sels": [
+      "awakeFromNib",
+      "setTitleVisibility:",
+      "initWithIdentifier:",
+      "setDelegate:",
+      "centeredItemIdentifiers",
+      "setCenteredItemIdentifiers:",
+      "setToolbar:",
+      "setToolbarStyle:"
+    ],
+    "missing_from_sdk": [
+      "centeredItemIdentifiers",
+      "setCenteredItemIdentifiers:"
+    ]
+  },
+  "_$s7Ghostty33TitlebarTabsVenturaTerminalWindowC12awakeFromNibyyF": {
+    "all_sels": [
+      "awakeFromNib",
+      "setBackgroundColor:",
+      "colorWithAlphaComponent:"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty22BaseTerminalControllerC13windowDidLoadyyF": {
+    "all_sels": [
+      "windowDidLoad",
+      "window",
+      "styleMask"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty18TerminalControllerC9newWindow_14withBaseConfig0F6ParentAc2AO3AppC_AG20SurfaceConfigurationVSgSo8NSWindowCSgtFZ": {
+    "all_sels": [
+      "windowController",
+      "styleMask",
+      "window",
+      "undoManager"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty18TerminalControllerC6newTab_4from14withBaseConfigACSgA2AO3AppC_So8NSWindowCSgAH20SurfaceConfigurationVSgtFZ": {
+    "all_sels": [
+      "windowController",
+      "window",
+      "isMiniaturized",
+      "deminiaturize:",
+      "tabGroup",
+      "windows",
+      "removeWindow:",
+      "tabbingMode",
+      "init",
+      "setMessageText:",
+      "setInformativeText:",
+      "addButtonWithTitle:",
+      "setAlertStyle:",
+      "beginSheetModalForWindow:completionHandler:",
+      "setSelectedWindow:",
+      "undoManager"
+    ],
+    "missing_from_sdk": [
+      "tabGroup",
+      "removeWindow:",
+      "setSelectedWindow:"
+    ]
+  },
+  "_$s7Ghostty18TerminalControllerC9newWindow_4tree8position11confirmUndo24inheritBackgroundOpacityAc2AO3AppC_AA9SplitTreeVyAI11SurfaceViewCGSo7CGPointVSgS2bSgtFZ": {
+    "all_sels": [
+      "undoManager"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty18TerminalControllerC9newWindow_14withBaseConfig0F6ParentAc2AO3AppC_AG20SurfaceConfigurationVSgSo8NSWindowCSgtFZyycfU0_": {
+    "all_sels": [
+      "window",
+      "styleMask",
+      "activateIgnoringOtherApps:"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty18TerminalControllerC9newWindow_14withBaseConfig0F6ParentAc2AO3AppC_AG20SurfaceConfigurationVSgSo8NSWindowCSgtFZyACcfU1_": {
+    "all_sels": [
+      "disableUndoRegistration",
+      "enableUndoRegistration"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty18TerminalControllerC9newWindow_14withBaseConfig0F6ParentAc2AO3AppC_AG20SurfaceConfigurationVSgSo8NSWindowCSgtFZyACcfU1_yAIcfU0_": {
+    "all_sels": [],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty18TerminalControllerC9newWindow_4tree8position11confirmUndo24inheritBackgroundOpacityAc2AO3AppC_AA9SplitTreeVyAI11SurfaceViewCGSo7CGPointVSgS2bSgtFZyACcfU0_": {
+    "all_sels": [
+      "disableUndoRegistration",
+      "enableUndoRegistration"
+    ],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty18TerminalControllerC9newWindow_4tree8position11confirmUndo24inheritBackgroundOpacityAc2AO3AppC_AA9SplitTreeVyAI11SurfaceViewCGSo7CGPointVSgS2bSgtFZyACcfU0_yAKcfU0_": {
+    "all_sels": [],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty18TerminalControllerC6newTab_4from14withBaseConfigACSgA2AO3AppC_So8NSWindowCSgAH20SurfaceConfigurationVSgtFZyACcfU1_": {
+    "all_sels": [
+      "disableUndoRegistration",
+      "window",
+      "tabGroup",
+      "windows",
+      "enableUndoRegistration"
+    ],
+    "missing_from_sdk": [
+      "tabGroup"
+    ]
+  },
+  "_$s7Ghostty18TerminalControllerC6newTab_4from14withBaseConfigACSgA2AO3AppC_So8NSWindowCSgAH20SurfaceConfigurationVSgtFZyACcfU1_yAJcfU0_": {
+    "all_sels": [],
+    "missing_from_sdk": []
+  },
+  "_$s7Ghostty18TerminalControllerC13windowDidLoadyyF": {
+    "all_sels": [
+      "windowDidLoad",
+      "window",
+      "initWithFrame:",
+      "setContentView:",
+      "contentView",
+      "intrinsicContentSize",
+      "setContentSize:",
+      "screen",
+      "mainScreen",
+      "frame",
+      "setFrameOrigin:",
+      "setFrame:display:",
+      "userTabbingPreference",
+      "styleMask",
+      "tabGroup",
+      "windows",
+      "removeWindow:"
+    ],
+    "missing_from_sdk": [
+      "userTabbingPreference",
+      "tabGroup",
+      "removeWindow:"
+    ]
+  }
+}

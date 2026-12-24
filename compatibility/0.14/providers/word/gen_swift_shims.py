@@ -3,8 +3,11 @@
 import json
 from pathlib import Path
 
-REPORT = Path("/workspace/openmacos-work/parallel-word/word-audit-report.json")
-OUT_DIR = Path("/workspace/openmacos-work/parallel-word/providers/swift_gen")
+# Defaults are relative to this file (repository layout); override with OPENMAC_WORD_AUDIT / OPENMAC_WORD_SWIFT_GEN.
+import os
+_HERE = Path(__file__).resolve().parent
+REPORT = Path(os.environ.get("OPENMAC_WORD_AUDIT", _HERE / "audit" / "word-audit-report.json"))
+OUT_DIR = Path(os.environ.get("OPENMAC_WORD_SWIFT_GEN", _HERE / "swift_gen"))
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 r = json.loads(REPORT.read_text())

@@ -162,7 +162,7 @@ def main():
     parser.add_argument("--debugfs", default="/sbin/debugfs")
     parser.add_argument("--mke2fs", default="/sbin/mke2fs")
     parser.add_argument("--runtime", type=Path, action="append", default=[])
-    parser.add_argument("--probe-script", type=Path, default=Path("/workspace/openmacos/compatibility/0.11/guest-probe.sh"))
+    parser.add_argument("--probe-script", type=Path, default=Path(__file__).resolve().parents[2] / "0.11" / "guest-probe.sh")
     parser.add_argument("--allow-overwrite", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)

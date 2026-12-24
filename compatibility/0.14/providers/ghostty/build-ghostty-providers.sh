@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="/workspace/openmacos-work/parallel-ghostty"
-PROV="$ROOT/providers"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Paths default to this checkout; override with OPENMAC_SDK / OPENMAC_REPO / OPENMAC_WORK.
+# Sources live next to this script in the repository (parallel-ghostty/ in the original work tree).
+ROOT="${OPENMAC_GHOSTTY_DIR:-$HERE}"
+if [ -d "$ROOT/providers" ]; then PROV="$ROOT/providers"; else PROV="$ROOT"; fi
 FIX="$ROOT/fixtures"
 OUT="$ROOT/out"
 OBJ="$ROOT/work/obj"
-SDK="/workspace/openmacos-work/sdk"
-AVAIL="/workspace/openmacos/compatibility/0.9/Source/Sources/availability-compat.h"
+SDK="${OPENMAC_SDK:-${OPENMAC_WORK:-/workspace/openmacos-work}/sdk}"
+OPENMAC_REPO="${OPENMAC_REPO:-$(cd "$HERE/../../../.." && pwd)}"
+AVAIL="$OPENMAC_REPO/compatibility/0.9/Source/Sources/availability-compat.h"
 CLANG="clang-19"
 LD64="ld64.lld-19"
 
@@ -52,7 +56,10 @@ APPKIT="$SDK/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit"
 "${COMPILE[@]}" -c "$PROV/SessionLogin.c" -o "$OBJ/SessionLogin.o"
 "${LINK[@]}" "$OBJ/SessionLogin.o" "$SYS" -o "$OUT/login"
 
-cp /workspace/openmacos/compatibility/0.11/ghostty/ExitTrace.c "$PROV/ExitTrace.c"
+# ExitTrace.c is committed next to this script; only refresh it from 0.11 when that copy exists.
+if [ -f "$OPENMAC_REPO/compatibility/0.11/ghostty/ExitTrace.c" ] && [ ! -f "$PROV/ExitTrace.c" ]; then
+  cp "$OPENMAC_REPO/compatibility/0.11/ghostty/ExitTrace.c" "$PROV/ExitTrace.c"
+fi
 "${COMPILE[@]}" -c "$PROV/ExitTrace.c" -o "$OBJ/ExitTrace.o" || true
 if [ -f "$OBJ/ExitTrace.o" ]; then
   "${LINK[@]}" -dylib -install_name /opt/openmac-compat/diagnostics/ghostty-exit-trace.dylib -compatibility_version 1 -current_version 1 "$OBJ/ExitTrace.o" "$SYS" -o "$OUT/ghostty-exit-trace.dylib"

@@ -1,0 +1,68 @@
+{
+  "driver": "PDFBSDmt7902.kext",
+  "bundle_id": "org.puredarwin.driver.PDFBSDmt7902",
+  "pci_match": "14c3:7902",
+  "acer_a315_24p_subsystem": "1a3b:5524",
+  "target_os": "PureDarwin 2026.12 (Darwin 25.5.0 / XNU 12377)",
+  "upstream_sources": {
+    "puredarwin_commit": "4edd63a20f65ca941233ee7cd4da01fe5e4f0953",
+    "openwrt_mt76_commit": "ddead0a725dee429bfd4a07be0402c880325ae27",
+    "openwrt_mt76_license": "BSD-3-Clause-Clear (all 26 compiled mt76 files verified non-GPL)",
+    "linux_firmware_commit": "b50f6f2c307df1b7338fae0122ba8fc37df819e7"
+  },
+  "artifacts": {
+    "kext_binary": {
+      "path": "/workspace/openmacos-work/parallel-mt7902/out/System/Library/Extensions/PDFBSDmt7902.kext/Contents/MacOS/PDFBSDmt7902",
+      "install_path": "/System/Library/Extensions/PDFBSDmt7902.kext/Contents/MacOS/PDFBSDmt7902",
+      "bytes": 459408,
+      "sha256": "9609ccf218d08604715160c0ebbff59d2f7477f5b72bd44b77c47f1cb43c14fc"
+    },
+    "kext_plist": {
+      "path": "/workspace/openmacos-work/parallel-mt7902/out/System/Library/Extensions/PDFBSDmt7902.kext/Contents/Info.plist",
+      "install_path": "/System/Library/Extensions/PDFBSDmt7902.kext/Contents/Info.plist",
+      "bytes": 2517,
+      "sha256": "87ddbe624a3a5821896a65f141bf5f3fa71fb43dcdbcb34e2cc00a76230045e7"
+    },
+    "patch_file": {
+      "path": "/workspace/openmacos-work/parallel-mt7902/out/patches/mt76-puredarwin.patch",
+      "install_path": "/patches/mt76-puredarwin.patch",
+      "bytes": 5586,
+      "sha256": "f5e92956319731292eb00925b81de8b24e913d75847e7d8e8f246270c64f4d8c"
+    },
+    "firmware": [
+      {
+        "path": "/workspace/openmacos-work/parallel-mt7902/out/Library/Firmware/mediatek/WIFI_MT7902_patch_mcu_1_1_hdr.bin",
+        "install_path": "/Library/Firmware/mediatek/WIFI_MT7902_patch_mcu_1_1_hdr.bin",
+        "bytes": 119328,
+        "sha256": "d73ba9e982f781221a2b9f10c42031f20a9dce046929fc0d55c791a417efe30a"
+      },
+      {
+        "path": "/workspace/openmacos-work/parallel-mt7902/out/Library/Firmware/mediatek/WIFI_RAM_CODE_MT7902_1.bin",
+        "install_path": "/Library/Firmware/mediatek/WIFI_RAM_CODE_MT7902_1.bin",
+        "bytes": 716944,
+        "sha256": "b5958ac72c71fb8405e080f52d378d02b484812b9f1010c8843727056bbfc998"
+      },
+      {
+        "path": "/workspace/openmacos-work/parallel-mt7902/out/Library/Firmware/mediatek/BT_RAM_CODE_MT7902_1_1_hdr.bin",
+        "install_path": "/Library/Firmware/mediatek/BT_RAM_CODE_MT7902_1_1_hdr.bin",
+        "bytes": 509320,
+        "sha256": "4f53b5e02fbd933172e18caf952bda410a877eaad00561781528cb4aff58dc38"
+      }
+    ]
+  },
+  "verification": {
+    "macho_format": "Mach-O 64-bit x86_64 MH_BUNDLE (NOUNDEFS DYLDLINK TWOLEVEL)",
+    "compiled_mt76_objects": 26,
+    "unresolved_mt76_symbols": 0,
+    "total_dynamic_imports": 648,
+    "real_firmware_parsed_ok": true,
+    "host_unit_tests_passed": "5/5",
+    "physical_acer_hardware_tested": false
+  },
+  "hardware_test_steps": [
+    "Copy out/System/Library/Extensions/PDFBSDmt7902.kext into /System/Library/Extensions/ and include in PureDarwin AuxKC (auxKexts in flake.nix).",
+    "Copy out/Library/Firmware/mediatek/*.bin into /Library/Firmware/mediatek/ on the ext4 root partition.",
+    "Boot on physical Acer Aspire A315-24P (UEFI, Secure Boot off) with boot-arg pd_wlan_debug=1.",
+    "Run pd-radio-check, inspect kernel log for MT7902 probe/firmware load, then test /usr/sbin/wifiutil scan, WPA2 join, and DHCP."
+  ]
+}

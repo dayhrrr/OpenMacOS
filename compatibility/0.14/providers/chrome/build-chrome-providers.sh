@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-WORK="/workspace/openmacos-work/parallel-chrome"
-SDK="/workspace/openmacos-work/sdk"
-REPO="/workspace/openmacos"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Paths default to this checkout; override with OPENMAC_SDK / OPENMAC_REPO / OPENMAC_WORK.
+# Sources live next to this script in the repository (parallel-chrome/ in the original work tree).
+WORK="${OPENMAC_CHROME_DIR:-$HERE}"
+if [ ! -f "$WORK/login.c" ] && [ -f "$WORK/providers/login.c" ]; then PROVIDERS="$WORK/providers"; else PROVIDERS="$WORK"; fi
+SDK="${OPENMAC_SDK:-${OPENMAC_WORK:-/workspace/openmacos-work}/sdk}"
+REPO="${OPENMAC_REPO:-$(cd "$HERE/../../../.." && pwd)}"
 OUT="$WORK/out"
 OBJ=$(mktemp -d)
 trap 'rm -rf "$OBJ"' EXIT
@@ -45,19 +49,19 @@ link_provider() {
 }
 
 # 1. PrivateFrameworks/login.framework/Versions/A/login
-"${COMPILE[@]}" -c "$WORK/providers/login.c" -o "$OBJ/login.o"
+"${COMPILE[@]}" -c "$PROVIDERS/login.c" -o "$OBJ/login.o"
 link_provider login /System/Library/PrivateFrameworks/login.framework/Versions/A/login   "$OBJ/login.o" "$SYSTEM"
 
 # 2. ApplicationServices/Frameworks/HIServices.framework/HIServices (re-exports ApplicationServices)
-"${COMPILE[@]}" -c "$WORK/providers/HIServices.c" -o "$OBJ/HIServices.o"
+"${COMPILE[@]}" -c "$PROVIDERS/HIServices.c" -o "$OBJ/HIServices.o"
 link_provider HIServices   /System/Library/Frameworks/ApplicationServices.framework/Frameworks/HIServices.framework/HIServices   "$OBJ/HIServices.o" -reexport_library "$APPSERVICES" "$SYSTEM"
 
 # 3. PrivateFrameworks/ViewBridge.framework/Versions/A/ViewBridge
-"${COMPILE[@]}" -c "$WORK/providers/ViewBridge.m" -o "$OBJ/ViewBridge.o"
+"${COMPILE[@]}" -c "$PROVIDERS/ViewBridge.m" -o "$OBJ/ViewBridge.o"
 link_provider ViewBridge /System/Library/PrivateFrameworks/ViewBridge.framework/Versions/A/ViewBridge   "$OBJ/ViewBridge.o" "$SYSTEM" "$OBJC" "$FOUNDATION" "$APPKIT"
 
 # 4. Reference CoreMedia audio compat dylib (NOT overlaid onto root.ext4 since root.ext4 CoreMedia already has it)
-"${COMPILE[@]}" -c "$WORK/providers/CoreMediaAudioCompat.c" -o "$OBJ/CoreMediaAudioCompat.o"
+"${COMPILE[@]}" -c "$PROVIDERS/CoreMediaAudioCompat.c" -o "$OBJ/CoreMediaAudioCompat.o"
 "${LINK[@]}" -dylib -install_name /usr/lib/libOpenMacCoreMediaAudioCompat.dylib   -compatibility_version 1 -current_version 1   "$OBJ/CoreMediaAudioCompat.o" "$SYSTEM" "$CF"   -o "$OUT/libOpenMacCoreMediaAudioCompat.dylib"
 
 # 5. Build native verification fixture

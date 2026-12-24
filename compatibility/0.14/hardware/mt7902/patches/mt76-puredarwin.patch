@@ -1,0 +1,177 @@
+diff --git a/mac80211.c b/mac80211.c
+index 86be1d2..3894489 100644
+--- a/mac80211.c
++++ b/mac80211.c
+@@ -197,7 +197,7 @@ static bool mt76_led_has_ops(struct mt76_phy *phy)
+ {
+ 	struct led_classdev *cdev = &phy->leds.cdev;
+ 
+-	return cdev->brightness_set || cdev->brightness_set_blocking ||
++	return cdev->brightness_set ||
+ 	       cdev->blink_set;
+ }
+ 
+diff --git a/mt76.h b/mt76.h
+index 8f804a4..d242d5f 100644
+--- a/mt76.h
++++ b/mt76.h
+@@ -522,7 +522,7 @@ struct mt76_rx_tid {
+ #define MT_TX_STATUS_SKB_TIMEOUT	(HZ / 4)
+ 
+ struct mt76_tx_cb {
+-	unsigned long jiffies;
++	unsigned long tx_jiffies;
+ 	u16 wcid;
+ 	u8 pktid;
+ 	u8 flags;
+@@ -1994,6 +1994,7 @@ static inline bool mt76u_urb_error(struct urb *urb)
+ 	       urb->status != -ENOENT;
+ }
+ 
++#ifdef CONFIG_MT76_USB
+ static inline int
+ mt76u_bulk_msg(struct mt76_dev *dev, void *data, int len, int *actual_len,
+ 	       int timeout, int ep)
+@@ -2010,6 +2011,7 @@ mt76u_bulk_msg(struct mt76_dev *dev, void *data, int len, int *actual_len,
+ 
+ 	return usb_bulk_msg(udev, pipe, data, len, actual_len, timeout);
+ }
++#endif
+ 
+ void mt76_ethtool_page_pool_stats(struct mt76_dev *dev, u64 *data, int *index);
+ void mt76_ethtool_worker(struct mt76_ethtool_worker_info *wi,
+@@ -2207,6 +2209,20 @@ struct mt76_txwi_cache *mt76_rx_token_release(struct mt76_dev *dev, int token);
+ int mt76_rx_token_consume(struct mt76_dev *dev, void *ptr,
+ 			  struct mt76_txwi_cache *r, dma_addr_t phys);
+ int mt76_create_page_pool(struct mt76_dev *dev, struct mt76_queue *q);
++#ifdef __PUREDARWIN__
++static inline void mt76_put_page_pool_buf(void *buf, bool allow_direct)
++{
++	(void)allow_direct;
++	if (buf) kfree(buf);
++}
++static inline void *
++mt76_get_page_pool_buf(struct mt76_queue *q, u32 *offset, u32 size)
++{
++	(void)q;
++	if (offset) *offset = 0;
++	return kmalloc(size, GFP_ATOMIC | __GFP_NOWARN | GFP_DMA32);
++}
++#else
+ static inline void mt76_put_page_pool_buf(void *buf, bool allow_direct)
+ {
+ 	struct page *page = virt_to_head_page(buf);
+@@ -2226,6 +2242,7 @@ mt76_get_page_pool_buf(struct mt76_queue *q, u32 *offset, u32 size)
+ 
+ 	return page_address(page) + *offset;
+ }
++#endif
+ 
+ static inline void mt76_set_tx_blocked(struct mt76_dev *dev, bool blocked)
+ {
+diff --git a/mt76_connac_mac.c b/mt76_connac_mac.c
+index 653d516..8ee48ec 100644
+--- a/mt76_connac_mac.c
++++ b/mt76_connac_mac.c
+@@ -421,10 +421,10 @@ mt76_connac2_mac_write_txwi_80211(struct mt76_dev *dev, __le32 *txwi,
+ 	u32 val;
+ 
+ 	if (ieee80211_is_action(fc) &&
+-	    skb->len >= IEEE80211_MIN_ACTION_SIZE(addba_req.capab) &&
++	    skb->len >= 29 &&
+ 	    mgmt->u.action.category == WLAN_CATEGORY_BACK &&
+-	    mgmt->u.action.action_code == WLAN_ACTION_ADDBA_REQ) {
+-		u16 capab = le16_to_cpu(mgmt->u.action.addba_req.capab);
++	    ((const u8 *)mgmt)[25] == WLAN_ACTION_ADDBA_REQ) {
++		u16 capab = (u16)((const u8 *)mgmt)[27] | ((u16)((const u8 *)mgmt)[28] << 8);
+ 
+ 		txwi[5] |= cpu_to_le32(MT_TXD5_ADD_BA);
+ 		tid = (capab >> 2) & IEEE80211_QOS_CTL_TID_MASK;
+diff --git a/mt7915/mt7915.h b/mt7915/mt7915.h
+index 47a1b01..b854f76 100644
+--- a/mt7915/mt7915.h
++++ b/mt7915/mt7915.h
+@@ -156,7 +156,7 @@ struct mt7915_sta {
+ 	struct ewma_avg_signal avg_ack_signal;
+ 
+ 	unsigned long changed;
+-	unsigned long jiffies;
++	unsigned long tx_jiffies;
+ 	struct mt76_connac_sta_key_conf bip;
+ 
+ 	struct {
+diff --git a/mt7921/main.c b/mt7921/main.c
+index 4fabbf8..8efc957 100644
+--- a/mt7921/main.c
++++ b/mt7921/main.c
+@@ -1423,30 +1423,31 @@ mt7921_remove_chanctx(struct ieee80211_hw *hw,
+ 		dev->new_ctx = NULL;
+ }
+ 
++static void mt7921_change_chanctx_iter(void *data, u8 *mac, struct ieee80211_vif *vif)
++{
++	struct ieee80211_chanctx_conf *ctx = data;
++	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
++	(void)mac;
++	if (mvif->bss_conf.mt76.ctx != ctx)
++		return;
++	if (vif->type == NL80211_IFTYPE_MONITOR) {
++		mt7921_mcu_set_sniffer(mvif->phy->dev, vif, true);
++		mt7921_mcu_config_sniffer(mvif, ctx);
++	} else {
++		mt76_connac_mcu_uni_set_chctx(mvif->phy->mt76, &mvif->bss_conf.mt76, ctx);
++	}
++	mt76_phy_chandef_set(mvif->phy->mt76, &ctx->def);
++}
++
+ static void
+ mt7921_change_chanctx(struct ieee80211_hw *hw,
+ 		      struct ieee80211_chanctx_conf *ctx,
+ 		      u32 changed)
+ {
+ 	struct mt792x_phy *phy = mt792x_hw_phy(hw);
+-	struct ieee80211_vif *vif;
+-
+ 	mt792x_mutex_acquire(phy->dev);
+-	for_each_active_interface(vif, hw) {
+-		struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
+-
+-		if (mvif->bss_conf.mt76.ctx != ctx)
+-			continue;
+-
+-		if (vif->type == NL80211_IFTYPE_MONITOR) {
+-			mt7921_mcu_set_sniffer(mvif->phy->dev, vif, true);
+-			mt7921_mcu_config_sniffer(mvif, ctx);
+-		} else {
+-			mt76_connac_mcu_uni_set_chctx(mvif->phy->mt76,
+-						      &mvif->bss_conf.mt76, ctx);
+-		}
+-		mt76_phy_chandef_set(mvif->phy->mt76, &ctx->def);
+-	}
++	ieee80211_iterate_active_interfaces_mtx(hw, IEEE80211_IFACE_ITER_NORMAL,
++						mt7921_change_chanctx_iter, ctx);
+ 	mt792x_mutex_release(phy->dev);
+ }
+ 
+diff --git a/tx.c b/tx.c
+index 683136f..c2d09ca 100644
+--- a/tx.c
++++ b/tx.c
+@@ -203,7 +203,7 @@ mt76_tx_status_skb_get(struct mt76_dev *dev, struct mt76_wcid *wcid, int pktid,
+ 			if (wcid->nan_dw)
+ 				timeout = HZ;
+ 
+-			if (time_is_after_jiffies(cb->jiffies + timeout))
++			if (time_is_after_jiffies(cb->tx_jiffies + timeout))
+ 				continue;
+ 		}
+ 
+@@ -329,7 +329,7 @@ void __mt76_tx_complete_skb(struct mt76_dev *dev, u16 wcid_idx, struct sk_buff *
+ 	}
+ 
+ 	mt76_tx_status_lock(dev, &list);
+-	cb->jiffies = jiffies;
++	cb->tx_jiffies = jiffies;
+ 	__mt76_tx_status_skb_done(dev, skb, MT_TX_CB_DMA_DONE, &list);
+ 	mt76_tx_status_unlock(dev, &list);
+ 

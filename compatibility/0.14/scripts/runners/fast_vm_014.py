@@ -6,9 +6,13 @@ import argparse, io, json, os, re, shutil, socket, subprocess, sys, tarfile, tem
 from pathlib import Path
 
 MIB = 1024 * 1024
-SNAP_DIR = Path("/workspace/openmacos-work/snap-014")
-LOG_DIR = Path("/workspace/openmacos-logs")
-FIXTURES = Path("/workspace/openmacos-work/fixtures-shared.ext4")
+# Host directories default to the original author layout; override with OPENMAC_WORK / OPENMAC_LOGS / OPENMAC_REPO.
+_WORK = os.environ.get("OPENMAC_WORK", "/workspace/openmacos-work").rstrip("/")
+_LOGS = os.environ.get("OPENMAC_LOGS", "/workspace/openmacos-logs").rstrip("/")
+_REPO = os.environ.get("OPENMAC_REPO", str(Path(__file__).resolve().parents[4])).rstrip("/")
+SNAP_DIR = Path(_WORK + "/snap-014")
+LOG_DIR = Path(_LOGS + "")
+FIXTURES = Path(_WORK + "/fixtures-shared.ext4")
 
 def build_hot_disk(dest: Path, run_sh: Path, overlay_dir: Path | None):
     buf = io.BytesIO()
@@ -52,7 +56,7 @@ def main():
     ap.add_argument("--slot", type=int, default=1)
     args = ap.parse_args()
 
-    work = Path(f"/workspace/openmacos-work/fast-{args.run_name}")
+    work = Path(f"{_WORK}/fast-{args.run_name}")
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)

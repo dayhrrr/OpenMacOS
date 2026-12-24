@@ -1,0 +1,391 @@
+{
+  "macho_audit": [
+    {
+      "binary": "Contents/MacOS/ghostty",
+      "total_strong_imports": 2628,
+      "total_weak_imports": 117,
+      "missing_libs": [
+        {
+          "path": "/System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable",
+          "weak": false
+        },
+        {
+          "path": "/usr/lib/swift/libswiftCoreLocation.dylib",
+          "weak": true
+        },
+        {
+          "path": "/usr/lib/swift/libswiftMetalKit.dylib",
+          "weak": true
+        },
+        {
+          "path": "/usr/lib/swift/libswiftModelIO.dylib",
+          "weak": true
+        },
+        {
+          "path": "/usr/lib/swift/libswiftSpatial.dylib",
+          "weak": true
+        }
+      ],
+      "strong_missing_by_lib": {
+        "/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents": [
+          "_$s10AppIntents0A4EnumP8RawValueSY_s25LosslessStringConvertibleTn",
+          "_$s10AppIntents0A4EnumPAA26StaticDisplayRepresentableTb",
+          "_$s10AppIntents0A4EnumPAAE28defaultResolverSpecificationQrvgZ",
+          "_$s10AppIntents0A4EnumPAAE28defaultResolverSpecificationQrvpZQOMQ",
+          "_$s10AppIntents10IntentFileV7fileURL10Foundation0F0VSgvg",
+          "_$s10AppIntents10IntentFileVMa",
+          "_$s10AppIntents10IntentFileVMn",
+          "_$s10AppIntents14EntityPropertyCA2A0A4Enum9ValueTypeRpzrlE5titleACyxG10Foundation23LocalizedStringResourceV_tcfC",
+          "_$s10AppIntents15IntentParameterC18DoubleControlStyleO7stepperyAEyx_GAGmAA01_C5ValueRzs8SendableRzlFWC",
+          "_$s10AppIntents15IntentParameterC18DoubleControlStyleOMn",
+          "_$s10AppIntents15IntentParameterCA2A0A4Enum9ValueTypeRpzrlE5title11description7default07requestF6Dialog0k14DisambiguationL023inputConnectionBehavior15supportedValuesACyxG10Foundation23LocalizedStringResourceV_AQSg09UnwrappedG0QzSgYtAA0cL0VSgAxA05InputoP0OYtSayAFGtcfC",
+          "_$s10AppIntents15IntentParameterCA2A0A6Entity9ValueTypeRpzrlE5title11description07requestF6Dialog0j14DisambiguationK023inputConnectionBehavior15optionsProviderACyxG10Foundation23LocalizedStringResourceV_APSgAA0cK0VSgAtA05InputnO0OYtqd__tcAA014DynamicOptionsQ0Rd__07DefaultF0_AEQYd__AFRSlufC",
+          "_$s10AppIntents15IntentParameterCA2A0A6Entity9ValueTypeRpzrlE5title11description7default07requestF6Dialog0k14DisambiguationL023inputConnectionBehaviorACyxG10Foundation23LocalizedStringResourceV_APSg09UnwrappedG0QzSgYtAA0cL0VSgAwA05InputoP0OYttcfC",
+          "_$s10AppIntents15IntentParameterCAASd9ValueTypeRtzrlE5title11description7default12controlStyle14inclusiveRange07requestE6Dialog23inputConnectionBehaviorACyxG10Foundation23LocalizedStringResourceV_APSg09UnwrappedF0QzSgYtAC013DoubleControlK0Oyx_GYtSd10lowerBound_Sd10upperBoundtSgYtAA0cO0VSgAA05InputqR0OYttcfC",
+          "_$s10AppIntents24CaseDisplayRepresentableP10Foundation40CustomLocalizedStringResourceConvertibleTb",
+          "_$s10AppIntents24CaseDisplayRepresentablePAAE23localizedStringResource10Foundation09LocalizedgH0Vvg",
+          "_$s10AppIntents24CaseDisplayRepresentablePs0C8IterableTb",
+          "_$s10AppIntents26StaticDisplayRepresentableMp",
+          "_$s10AppIntents26StaticDisplayRepresentablePAA04CasedE0Tb",
+          "_$s10AppIntents26StaticDisplayRepresentablePAA04TypedE0Tb",
+          "_$sSS10AppIntentsE18IntentInputOptionsV12keyboardType014capitalizationG09multiline11autocorrect11smartQuotes0K6DashesA2C08KeyboardG0OYt_AC014CapitalizationG0OYtSbYtSbYtSbYtSbYttcfC",
+          "_$sSayxG10AppIntents12_IntentValueA2bCRzlMc"
+        ],
+        "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit": [
+          "_OBJC_CLASS_$_NSWindowTabGroup"
+        ],
+        "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices": [
+          "_CoreDockGetAutoHideEnabled",
+          "_CoreDockGetOrientationAndPinning",
+          "_CoreDockSetAutoHideEnabled"
+        ],
+        "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics": [
+          "_CGColorCreateGenericGrayGamma2_2",
+          "_CGSCopySpacesForWindows",
+          "_CGSDefaultConnectionForThread",
+          "_CGSGetActiveSpace",
+          "_CGSSetWindowBackgroundBlurRadius",
+          "_CGSSpaceGetType"
+        ],
+        "/System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable": [
+          "_$s14Representation16CoreTransferable0C0PTl",
+          "_$s16CoreTransferable0B0Mp",
+          "_$s16CoreTransferable0B0P14RepresentationAC_AA08TransferC0Tn",
+          "_$s16CoreTransferable0B0P22transferRepresentation0D0QzvgZTq",
+          "_$s16CoreTransferable18DataRepresentationV11contentType9exporting9importingACyxG07UniformF11Identifiers6UTTypeV_10Foundation0C0VxYaYbKcxAMYaYbKctcfC",
+          "_$s16CoreTransferable18DataRepresentationVMn",
+          "_$s16CoreTransferable18DataRepresentationVyxGAA08TransferD0AAMc",
+          "_$s16CoreTransferable22TransferRepresentationMp",
+          "_$sSo14NSItemProviderC16CoreTransferableE04loadD04type17completionHandlerSo10NSProgressCxm_ys6ResultOyxs5Error_pGYbctAC0D0RzlF",
+          "_$sSo14NSItemProviderC16CoreTransferableE8registeryyxyYbXAAC0D0RzlF"
+        ],
+        "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation": [
+          "_$s10Foundation11FormatStylePAAs8DurationVAAE05UnitsbC0VRszrlE5units7allowed5width16maximumUnitCount09zeroValueE011valueLength14fractionalPartAGShyAG0J0VG_AG0J5WidthVSiSgAG04ZeromE15DisplayStrategyVAtG010FractionalqtU0VtFZ",
+          "_$s10Foundation11MeasurementV5value4unitACyxGSd_xtcfC",
+          "_$s10Foundation11MeasurementVMn",
+          "_$s10Foundation16AttributedStringV9localizedAcA09LocalizedC8ResourceV_tcfC",
+          "_$sSS10FoundationE7cString8encodingSSSgSPys4Int8VG_SSAAE8EncodingVtcfC",
+          "_$sSo13NSUndoManagerC10FoundationE12registerUndo10withTarget7handleryx_yxctRlzClF",
+          "_$sSo15NSKeyedArchiverC10FoundationE15encodeEncodable_6forKeyyx_SStKSERzlF",
+          "_$sSo17NSKeyedUnarchiverC10FoundationE15decodeDecodable_6forKeyxSgxm_SStSeRzlF",
+          "_$sSo22NSMeasurementFormatterC10FoundationE6string4fromSSAC11MeasurementVyxG_tSo6NSUnitCRbzlF",
+          "_$sSo7NSCoderC10FoundationE12decodeObject2of6forKeyxSgxm_SStSo8NSObjectCRbzSo8NSCodingRzlF",
+          "_$sSy10FoundationE13lengthOfBytes5usingSiSSAAE8EncodingV_tF",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV09ZeroValueC15DisplayStrategyV4hideAGvgZ",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV09ZeroValueC15DisplayStrategyVMa",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV29FractionalPartDisplayStrategyV4hideAGvgZ",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV29FractionalPartDisplayStrategyVMa",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitV12millisecondsAGvgZ",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitV5hoursAGvgZ",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitV7minutesAGvgZ",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitV7secondsAGvgZ",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitVMa",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitVMn",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitVSHACMc",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV4UnitVSQACMc",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV9UnitWidthV11abbreviatedAGvgZ",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleV9UnitWidthVMa",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleVAC0dE0ACMc",
+          "_$ss8DurationV10FoundationE16UnitsFormatStyleVMa",
+          "_$ss8DurationV10FoundationE9formattedy12FormatOutputQzxAC0D5StyleRzAB0D5InputRtzlF",
+          "_OBJC_CLASS_$_NSMeasurementFormatter"
+        ],
+        "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface": [
+          "_kIOSurfaceColorSpace"
+        ],
+        "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI": [
+          "_$s5Value7SwiftUI07FocusedA3KeyPTl",
+          "_$s7Combine16ObservableObjectP7SwiftUIE16environmentStores15WritableKeyPathCyAD17EnvironmentValuesVxSgGvgZ",
+          "_$s7SwiftUI11DragGestureV15minimumDistance15coordinateSpaceAC12CoreGraphics7CGFloatV_AA010CoordinateH0OtcfC",
+          "_$s7SwiftUI12DropDelegateMp",
+          "_$s7SwiftUI12DropDelegateP07performC04infoSbAA0C4InfoV_tFTq",
+          "_$s7SwiftUI12DropDelegateP08validateC04infoSbAA0C4InfoV_tFTq",
+          "_$s7SwiftUI12DropDelegateP10dropExited4infoyAA0C4InfoV_tFTq",
+          "_$s7SwiftUI12DropDelegateP11dropEntered4infoyAA0C4InfoV_tFTq",
+          "_$s7SwiftUI12DropDelegateP11dropUpdated4infoAA0C8ProposalVSgAA0C4InfoV_tFTq",
+          "_$s7SwiftUI12DropProposalV9operationAcA0C9OperationO_tcfC",
+          "_$s7SwiftUI12DropProposalVMa",
+          "_$s7SwiftUI12FocusedValueV7contentAC7ContentOyx_Gvg",
+          "_$s7SwiftUI12FocusedValueVMa",
+          "_$s7SwiftUI12FocusedValueVMn",
+          "_$s7SwiftUI12FocusedValueVyACyxGs7KeyPathCyAA0C6ValuesVxSgGcfC",
+          "_$s7SwiftUI12ProgressViewV5value5totalACyAA05EmptyD0VAGGqd__Sg_qd__tcAGRszAGRs_SBRd__lufC",
+          "_$s7SwiftUI13DropOperationO4moveyA2CmFWC",
+          "_$s7SwiftUI13DropOperationO9forbiddenyA2CmFWC",
+          "_$s7SwiftUI13DropOperationOMa",
+          "_$s7SwiftUI13FocusedValuesVMn",
+          "_$s7SwiftUI13FocusedValuesVy5ValueQzSgxmcAA0cE3KeyRzluig",
+          "_$s7SwiftUI13FocusedValuesVy5ValueQzSgxmcAA0cE3KeyRzluis",
+          "_$s7SwiftUI13KeyEquivalentV13deleteForwardACvgZ",
+          "_$s7SwiftUI13KeyEquivalentV3endACvgZ",
+          "_$s7SwiftUI13KeyEquivalentV3tabACvgZ",
+          "_$s7SwiftUI13KeyEquivalentV4homeACvgZ",
+          "_$s7SwiftUI13KeyEquivalentV6pageUpACvgZ",
+          "_$s7SwiftUI13KeyEquivalentV7upArrowACvgZ",
+          "_$s7SwiftUI13KeyEquivalentV8pageDownACvgZ",
+          "_$s7SwiftUI13KeyEquivalentV9characterSJvg",
+          "_$s7SwiftUI13KeyEquivalentV9downArrowACvgZ",
+          "_$s7SwiftUI14EventModifiersV8capsLockACvgZ",
+          "_$s7SwiftUI14RadialGradientV8gradient6center11startRadius03endH0AcA0D0V_AA9UnitPointV12CoreGraphics7CGFloatVANtcfC",
+          "_$s7SwiftUI14RadialGradientVMn",
+          "_$s7SwiftUI15AngularGradientV8gradient6center5angleAcA0D0V_AA9UnitPointVAA5AngleVtcfC",
+          "_$s7SwiftUI15AngularGradientVMn",
+          "_$s7SwiftUI15FocusedValueKeyMp",
+          "_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE17accessibilityHintyACyxAEGAA18LocalizedStringKeyVF",
+          "_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE18accessibilityValueyACyxAEGAA18LocalizedStringKeyVF",
+          "_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE29accessibilityAdjustableActionyACyxAEGyAA0E19AdjustmentDirectionOcF",
+          "_$s7SwiftUI17EnvironmentObjectV5errors5NeverOyF",
+          "_$s7SwiftUI20MoveCommandDirectionO2upyA2CmFWC",
+          "_$s7SwiftUI20MoveCommandDirectionO4downyA2CmFWC",
+          "_$s7SwiftUI20MoveCommandDirectionOMa",
+          "_$s7SwiftUI20MoveCommandDirectionOMn",
+          "_$s7SwiftUI4ViewPAAE10monospacedyQrSbF",
+          "_$s7SwiftUI4ViewPAAE10monospacedyQrSbFQOMQ",
+          "_$s7SwiftUI4ViewPAAE12focusedValueyQrs15WritableKeyPathCyAA13FocusedValuesVqd__SgG_AItlF",
+          "_$s7SwiftUI4ViewPAAE12focusedValueyQrs15WritableKeyPathCyAA13FocusedValuesVqd__SgG_AItlFQOMQ",
+          "_$s7SwiftUI4ViewPAAE12focusedValueyQrs15WritableKeyPathCyAA13FocusedValuesVqd__SgG_qd__tlF",
+          "_$s7SwiftUI4ViewPAAE12focusedValueyQrs15WritableKeyPathCyAA13FocusedValuesVqd__SgG_qd__tlFQOMQ",
+          "_$s7SwiftUI4ViewPAAE13onMoveCommand7performQryAA0eF9DirectionOcSg_tF",
+          "_$s7SwiftUI4ViewPAAE13onMoveCommand7performQryAA0eF9DirectionOcSg_tFQOMQ",
+          "_$s7SwiftUI4ViewPAAE6onDrop2of8delegateQrSay22UniformTypeIdentifiers6UTTypeVG_AA0E8Delegate_ptF",
+          "_$s7SwiftUI4ViewPAAE6onDrop2of8delegateQrSay22UniformTypeIdentifiers6UTTypeVG_AA0E8Delegate_ptFQOMQ",
+          "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ",
+          "_$s7SwiftUI9TextFieldVA2A0C0VRszrlE_4text16onEditingChanged0F6CommitACyAEGAA18LocalizedStringKeyV_AA7BindingVySSGySbcyyctcfC"
+        ],
+        "/usr/lib/libSystem.B.dylib": [
+          "___error",
+          "_mach_task_self_",
+          "_posix_spawn_file_actions_addfchdir_np",
+          "_preadv",
+          "_pwritev"
+        ],
+        "/usr/lib/swift/libswiftAppKit.dylib": [
+          "_$s6AppKit17NSApplicationMainys5Int32VAD_SpySpys4Int8VGSgGtF",
+          "_$sSo7NSSoundC6AppKitE4beepyyFZ"
+        ],
+        "/usr/lib/swift/libswiftCoreGraphics.dylib": [
+          "_$sSo10CGColorRefa12CoreGraphicsE5clearABvgZ",
+          "_$sSo12CGContextRefa12CoreGraphicsE4draw_2in8byTilingySo07CGImageB0a_So6CGRectVSbtF",
+          "_$sSo6CGRectVSE12CoreGraphicsMc",
+          "_$sSo6CGRectVSe12CoreGraphicsMc",
+          "_$sSo6CGSizeVSE12CoreGraphicsMc",
+          "_$sSo6CGSizeVSQ12CoreGraphicsMc",
+          "_$sSo6CGSizeVSe12CoreGraphicsMc"
+        ]
+      },
+      "weak_missing_by_lib": {
+        "/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents": [
+          "_$s10AppIntents15IntentParameterCA2A0C4FileV9ValueTypeRtzrlE5title11description7default21supportedContentTypes07requestF6Dialog23inputConnectionBehaviorACyxG10Foundation23LocalizedStringResourceV_AQSg09UnwrappedG0QzSgSay07UniformG11Identifiers6UTTypeVGAA0cO0VSgAA05InputqR0OYttcfC",
+          "_$s10AppIntents16IntentProjectionC13dynamicMember13UnwrappedTypeQyd__s7KeyPathCyxqd__G_tcAA01_C5ValueRd__luig",
+          "_$s10AppIntents21EnumerableEntityQueryMp",
+          "_$s10AppIntents21EnumerableEntityQueryP11allEntities6ResultQzyYaKFTq",
+          "_$s10AppIntents21EnumerableEntityQueryP21findIntentDescriptionAA0gH0VSgvgZTq",
+          "_$s10AppIntents21EnumerableEntityQueryPAA0dE0Tb",
+          "_$s10AppIntents21EnumerableEntityQueryPAAE21findIntentDescriptionAA0gH0VSgvgZ",
+          "_$s10AppIntents25IntentParameterDependencyC12wrappedValueAA0C10ProjectionCyxGSgvg",
+          "_$s10AppIntents25IntentParameterDependencyCMn",
+          "_$s10AppIntents25IntentParameterDependencyCyACyxGs7KeyPathCyxqd_0_GcAA01_C5ValueRd__s8SendableRd__AA0cD0Cyqd__GRbd_0_r0_lufC"
+        ],
+        "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit": [
+          "_$s6AppKit19NSVerticalDirectionO3SetV2upAEvgZ",
+          "_$s6AppKit19NSVerticalDirectionO3SetV4downAEvgZ",
+          "_$s6AppKit21NSHorizontalDirectionO3SetV4leftAEvgZ",
+          "_$s6AppKit21NSHorizontalDirectionO3SetV5rightAEvgZ",
+          "_$sSo8NSCursorC6AppKitE12columnResize10directionsAbC21NSHorizontalDirectionO3SetV_tFZ",
+          "_$sSo8NSCursorC6AppKitE9rowResize10directionsAbC19NSVerticalDirectionO3SetV_tFZ"
+        ],
+        "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation": [
+          "_$sSo13NSUndoManagerC10FoundationE37_setActionNameLocalizedStringResourceyyAC0ghI0VSgF"
+        ],
+        "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI": [
+          "_$s7SwiftUI12PointerStyleV10grabActiveACvgZ",
+          "_$s7SwiftUI12PointerStyleV12columnResize10directionsAcA19HorizontalDirectionO3SetV_tFZ",
+          "_$s7SwiftUI12PointerStyleV12columnResizeACvgZ",
+          "_$s7SwiftUI12PointerStyleV12verticalTextACvgZ",
+          "_$s7SwiftUI12PointerStyleV14horizontalTextACvgZ",
+          "_$s7SwiftUI12PointerStyleV4linkACvgZ",
+          "_$s7SwiftUI12PointerStyleV7defaultACvgZ",
+          "_$s7SwiftUI12PointerStyleV8grabIdleACvgZ",
+          "_$s7SwiftUI12PointerStyleV9rowResize10directionsAcA17VerticalDirectionO3SetV_tFZ",
+          "_$s7SwiftUI12PointerStyleV9rowResizeACvgZ",
+          "_$s7SwiftUI12PointerStyleVMa",
+          "_$s7SwiftUI12PointerStyleVMn",
+          "_$s7SwiftUI13NSHostingViewC5coder04rootD0ACyxGSgSo7NSCoderC_xtcfCTq",
+          "_$s7SwiftUI13NSHostingViewC5coder04rootD0ACyxGSgSo7NSCoderC_xtcfc",
+          "_$s7SwiftUI13PreferenceKeyP22_preferenceValuesEqualySb5ValueQz_AFtFZTq",
+          "_$s7SwiftUI13PreferenceKeyPAASQ5ValueRpzrlE22_preferenceValuesEqualySbAE_AEtFZ",
+          "_$s7SwiftUI13TextSelectionV5rangeACSnySS5IndexVG_tcfC",
+          "_$s7SwiftUI13TextSelectionV7IndicesO9selectionyAESnySS5IndexVGcAEmFWC",
+          "_$s7SwiftUI13TextSelectionV7IndicesOMa",
+          "_$s7SwiftUI13TextSelectionV7indicesAC7IndicesOvg",
+          "_$s7SwiftUI13TextSelectionVMa",
+          "_$s7SwiftUI13TextSelectionVMn",
+          "_$s7SwiftUI17VerticalDirectionO3SetV2upAEvgZ",
+          "_$s7SwiftUI17VerticalDirectionO3SetV4downAEvgZ",
+          "_$s7SwiftUI19ConcentricRectangleV7corners9isUniformAcA4EdgeOAAE6CornerO5StyleV_SbtcfC",
+          "_$s7SwiftUI19ConcentricRectangleVAA5ShapeAAMc",
+          "_$s7SwiftUI19ConcentricRectangleVMa",
+          "_$s7SwiftUI19HorizontalDirectionO3SetV7leadingAEvgZ",
+          "_$s7SwiftUI19HorizontalDirectionO3SetV8trailingAEvgZ",
+          "_$s7SwiftUI19_TaskValueModifier2V2id4name18executorPreference8priority6actionACyxGx_SSSch_pSgScPyyYaYAcntcfC",
+          "_$s7SwiftUI19_TaskValueModifier2VMa",
+          "_$s7SwiftUI19_TaskValueModifier2VMn",
+          "_$s7SwiftUI19_TaskValueModifier2VyxGAA12ViewModifierAAMc",
+          "_$s7SwiftUI4EdgeOAAE6CornerO5StyleV10concentric7minimumA2GSg_tFZ",
+          "_$s7SwiftUI4EdgeOAAE6CornerO5StyleV14integerLiteralAGSi_tcfC",
+          "_$s7SwiftUI4EdgeOAAE6CornerO5StyleVMa",
+          "_$s7SwiftUI4EdgeOAAE6CornerO5StyleVMn",
+          "_$s7SwiftUI4ViewPAAE10onKeyPress_6phases6actionQrAA0E10EquivalentV_AA0eF0V6PhasesVAJ6ResultOAJctF",
+          "_$s7SwiftUI4ViewPAAE10onKeyPress_6phases6actionQrAA0E10EquivalentV_AA0eF0V6PhasesVAJ6ResultOAJctFQOMQ",
+          "_$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lF",
+          "_$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lFQOMQ",
+          "_$s7SwiftUI4ViewPAAE12pointerStyleyQrAA07PointerE0VSgF",
+          "_$s7SwiftUI4ViewPAAE12pointerStyleyQrAA07PointerE0VSgFQOMQ",
+          "_$s7SwiftUI5GlassV5clearACvgZ",
+          "_$s7SwiftUI5GlassV7regularACvgZ",
+          "_$s7SwiftUI5GlassV8identityACvgZ",
+          "_$s7SwiftUI5GlassVMa",
+          "_$s7SwiftUI5GlassVMn",
+          "_$s7SwiftUI8KeyPressV6PhasesV4downAEvgZ",
+          "_$s7SwiftUI8KeyPressV6PhasesVMa",
+          "_$s7SwiftUI8KeyPressV9modifiersAA14EventModifiersVvg",
+          "_$s7SwiftUI9TextFieldVA2A0C0VRszrlE_4text9selection6prompt4axisACyAEGAA18LocalizedStringKeyV_AA7BindingVySSGANyAA0C9SelectionVSgGAESgAA4AxisOSgtcfC"
+        ],
+        "/usr/lib/swift/libswiftCoreLocation.dylib": [
+          "__swift_FORCE_LOAD_$_swiftCoreLocation"
+        ],
+        "/usr/lib/swift/libswiftDarwin.dylib": [
+          "__swift_FORCE_LOAD_$_swift_Builtin_float"
+        ],
+        "/usr/lib/swift/libswiftMetalKit.dylib": [
+          "__swift_FORCE_LOAD_$_swiftMetalKit"
+        ],
+        "/usr/lib/swift/libswiftModelIO.dylib": [
+          "__swift_FORCE_LOAD_$_swiftModelIO"
+        ],
+        "/usr/lib/swift/libswiftSpatial.dylib": [
+          "__swift_FORCE_LOAD_$_swiftSpatial"
+        ]
+      }
+    },
+    {
+      "binary": "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle",
+      "total_strong_imports": 217,
+      "total_weak_imports": 6,
+      "missing_libs": [],
+      "strong_missing_by_lib": {
+        "/usr/lib/libSystem.B.dylib": [
+          "___error"
+        ]
+      },
+      "weak_missing_by_lib": {}
+    },
+    {
+      "binary": "Contents/PlugIns/DockTilePlugin.plugin/Contents/MacOS/DockTilePlugin",
+      "total_strong_imports": 214,
+      "total_weak_imports": 17,
+      "missing_libs": [
+        {
+          "path": "/usr/lib/swift/libswiftSpatial.dylib",
+          "weak": true
+        }
+      ],
+      "strong_missing_by_lib": {
+        "/usr/lib/swift/libswiftCoreGraphics.dylib": [
+          "_$sSo10CGColorRefa12CoreGraphicsE5clearABvgZ",
+          "_$sSo12CGContextRefa12CoreGraphicsE4draw_2in8byTilingySo07CGImageB0a_So6CGRectVSbtF"
+        ]
+      },
+      "weak_missing_by_lib": {
+        "/usr/lib/swift/libswiftDarwin.dylib": [
+          "__swift_FORCE_LOAD_$_swift_Builtin_float"
+        ],
+        "/usr/lib/swift/libswiftSpatial.dylib": [
+          "__swift_FORCE_LOAD_$_swiftSpatial"
+        ]
+      }
+    }
+  ],
+  "ghostty_selrefs_count": 0,
+  "sdk_defined_sels_count": 6942,
+  "ghostty_own_sels_count": 0,
+  "missing_sels_total": 0,
+  "missing_ui_sels_count": 0,
+  "missing_ui_sels": [],
+  "missing_all_sels": [],
+  "sdk_NSWindow_method_count": 411,
+  "sdk_NSWindow_tab_methods": [
+    "(0x2a8858) insertBacktab:",
+    "(0x2aac60) miniwindowTitle",
+    "(0x2aac78) showsToolbarButton",
+    "(0x2aaca8) setTabbingMode:",
+    "(0x2aacb0) tabbingMode",
+    "(0x2aacb8) setTitlebarAccessoryViewControllers:",
+    "(0x2aacc0) titlebarAccessoryViewControllers",
+    "(0x2aacf0) tabbingIdentifier",
+    "(0x2aada0) windowTitlebarLayoutDirection",
+    "(0x2aadc0) setTabbingIdentifier:",
+    "(0x2aae98) toggleToolbarShown:",
+    "(0x2aaf48) setShowsToolbarButton:",
+    "(0x2aaf68) setMiniwindowTitle:",
+    "(0x2aaf78) setTitleWithRepresentedFilename:",
+    "(0x2aaff8) setToolbarStyle:",
+    "(0x2ab000) _pdSetTitlebarBandHeight:",
+    "(0x2ac030) setTitlebarSeparatorStyle:",
+    "(0x2ac4c8) setTitleVisibility:",
+    "(0x2ac4d0) setTitlebarAppearsTransparent:",
+    "(0x2ac4e8) setTitle:",
+    "(0x2ac5e8) title",
+    "(0x2b2be0) insertTab:",
+    "(0x2b2e08) _pdToolbarInTitlebar",
+    "(0x2b2e10) toolbar",
+    "(0x2b2e18) _pdTitlebarBandHeight",
+    "(0x2b2e20) toolbarStyle",
+    "(0x2b2e50) titlebarAppearsTransparent",
+    "(0x2b2e78) titlebarSeparatorStyle",
+    "(0x2b2eb0) titleVisibility",
+    "(0x2b2ec8) _isTitlebarAccessoryView:",
+    "(0x2b2ee0) _pdToolbarConsumedHeight",
+    "(0x2b2ee8) _layoutTitlebarAccessories",
+    "(0x2b2f90) removeTitlebarAccessoryViewControllerAtIndex:",
+    "(0x2b2f98) addTitlebarAccessoryViewController:",
+    "(0x2b2fa8) insertTitlebarAccessoryViewController:atIndex:",
+    "(0x2b3010) setToolbar:",
+    "(0x2b30b0) _toolbarSizeDidChangeFromOldHeight:",
+    "(0x2b3188) runToolbarCustomizationPalette:",
+    "(0x2b3868) _updatePlatformWindowTitle"
+  ],
+  "sdk_NSWindowTab_exists": false,
+  "sdk_NSWindowTabGroup_exists": false,
+  "sdk_NSTitlebarAccessoryViewController_methods": [
+    "(0x2aa4c0) setAutomaticallyAdjustsSize:",
+    "(0x2aa4c8) automaticallyAdjustsSize",
+    "(0x2aa4d0) setFullScreenMinHeight:",
+    "(0x2aa4d8) fullScreenMinHeight",
+    "(0x2aa4e0) setLayoutAttribute:",
+    "(0x2ac840) setHidden:",
+    "(0x2ad1a0) isHidden",
+    "(0x2ae0a8) initWithNibName:bundle:",
+    "(0x2b2fa0) layoutAttribute"
+  ]
+}

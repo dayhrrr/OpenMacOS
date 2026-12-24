@@ -1,0 +1,602 @@
+{
+  "chrome_binaries": 17,
+  "system_libraries_in_closure": 129,
+  "missing_libraries": {
+    "/lib/libdrm.2.dylib": {
+      "weak_only": false,
+      "referrers": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ]
+    },
+    "/lib/libdrm_amdgpu.1.dylib": {
+      "weak_only": false,
+      "referrers": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ]
+    },
+    "/usr/lib/libfontconfig.1.dylib": {
+      "weak_only": false,
+      "referrers": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ]
+    },
+    "/usr/lib/libfreetype.6.20.6.dylib": {
+      "weak_only": false,
+      "referrers": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ]
+    },
+    "/usr/local/lib/libglfw.3.dylib": {
+      "weak_only": false,
+      "referrers": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+        "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit"
+      ]
+    },
+    "@rpath/libwayland-client.0.dylib": {
+      "weak_only": false,
+      "referrers": [
+        "/usr/lib/libWindowServer.dylib"
+      ]
+    },
+    "@rpath/libwayland-cursor.0.dylib": {
+      "weak_only": false,
+      "referrers": [
+        "/usr/lib/libWindowServer.dylib"
+      ]
+    }
+  },
+  "missing_strong_symbols": {
+    "/lib/libdrm.2.dylib": {
+      "_drmCloseBufferHandle": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmCommandWrite": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmCommandWriteRead": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmFreeDevice": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmFreeDevices": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmFreeVersion": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmGetCap": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmGetDevice2": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmGetDeviceFromDevId": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmGetDeviceNameFromFd2": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmGetDevices2": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmGetFormatModifierName": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmGetNodeTypeFromFd": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmGetRenderDeviceNameFromFd": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmGetVersion": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmIoctl": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmPrimeFDToHandle": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmPrimeHandleToFD": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjCreate": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjDestroy": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjExportSyncFile": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjFDToHandle": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjHandleToFD": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjImportSyncFile": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjQuery2": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjReset": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjSignal": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjTimelineSignal": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjTimelineWait": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjTransfer": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_drmSyncobjWait": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ]
+    },
+    "/lib/libdrm_amdgpu.1.dylib": {
+      "_amdgpu_bo_alloc": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_bo_cpu_map": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_bo_cpu_unmap": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_bo_export": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_bo_free": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_bo_import": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_create_bo_from_user_mem": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_device_deinitialize": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_device_get_fd": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_device_initialize": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_get_marketing_name": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_query_sw_info": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_va_get_start_addr": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_va_range_alloc": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_va_range_free": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ],
+      "_amdgpu_va_range_query": [
+        "/usr/lib/libgallium-26.1.6.dylib"
+      ]
+    },
+    "/usr/lib/libfontconfig.1.dylib": {
+      "_FcCharSetAddChar": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcCharSetCreate": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcCharSetDestroy": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcCharSetHasChar": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcConfigAppFontAddDir": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcConfigAppFontAddFile": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcConfigAppFontClear": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcConfigCreate": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcConfigGetFonts": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcConfigSubstitute": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcDefaultSubstitute": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcFontList": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcFontMatch": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcFontSetAdd": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcFontSetDestroy": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcFontSort": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcFreeTypeQueryFace": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcInitLoadConfigAndFonts": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcNameParse": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcObjectSetBuild": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcObjectSetDestroy": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcPatternAddCharSet": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcPatternAddInteger": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcPatternAddString": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcPatternCreate": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcPatternDestroy": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcPatternDuplicate": [
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcPatternGetBool": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcPatternGetCharSet": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcPatternGetInteger": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcPatternGetString": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FcStrListCreate": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcStrListDone": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcStrListNext": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcStrSetAdd": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcStrSetCreate": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcStrSetDestroy": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcWeightFromOpenType": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FcWeightToOpenType": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ]
+    },
+    "/usr/lib/libfreetype.6.20.6.dylib": {
+      "_FT_Add_Default_Modules": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Done_Face": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Done_Library": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Done_MM_Var": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Face_GetCharVariantIndex": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Advance": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Char_Index": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Get_Color_Glyph_ClipBox": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Color_Glyph_Layer": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Color_Glyph_Paint": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Colorline_Stops": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_First_Char": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Glyph_Name": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Kerning": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_MM_Var": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Get_Name_Index": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Get_Next_Char": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Paint": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Paint_Layers": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Postscript_Name": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Get_Sfnt_Name": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Get_Sfnt_Name_Count": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Get_Sfnt_Table": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Transform": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Var_Blend_Coordinates": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Get_Var_Design_Coordinates": [
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Init_FreeType": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Load_Glyph": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Load_Sfnt_Table": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_MulFix": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_New_Face": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_New_Library": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_New_Memory_Face": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Outline_Decompose": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Outline_Transform": [
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Outline_Translate": [
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Palette_Data_Get": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Palette_Select": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Reference_Face": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Reference_Library": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Render_Glyph": [
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Select_Charmap": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Set_Char_Size": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Set_Default_Properties": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Set_Transform": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+      ],
+      "_FT_Set_Var_Design_Coordinates": [
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ],
+      "_FT_Sfnt_Table_Info": [
+        "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+        "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "/System/Library/Frameworks/Onyx2D.framework/Versions/A/Onyx2D"
+      ]
+    },
+    "/usr/local/lib/libglfw.3.dylib": {
+      "_glfwCreateWindow": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+        "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit"
+      ],
+      "_glfwCreateWindowSurface": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+        "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit"
+      ],
+      "_glfwDestroyWindow": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+        "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit"
+      ],
+      "_glfwGetCursorPos": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwGetFramebufferSize": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+        "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit"
+      ],
+      "_glfwGetProcAddress": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwGetRequiredInstanceExtensions": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwGetWindowUserPointer": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwInit": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+        "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit"
+      ],
+      "_glfwMakeContextCurrent": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwPollEvents": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+        "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit"
+      ],
+      "_glfwSetCursorPosCallback": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwSetFramebufferSizeCallback": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwSetKeyCallback": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwSetMouseButtonCallback": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwSetWindowCloseCallback": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwSetWindowTitle": [
+        "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit"
+      ],
+      "_glfwSetWindowUserPointer": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwSwapBuffers": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwTerminate": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwVulkanSupported": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwWaitEvents": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      "_glfwWaitEventsTimeout": [
+        "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit"
+      ],
+      "_glfwWindowHint": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+        "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit"
+      ],
+      "_glfwWindowShouldClose": [
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+        "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit"
+      ]
+    }
+  },
+  "missing_weak_symbols": {}
+}

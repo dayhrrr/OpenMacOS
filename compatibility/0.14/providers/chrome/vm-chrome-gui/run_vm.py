@@ -8,13 +8,22 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+# Host directories default to the original author layout; override with OPENMAC_WORK / OPENMAC_LOGS / OPENMAC_REPO.
+_WORK = os.environ.get("OPENMAC_WORK", "/workspace/openmacos-work").rstrip("/")
+_LOGS = os.environ.get("OPENMAC_LOGS", "/workspace/openmacos-logs").rstrip("/")
+_REPO = os.environ.get("OPENMAC_REPO", str(Path(__file__).resolve().parents[5])).rstrip("/")
 
-BASE_IMG = Path("/workspace/openmacos-work/puredarwin-2026.12.img")
-FIXTURES_IMG = Path("/workspace/openmacos-work/fixtures-shared.ext4")
-STAGE_SCRIPT = Path("/workspace/openmacos-work/stage-pd-vm.py")
-PATCH_DESKTOP = Path("/workspace/openmacos-work/patch-boot-desktop.py")
+BASE_IMG = Path(_WORK + "/puredarwin-2026.12.img")
+FIXTURES_IMG = Path(_WORK + "/fixtures-shared.ext4")
+_RUNNERS = Path(__file__).resolve().parents[2] / "scripts" / "runners"
+STAGE_SCRIPT = Path(_WORK + "/stage-pd-vm.py")
+if not STAGE_SCRIPT.is_file() and (_RUNNERS / "stage-pd-vm.py").is_file():
+    STAGE_SCRIPT = _RUNNERS / "stage-pd-vm.py"
+PATCH_DESKTOP = Path(_WORK + "/patch-boot-desktop.py")
+if not PATCH_DESKTOP.is_file() and (_RUNNERS / "patch-boot-desktop.py").is_file():
+    PATCH_DESKTOP = _RUNNERS / "patch-boot-desktop.py"
 
-CHROME_DIR = Path("/workspace/openmacos-work/parallel-chrome")
+CHROME_DIR = Path(_WORK + "/parallel-chrome")
 VM_DIR = CHROME_DIR / "vm-chrome-gui"
 MERGED_OV = VM_DIR / "merged-overlay"
 SHOTS_DIR = VM_DIR / "shots"

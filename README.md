@@ -6,6 +6,10 @@ OpenMac OS is our independent operating system project, based on a fork of the u
 
 > **Development status:** Experimental. OpenMac 0.11 boots in an x86_64 QEMU VM. Boot and hardware support on the Acer Aspire A315-24P remain unverified.
 
+## Compatibility 0.14 Quick Start / What's In This Fork
+
+The [`fix/chrome-word-compat`](https://github.com/dayhrrr/OpenMacOS/tree/fix/chrome-word-compat) branch of this fork adds the **OpenMac 0.14** compatibility sources for **PureDarwin 2026.12**: clean-room providers for the shared runtime, Ghostty 1.4.0, Google Chrome for Testing 158 and Microsoft Word 16.106, the AppKit runtime fixes, the VM runner scripts, and the MediaTek MT7902 Wi-Fi driver source. Start with **[compatibility/0.14/TRY_IT.md](compatibility/0.14/TRY_IT.md)**, which covers the required host tools, where to download PureDarwin 2026.12 legally, how to rebuild the providers, the directory layout, and the honest current status (Ghostty shell + tab 2 verified, Chrome local page rendered, Word still in bring-up, MT7902 awaiting hardware testing). Application bundles, compiled libraries and VM images are not included; you rebuild them from source against your own PureDarwin image.
+
 The [checkpoint index](docs/checkpoints.md) links to the runtime updates, source patches, fixtures, test evidence and Acer work. The [compatibility kits](builds/) and [0.13 Chrome and Word tests](compatibility/0.13/) document the VM and its build inputs.
 
 ## Current application compatibility

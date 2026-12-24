@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-import json, re, shutil, socket, subprocess, sys, time
+import json, os, re, shutil, socket, subprocess, sys, time
 from pathlib import Path
-sys.path.insert(0, "/workspace/openmacos-work")
+# Look for fast_vm_014.py next to this script (repository layout) or in OPENMAC_WORK.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(1, os.environ.get("OPENMAC_WORK", "/workspace/openmacos-work"))
 import fast_vm_014
+_WORK = os.environ.get("OPENMAC_WORK", "/workspace/openmacos-work").rstrip("/")
+_LOGS = os.environ.get("OPENMAC_LOGS", "/workspace/openmacos-logs").rstrip("/")
 
-SNAP_DIR = Path("/workspace/openmacos-work/snap-014")
-LOG_DIR = Path("/workspace/openmacos-logs")
-FIXTURES = Path("/workspace/openmacos-work/fixtures-shared.ext4")
+SNAP_DIR = Path(_WORK + "/snap-014")
+LOG_DIR = Path(_LOGS + "")
+FIXTURES = Path(_WORK + "/fixtures-shared.ext4")
 RUN_NAME = "word-r31"
-RUN_SH = Path("/workspace/openmacos-work/run-word-r31.sh")
-OVERLAY = Path("/workspace/openmacos-work/hot-delta-r35")
+RUN_SH = Path(_WORK + "/run-word-r31.sh")
+OVERLAY = Path(_WORK + "/hot-delta-r35")
 TIMEOUT = 720
 
-work = Path(f"/workspace/openmacos-work/fast-{RUN_NAME}")
+work = Path(f"{_WORK}/fast-{RUN_NAME}")
 if work.exists():
     shutil.rmtree(work)
 work.mkdir(parents=True)

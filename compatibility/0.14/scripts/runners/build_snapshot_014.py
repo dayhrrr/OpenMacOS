@@ -3,19 +3,23 @@ import json, os, shutil, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 
 MIB = 1024 * 1024
-SNAP_DIR = Path("/workspace/openmacos-work/snap-014")
-BASE_IMG = Path("/workspace/openmacos-work/puredarwin-2026.12.img")
-OVERLAY = Path("/workspace/openmacos-work/overlay-014")
-FIXTURES = Path("/workspace/openmacos-work/fixtures-shared.ext4")
-GHOSTTY_APP = Path("/workspace/openmacos-work/parallel-ghostty/work/dmg-extract/Ghostty.app")
-WATCHER = Path("/workspace/openmacos-work/hot-watcher-014.sh")
+# Host directories default to the original author layout; override with OPENMAC_WORK / OPENMAC_LOGS / OPENMAC_REPO.
+_WORK = os.environ.get("OPENMAC_WORK", "/workspace/openmacos-work").rstrip("/")
+_LOGS = os.environ.get("OPENMAC_LOGS", "/workspace/openmacos-logs").rstrip("/")
+_REPO = os.environ.get("OPENMAC_REPO", str(Path(__file__).resolve().parents[4])).rstrip("/")
+SNAP_DIR = Path(_WORK + "/snap-014")
+BASE_IMG = Path(_WORK + "/puredarwin-2026.12.img")
+OVERLAY = Path(_WORK + "/overlay-014")
+FIXTURES = Path(_WORK + "/fixtures-shared.ext4")
+GHOSTTY_APP = Path(_WORK + "/parallel-ghostty/work/dmg-extract/Ghostty.app")
+WATCHER = Path(_WORK + "/hot-watcher-014.sh")
 
 if SNAP_DIR.exists():
     shutil.rmtree(SNAP_DIR)
 
 print("[snap] Staging base image with overlay-014 + hot-watcher...", flush=True)
 subprocess.run([
-    "python3", "/workspace/openmacos/compatibility/0.14/tools/stage-pd-vm.py",
+    "python3", _REPO + "/compatibility/0.14/tools/stage-pd-vm.py",
     str(BASE_IMG), str(SNAP_DIR),
     "--fixtures-img", str(FIXTURES),
     "--runtime", str(OVERLAY),

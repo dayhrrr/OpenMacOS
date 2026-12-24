@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "file": "login",
+      "target": "/System/Library/PrivateFrameworks/login.framework/Versions/A/login",
+      "sha256": "94c178da32e26ef4d1153a4b3eb820a031ec1623dabfefdcc39d3b46a0ab7752"
+    },
+    {
+      "file": "HIServices",
+      "target": "/System/Library/Frameworks/ApplicationServices.framework/Frameworks/HIServices.framework/HIServices",
+      "sha256": "181bcc6bc642a9383cb250a66dd2da4eaef312b6b603fc8cfc3a5d0e1f1d2fbf"
+    },
+    {
+      "file": "ViewBridge",
+      "target": "/System/Library/PrivateFrameworks/ViewBridge.framework/Versions/A/ViewBridge",
+      "sha256": "8b38c06ab0da9928cf6ef143fa6ce6f561eccf7d0614532acbab0f16713caa84"
+    }
+  ]
+}

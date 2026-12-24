@@ -1,0 +1,315 @@
+{
+  "chrome_app": "/workspace/openmacos-work/chrome-158/chrome-mac-x64/Google Chrome for Testing.app",
+  "sdk_root": "/workspace/openmacos-work/sdk",
+  "overlays": [
+    "/workspace/openmacos-work/overlays/0.13/OpenMac-0.13-Test-Overlay/overlay"
+  ],
+  "binaries_scanned": [
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework",
+      "has_chained_fixups": true,
+      "chained_imports_count": 2692,
+      "nm_undef_count": 2693,
+      "dep_count": 66
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (Alerts).app/Contents/MacOS/Google Chrome for Testing Helper (Alerts)",
+      "has_chained_fixups": true,
+      "chained_imports_count": 59,
+      "nm_undef_count": 60,
+      "dep_count": 2
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (Aperitif Alerts).app/Contents/MacOS/Google Chrome for Testing Helper (Aperitif Alerts)",
+      "has_chained_fixups": true,
+      "chained_imports_count": 3,
+      "nm_undef_count": 4,
+      "dep_count": 4
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (Aperitif GPU).app/Contents/MacOS/Google Chrome for Testing Helper (Aperitif GPU)",
+      "has_chained_fixups": true,
+      "chained_imports_count": 3,
+      "nm_undef_count": 4,
+      "dep_count": 4
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Aperitif Renderer)",
+      "has_chained_fixups": true,
+      "chained_imports_count": 3,
+      "nm_undef_count": 4,
+      "dep_count": 4
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (Aperitif).app/Contents/MacOS/Google Chrome for Testing Helper (Aperitif)",
+      "has_chained_fixups": true,
+      "chained_imports_count": 3,
+      "nm_undef_count": 4,
+      "dep_count": 4
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (GPU).app/Contents/MacOS/Google Chrome for Testing Helper (GPU)",
+      "has_chained_fixups": true,
+      "chained_imports_count": 59,
+      "nm_undef_count": 60,
+      "dep_count": 2
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer)",
+      "has_chained_fixups": true,
+      "chained_imports_count": 59,
+      "nm_undef_count": 60,
+      "dep_count": 2
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper",
+      "has_chained_fixups": true,
+      "chained_imports_count": 59,
+      "nm_undef_count": 60,
+      "dep_count": 2
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/app_mode_loader",
+      "has_chained_fixups": true,
+      "chained_imports_count": 267,
+      "nm_undef_count": 268,
+      "dep_count": 17
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/chrome_crashpad_handler",
+      "has_chained_fixups": true,
+      "chained_imports_count": 359,
+      "nm_undef_count": 359,
+      "dep_count": 15
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/web_app_shortcut_copier",
+      "has_chained_fixups": true,
+      "chained_imports_count": 1,
+      "nm_undef_count": 2,
+      "dep_count": 2
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/WidevineCdm/_platform_specific/mac_x64/libwidevinecdm.dylib",
+      "has_chained_fixups": false,
+      "chained_imports_count": 0,
+      "nm_undef_count": 261,
+      "dep_count": 17
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/libaperitif.dylib",
+      "has_chained_fixups": true,
+      "chained_imports_count": 58,
+      "nm_undef_count": 59,
+      "dep_count": 2
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/libvk_swiftshader.dylib",
+      "has_chained_fixups": true,
+      "chained_imports_count": 158,
+      "nm_undef_count": 159,
+      "dep_count": 7
+    },
+    {
+      "path": "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/libvulkan.dylib",
+      "has_chained_fixups": true,
+      "chained_imports_count": 67,
+      "nm_undef_count": 68,
+      "dep_count": 2
+    },
+    {
+      "path": "Contents/MacOS/Google Chrome for Testing",
+      "has_chained_fixups": true,
+      "chained_imports_count": 3,
+      "nm_undef_count": 4,
+      "dep_count": 3
+    }
+  ],
+  "missing_libraries": {},
+  "missing_strong_symbols": {
+    "/usr/lib/libSystem.B.dylib": {
+      "_APP_SANDBOX_READ": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework"
+      ],
+      "_APP_SANDBOX_READ_WRITE": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework"
+      ],
+      "___atomic_load": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework",
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/app_mode_loader",
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/chrome_crashpad_handler",
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/WidevineCdm/_platform_specific/mac_x64/libwidevinecdm.dylib"
+      ],
+      "___atomic_store": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework"
+      ],
+      "__dirhelper": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework"
+      ],
+      "__os_signpost_emit_with_name_impl": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework",
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/app_mode_loader",
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/chrome_crashpad_handler",
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/WidevineCdm/_platform_specific/mac_x64/libwidevinecdm.dylib"
+      ],
+      "_responsibility_get_pid_responsible_for_pid": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework"
+      ],
+      "_sandbox_extension_consume": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework"
+      ],
+      "_sandbox_extension_issue_file": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework"
+      ],
+      "_sandbox_extension_release": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework"
+      ],
+      "_swap_linkedit_data_command": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/WidevineCdm/_platform_specific/mac_x64/libwidevinecdm.dylib"
+      ],
+      "_swap_load_command": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/WidevineCdm/_platform_specific/mac_x64/libwidevinecdm.dylib"
+      ],
+      "_swap_mach_header": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/WidevineCdm/_platform_specific/mac_x64/libwidevinecdm.dylib"
+      ],
+      "_swap_mach_header_64": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/WidevineCdm/_platform_specific/mac_x64/libwidevinecdm.dylib"
+      ],
+      "_swap_segment_command": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/WidevineCdm/_platform_specific/mac_x64/libwidevinecdm.dylib"
+      ],
+      "_swap_segment_command_64": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/WidevineCdm/_platform_specific/mac_x64/libwidevinecdm.dylib"
+      ],
+      "_swap_symtab_command": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Libraries/WidevineCdm/_platform_specific/mac_x64/libwidevinecdm.dylib"
+      ],
+      "_vm_page_mask": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework",
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/chrome_crashpad_handler"
+      ],
+      "_vm_page_shift": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework",
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/app_mode_loader",
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/chrome_crashpad_handler"
+      ]
+    }
+  },
+  "missing_weak_symbols": {
+    "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML": {
+      "_OBJC_CLASS_$_MLCPUComputeDevice": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework"
+      ],
+      "_OBJC_CLASS_$_MLComputePlan": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework"
+      ],
+      "_OBJC_CLASS_$_MLGPUComputeDevice": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework"
+      ],
+      "_OBJC_CLASS_$_MLNeuralEngineComputeDevice": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework"
+      ]
+    },
+    "/usr/lib/libSystem.B.dylib": {
+      "_posix_spawn_file_actions_addchdir": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework",
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/app_mode_loader"
+      ],
+      "_voucher_mach_msg_set": [
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework",
+        "Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Helpers/chrome_crashpad_handler"
+      ]
+    }
+  },
+  "missing_objc_classes": {},
+  "dynamic_loading_clues": {
+    "all_framework_strings": [
+      "/System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio",
+      "/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation",
+      "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+      "/System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility",
+      "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "/System/Library/Frameworks/ApplicationServices.framework/Frameworks/HIServices.framework/HIServices",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox",
+      "/System/Library/Frameworks/AudioUnit.framework/Versions/A/AudioUnit",
+      "/System/Library/Frameworks/AuthenticationServices.framework/Versions/A/AuthenticationServices",
+      "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork",
+      "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio",
+      "/System/Library/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "/System/Library/Frameworks/CoreHaptics.framework/Versions/A/CoreHaptics",
+      "/System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage",
+      "/System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation",
+      "/System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI",
+      "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML",
+      "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+      "/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/CoreMediaIO",
+      "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+      "/System/Library/Frameworks/CoreWLAN.framework/Versions/A/CoreWLAN",
+      "/System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit",
+      "/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration",
+      "/System/Library/Frameworks/ForceFeedback.framework/Versions/A/ForceFeedback",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/System/Library/Frameworks/GSS.framework/GSS",
+      "/System/Library/Frameworks/GameController.framework/Versions/A/GameController",
+      "/System/Library/Frameworks/IOBluetooth.framework/Versions/A/IOBluetooth",
+      "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+      "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+      "/System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication",
+      "/System/Library/Frameworks/LocalAuthenticationEmbeddedUI.framework/Versions/A/LocalAuthenticationEmbeddedUI",
+      "/System/Library/Frameworks/MediaAccessibility.framework/Versions/A/MediaAccessibility",
+      "/System/Library/Frameworks/MediaPlayer.framework/Versions/A/MediaPlayer",
+      "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+      "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit",
+      "/System/Library/Frameworks/Network.framework/Versions/A/Network",
+      "/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory",
+      "/System/Library/Frameworks/OpenGL.framework/Libraries/libGL.dylib",
+      "/System/Library/Frameworks/OpenGL.framework/OpenGL",
+      "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL",
+      "/System/Library/Frameworks/Quartz.framework/Versions/A/Quartz",
+      "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+      "/System/Library/Frameworks/SafariServices.framework/Versions/A/SafariServices",
+      "/System/Library/Frameworks/ScreenCaptureKit.framework/Versions/A/ScreenCaptureKit",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/SecurityInterface.framework/Versions/A/SecurityInterface",
+      "/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement",
+      "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+      "/System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers",
+      "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications",
+      "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+      "/System/Library/Frameworks/Vision.framework/Versions/A/Vision",
+      "/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight",
+      "/System/Library/PrivateFrameworks/ViewBridge.framework/Versions/A/ViewBridge",
+      "/System/Library/PrivateFrameworks/login.framework/Versions/A/login"
+    ],
+    "missing_framework_strings": [
+      "/System/Library/Frameworks/ApplicationServices.framework/Frameworks/HIServices.framework/HIServices",
+      "/System/Library/PrivateFrameworks/ViewBridge.framework/Versions/A/ViewBridge",
+      "/System/Library/PrivateFrameworks/login.framework/Versions/A/login"
+    ],
+    "all_usr_lib_strings": [
+      "/usr/lib/libSystem.B.dylib",
+      "/usr/lib/libSystem.dylib",
+      "/usr/lib/libbsm.0.dylib",
+      "/usr/lib/libbz2.1.0.dylib",
+      "/usr/lib/libcups.2.dylib",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libpmenergy.dylib",
+      "/usr/lib/libpmsample.dylib",
+      "/usr/lib/libresolv.9.dylib",
+      "/usr/lib/libsandbox.1.dylib",
+      "/usr/lib/libstdc++.6.dylib",
+      "/usr/lib/system/libsystem_c.dylib"
+    ],
+    "missing_usr_lib_strings": [
+      "/usr/lib/libstdc++.6.dylib"
+    ]
+  }
+}

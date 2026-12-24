@@ -3,8 +3,11 @@
 import json
 from pathlib import Path
 
-AUDIT = Path("/workspace/openmacos-work/parallel-ghostty/audit/ghostty-deep-audit.json")
-PROV = Path("/workspace/openmacos-work/parallel-ghostty/providers")
+# Defaults are relative to this file (repository layout); override with OPENMAC_GHOSTTY_AUDIT / OPENMAC_GHOSTTY_PROV.
+import os
+_HERE = Path(__file__).resolve().parent
+AUDIT = Path(os.environ.get("OPENMAC_GHOSTTY_AUDIT", _HERE / "audit" / "ghostty-deep-audit.json"))
+PROV = Path(os.environ.get("OPENMAC_GHOSTTY_PROV", _HERE))
 
 data = json.loads(AUDIT.read_text())
 sm = data["macho_audit"][0]["strong_missing_by_lib"]

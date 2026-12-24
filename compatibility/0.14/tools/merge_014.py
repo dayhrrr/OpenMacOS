@@ -3,15 +3,19 @@
 PhotosUI (0.13), and StatusItemFix into a single conflict-free OpenMac 0.14 overlay by chaining LC_REEXPORT_DYLIB."""
 import hashlib
 import json
+import os
 import shutil
 import struct
 import subprocess
 import sys
 from pathlib import Path
 
-SDK = Path("/workspace/openmacos-work/sdk")
-REEXPORT_PY = Path("/workspace/openmacos/compatibility/0.9/Source/Sources/append-reexport.py")
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/workspace/openmacos-work/overlay-014")
+# Root directories default to the original author layout; override with OPENMAC_WORK / OPENMAC_REPO.
+_WORK = os.environ.get("OPENMAC_WORK", "/workspace/openmacos-work").rstrip("/")
+_REPO = os.environ.get("OPENMAC_REPO", str(Path(__file__).resolve().parents[3])).rstrip("/")
+SDK = Path(_WORK + "/sdk")
+REEXPORT_PY = Path(_REPO + "/compatibility/0.9/Source/Sources/append-reexport.py")
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(_WORK + "/overlay-014")
 PAYLOAD = OUT / "payload"
 
 
@@ -129,28 +133,28 @@ def main():
             record_reexport(rw["framework"], rw["reexport"])
 
     # Ingest in clean order (NEVER ingesting 0.13 libSystem/CoreML/CoreMedia!)
-    ingest_manifest("parallel-runtime", Path("/workspace/openmacos-work/parallel-runtime/out/manifest-fragment.json"), Path("/workspace/openmacos-work/parallel-runtime/out"))
-    ingest_manifest("parallel-chrome", Path("/workspace/openmacos-work/parallel-chrome/manifest-fragment.json"), Path("/workspace/openmacos-work/parallel-chrome"))
-    ingest_manifest("parallel-chrome-runtime-fixes", Path("/workspace/openmacos-work/parallel-chrome/runtime-fixes/manifest-runtime-fixes.json"), Path("/workspace/openmacos-work/parallel-chrome/runtime-fixes"))
-    ingest_manifest("parallel-ghostty", Path("/workspace/openmacos-work/parallel-ghostty/manifest-fragment.json"), Path("/workspace/openmacos-work/parallel-ghostty"))
-    ingest_manifest("parallel-word-swift-real", Path("/workspace/openmacos-work/parallel-word/swift-real/manifest-swift-real.json"), Path("/workspace/openmacos-work/parallel-word/swift-real/out"))
+    ingest_manifest("parallel-runtime", Path(_WORK + "/parallel-runtime/out/manifest-fragment.json"), Path(_WORK + "/parallel-runtime/out"))
+    ingest_manifest("parallel-chrome", Path(_WORK + "/parallel-chrome/manifest-fragment.json"), Path(_WORK + "/parallel-chrome"))
+    ingest_manifest("parallel-chrome-runtime-fixes", Path(_WORK + "/parallel-chrome/runtime-fixes/manifest-runtime-fixes.json"), Path(_WORK + "/parallel-chrome/runtime-fixes"))
+    ingest_manifest("parallel-ghostty", Path(_WORK + "/parallel-ghostty/manifest-fragment.json"), Path(_WORK + "/parallel-ghostty"))
+    ingest_manifest("parallel-word-swift-real", Path(_WORK + "/parallel-word/swift-real/manifest-swift-real.json"), Path(_WORK + "/parallel-word/swift-real/out"))
 
     # Override libOMW_System.dylib with our minimal 1-symbol version (backtrace_image_offsets only)
     # so it NEVER shadows PureDarwin 2026.12 libSystem.B.dylib (vm_page_mask, mach_msg_overwrite, vm_read, etc.)!
-    min_sys = Path("/workspace/openmacos-work/overlay-014-fixes/libOMW_System.dylib")
+    min_sys = Path(_WORK + "/overlay-014-fixes/libOMW_System.dylib")
     if min_sys.is_file():
         standalone["/usr/lib/libOMW_System.dylib"] = (min_sys, "libOMW_System.dylib", "omw-system-minimal")
 
     # Add our AppKitRuntimeFixes (NSStatusItem _update, NSTitlebarAccessoryViewController identifier, NSToolbarItem bordered/navigational/title)
-    status_fix = Path("/workspace/openmacos-work/overlay-014-fixes/libOpenMacAppKitStatusItemFix.dylib")
+    status_fix = Path(_WORK + "/overlay-014-fixes/libOpenMacAppKitStatusItemFix.dylib")
     if not status_fix.is_file():
-        status_fix = Path("/workspace/openmacos-work/overlay-chrome-live/payload/libOpenMacAppKitStatusItemFix.dylib")
+        status_fix = Path(_WORK + "/overlay-chrome-live/payload/libOpenMacAppKitStatusItemFix.dylib")
     if status_fix.is_file():
         standalone["/usr/lib/libOpenMacAppKitStatusItemFix.dylib"] = (status_fix, "libOpenMacAppKitStatusItemFix.dylib", "appkit-runtime-fixes")
         record_reexport("/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit", "/usr/lib/libOpenMacAppKitStatusItemFix.dylib")
 
     # Add PhotosUI from 0.13 (missing in PureDarwin 2026.12)
-    pui = Path("/workspace/openmacos-work/overlays/0.13/OpenMac-0.13-Test-Overlay/overlay/payload/PhotosUI")
+    pui = Path(_WORK + "/overlays/0.13/OpenMac-0.13-Test-Overlay/overlay/payload/PhotosUI")
     if pui.is_file() and "/System/Library/Frameworks/PhotosUI.framework/Versions/A/PhotosUI" not in standalone:
         standalone["/System/Library/Frameworks/PhotosUI.framework/Versions/A/PhotosUI"] = (pui, "PhotosUI", "openmac-0.13")
 
@@ -203,7 +207,7 @@ def main():
     for target, reexports in sorted(patched_reexports.items()):
         sdk_p = (SDK / target.lstrip("/")).resolve()
         orig_sha = hashlib.sha256(sdk_p.read_bytes()).hexdigest()
-        chrome_sys = Path("/workspace/openmacos-work/parallel-chrome/runtime-fixes/out/payload/libSystem.B.dylib")
+        chrome_sys = Path(_WORK + "/parallel-chrome/runtime-fixes/out/payload/libSystem.B.dylib")
         if target == "/usr/lib/libSystem.B.dylib" and chrome_sys.is_file():
             cur_bytes = chrome_sys.read_bytes()
         elif target in replaced_binaries:
@@ -256,7 +260,7 @@ def main():
             tmp.replace(dst)
             applied = [first_lib + " -> (" + ", ".join(Path(x).name for x in needed[1:]) + ")"]
         if target == "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI":
-            patch_swiftui = Path("/workspace/openmacos-work/parallel-ghostty/patch-swiftui-vtable-export.py")
+            patch_swiftui = Path(_WORK + "/parallel-ghostty/patch-swiftui-vtable-export.py")
             if patch_swiftui.is_file():
                 subprocess.run(["python3", str(patch_swiftui), str(dst), str(dst)], check=True)
                 print("  [PATCH] SwiftUI export trie: added NSHostingView.init(coder:rootView:)Tq -> 0x123f68")

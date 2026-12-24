@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "file": "libOpenMacGhosttyAppKit.dylib",
+      "target": "/usr/lib/libOpenMacGhosttyAppKit.dylib",
+      "sha256": "9754ed77148bd88f8bb5f215368eccb858f0f37af1ab69a5a4726071196fa2d4"
+    },
+    {
+      "file": "libOpenMacGhosttyFoundation.dylib",
+      "target": "/usr/lib/libOpenMacGhosttyFoundation.dylib",
+      "sha256": "ec7eca7ad4fca191b5230f17f55e4a66c6acf61b67057aa20d5aa983898bb67a"
+    },
+    {
+      "file": "libOpenMacGhosttyGraphics.dylib",
+      "target": "/usr/lib/libOpenMacGhosttyGraphics.dylib",
+      "sha256": "0d167890af6fea09ba301ef91ac9ec69a6344486f4a2429cb17a9ba1b023e21f"
+    },
+    {
+      "file": "libOpenMacGhosttySwiftOverlays.dylib",
+      "target": "/usr/lib/libOpenMacGhosttySwiftOverlays.dylib",
+      "sha256": "2511eba25e7cc26883bc2dc2fd858e1c51deb8df3a2679d71ad8763a2f81a10f"
+    },
+    {
+      "file": "libOpenMacGhosttyAppIntents.dylib",
+      "target": "/usr/lib/libOpenMacGhosttyAppIntents.dylib",
+      "sha256": "51b2c08f9f4509adc5c0e6751420d6fbfc53dca1706164982706155a71ee7b18"
+    },
+    {
+      "file": "libOpenMacGhosttySwiftUI.dylib",
+      "target": "/usr/lib/libOpenMacGhosttySwiftUI.dylib",
+      "sha256": "e06fad2ccf46c27595cadd41d8731f0551299b72796b5c71a0502dd952f2f10f"
+    },
+    {
+      "file": "CoreTransferable",
+      "target": "/System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable",
+      "sha256": "edc50ca8b9986208f11020b2571e57a908ba598e55d276ae4906d862134d105c",
+      "overlap_note": "Overlaps with parallel-word/out/CoreTransferable \u2014 merge or pick union of exports"
+    },
+    {
+      "file": "login",
+      "target": "/usr/bin/login",
+      "sha256": "6c71942969d34b84aeb2aa479c3bb5f1222ca4f154fea5c913196ccf98a353ab",
+      "overlap_note": "Overlaps with OpenMac 0.11 compatibility/0.11/overlay/login (SessionLogin.c)"
+    },
+    {
+      "file": "ghostty-exit-trace.dylib",
+      "target": "/opt/openmac-compat/diagnostics/ghostty-exit-trace.dylib",
+      "sha256": "543f65155604fac2da61c2727a5836b4e526bc0aa6ffedf5bbd1c5b93fb783d6",
+      "optional_diagnostic": true
+    }
+  ],
+  "reexport_wiring": [
+    {
+      "framework": "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+      "reexport": "/usr/lib/libOpenMacGhosttyAppKit.dylib",
+      "overlap_warning": "AppKit is also modified by 0.11 (libPDGhosttyNib, libPDFirefoxAppKit) and parallel-word; append LC_REEXPORT_DYLIB rather than overwriting AppKit."
+    },
+    {
+      "framework": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "reexport": "/usr/lib/libOpenMacGhosttyFoundation.dylib",
+      "overlap_warning": "Foundation is also modified by 0.11 (libPDFoundationLegacy, libPDScripting, libPDWeakMap) and parallel-word; append LC_REEXPORT_DYLIB."
+    },
+    {
+      "framework": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "reexport": "/usr/lib/libOpenMacGhosttyGraphics.dylib",
+      "overlap_warning": "CoreGraphics is also modified by parallel-word; append LC_REEXPORT_DYLIB."
+    },
+    {
+      "framework": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "reexport": "/usr/lib/libOpenMacGhosttyGraphics.dylib",
+      "overlap_warning": "ApplicationServices is also modified by parallel-word; append LC_REEXPORT_DYLIB."
+    },
+    {
+      "framework": "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+      "reexport": "/usr/lib/libOpenMacGhosttyGraphics.dylib",
+      "overlap_warning": "None observed."
+    },
+    {
+      "framework": "/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents",
+      "reexport": "/usr/lib/libOpenMacGhosttyAppIntents.dylib",
+      "overlap_warning": "AppIntents is also modified by parallel-word; append LC_REEXPORT_DYLIB."
+    },
+    {
+      "framework": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+      "reexport": "/usr/lib/libOpenMacGhosttySwiftUI.dylib",
+      "overlap_warning": "SwiftUI is also modified by 0.11 (EdgeInsets/TransitionTrait patches) and parallel-word; append LC_REEXPORT_DYLIB."
+    },
+    {
+      "framework": "/usr/lib/swift/libswiftAppKit.dylib",
+      "reexport": "/usr/lib/libOpenMacGhosttySwiftOverlays.dylib",
+      "overlap_warning": "None observed."
+    },
+    {
+      "framework": "/usr/lib/swift/libswiftCoreGraphics.dylib",
+      "reexport": "/usr/lib/libOpenMacGhosttySwiftOverlays.dylib",
+      "overlap_warning": "None observed."
+    }
+  ]
+}

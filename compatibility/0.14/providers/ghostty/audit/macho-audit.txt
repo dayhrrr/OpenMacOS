@@ -1,0 +1,9 @@
+=== MISSING LIBRARIES (NON-WEAK) ===
+  [REQUIRED] /System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable  (from: ghostty)
+=== MISSING LIBRARIES (WEAK) ===
+  [WEAK]     /usr/lib/swift/libswiftCoreLocation.dylib  (from: ghostty)
+  [WEAK]     /usr/lib/swift/libswiftMetalKit.dylib  (from: ghostty)
+  [WEAK]     /usr/lib/swift/libswiftModelIO.dylib  (from: ghostty)
+  [WEAK]     /usr/lib/swift/libswiftSpatial.dylib  (from: DockTilePlugin, ghostty)
+=== MISSING SYMBOLS BY LIBRARY ===
+TOTAL MISSING SYMBOLS: 0

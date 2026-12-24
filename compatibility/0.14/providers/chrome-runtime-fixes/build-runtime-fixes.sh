@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-RF="/workspace/openmacos-work/parallel-chrome/runtime-fixes"
-SDK="/workspace/openmacos-work/sdk"
-REPO="/workspace/openmacos"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Paths default to this checkout; override with OPENMAC_SDK / OPENMAC_REPO / OPENMAC_WORK.
+RF="${OPENMAC_RUNTIME_FIXES_DIR:-$HERE}"
+SDK="${OPENMAC_SDK:-${OPENMAC_WORK:-/workspace/openmacos-work}/sdk}"
+REPO="${OPENMAC_REPO:-$(cd "$HERE/../../../.." && pwd)}"
 OUT="$RF/out"
 OBJ=$(mktemp -d)
 trap 'rm -rf "$OBJ"' EXIT

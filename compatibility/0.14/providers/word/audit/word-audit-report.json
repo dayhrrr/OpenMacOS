@@ -1,0 +1,3857 @@
+{
+  "total_machos": 198,
+  "startup_machos_count": 60,
+  "startup_machos": [
+    "Contents/Frameworks/ADAL4.framework/Versions/A/ADAL4",
+    "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+    "Contents/Frameworks/Chart.framework/Versions/A/Chart",
+    "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI",
+    "Contents/Frameworks/FluentUI.framework/Versions/A/FluentUI",
+    "Contents/Frameworks/Forms.framework/Versions/A/Forms",
+    "Contents/Frameworks/Gfx.framework/Versions/A/Gfx",
+    "Contents/Frameworks/Hlink.framework/Versions/A/Hlink",
+    "Contents/Frameworks/MSXML.framework/Versions/A/MSXML",
+    "Contents/Frameworks/MetEx.framework/Versions/A/MetEx",
+    "Contents/Frameworks/MicrosoftCSI.framework/Versions/A/MicrosoftCSI",
+    "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+    "Contents/Frameworks/MicrosoftCredui.framework/Versions/A/MicrosoftCredui",
+    "Contents/Frameworks/MicrosoftFBA.framework/Versions/A/MicrosoftFBA",
+    "Contents/Frameworks/MicrosoftFontLibrary.framework/Versions/A/MicrosoftFontLibrary",
+    "Contents/Frameworks/MicrosoftIvy.framework/Versions/A/MicrosoftIvy",
+    "Contents/Frameworks/MicrosoftPTLS.framework/Versions/A/MicrosoftPTLS",
+    "Contents/Frameworks/MicrosoftPTLS7.framework/Versions/A/MicrosoftPTLS7",
+    "Contents/Frameworks/MicrosoftProofing.framework/Versions/A/MicrosoftProofing",
+    "Contents/Frameworks/MicrosoftRichEdit.framework/Versions/A/MicrosoftRichEdit",
+    "Contents/Frameworks/MicrosoftWebServices.framework/Versions/A/MicrosoftWebServices",
+    "Contents/Frameworks/MsgrLibClient.framework/Versions/A/MsgrLibClient",
+    "Contents/Frameworks/MsoCF.framework/Versions/A/MsoCF",
+    "Contents/Frameworks/Netlib.framework/Versions/A/Netlib",
+    "Contents/Frameworks/OLE.framework/Versions/A/OLE",
+    "Contents/Frameworks/OLEAutomation.framework/Versions/A/OLEAutomation",
+    "Contents/Frameworks/OPF.framework/Versions/A/OPF",
+    "Contents/Frameworks/OPF.framework/Versions/A/Resources/OPF_Common.dylib",
+    "Contents/Frameworks/OcsClient.framework/Versions/A/OcsClient",
+    "Contents/Frameworks/OfficeAddressBook.framework/Versions/A/OfficeAddressBook",
+    "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt",
+    "Contents/Frameworks/Oimg.framework/Versions/A/Oimg",
+    "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+    "Contents/Frameworks/OutlookFoundation.framework/Versions/A/OutlookFoundation",
+    "Contents/Frameworks/OutlookRightsFramework.framework/Versions/A/OutlookRightsFramework",
+    "Contents/Frameworks/SmartArt.framework/Versions/A/SmartArt",
+    "Contents/Frameworks/Uniscribe.framework/Versions/A/Uniscribe",
+    "Contents/Frameworks/Visual Basic for Applications.framework/Versions/A/Visual Basic for Applications",
+    "Contents/Frameworks/WLMGraphicsDevice.framework/Versions/A/WLMGraphicsDevice",
+    "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+    "Contents/Frameworks/WLMUser.framework/Versions/A/WLMUser",
+    "Contents/Frameworks/WinCrypto.framework/Versions/A/WinCrypto",
+    "Contents/Frameworks/WordSDKShim.framework/Versions/A/WordSDKShim",
+    "Contents/Frameworks/XPG.framework/Versions/A/XPG",
+    "Contents/Frameworks/Xmllite.framework/Versions/A/Xmllite",
+    "Contents/Frameworks/dwrite10.framework/Versions/A/dwrite10",
+    "Contents/Frameworks/libmbupdx2009.dylib",
+    "Contents/Frameworks/mbuinstrument.framework/Versions/A/mbuinstrument",
+    "Contents/Frameworks/mbukernel.framework/Versions/A/mbukernel",
+    "Contents/Frameworks/mbulocale.framework/Versions/A/mbulocale",
+    "Contents/Frameworks/merp.framework/Versions/A/merp",
+    "Contents/Frameworks/molc.framework/Versions/A/molc",
+    "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+    "Contents/Frameworks/mso30.framework/Versions/A/mso30",
+    "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui",
+    "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+    "Contents/Frameworks/osf.framework/Versions/A/osf",
+    "Contents/Frameworks/osfstorage2.framework/Versions/A/osfstorage2",
+    "Contents/Frameworks/rpcrt4.framework/Versions/A/rpcrt4",
+    "Contents/MacOS/Microsoft Word"
+  ],
+  "all_machos": [
+    "Contents/Frameworks/ADAL4.framework/Versions/A/ADAL4",
+    "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+    "Contents/Frameworks/Chart.framework/Versions/A/Chart",
+    "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI",
+    "Contents/Frameworks/FluentUI.framework/Versions/A/FluentUI",
+    "Contents/Frameworks/Forms.framework/Versions/A/Forms",
+    "Contents/Frameworks/Gfx.framework/Versions/A/Gfx",
+    "Contents/Frameworks/Hlink.framework/Versions/A/Hlink",
+    "Contents/Frameworks/MSXML.framework/Versions/A/MSXML",
+    "Contents/Frameworks/MetEx.framework/Versions/A/MetEx",
+    "Contents/Frameworks/MicrosoftCSI.framework/Versions/A/MicrosoftCSI",
+    "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+    "Contents/Frameworks/MicrosoftConversionLibrary.framework/Versions/A/MicrosoftConversionLibrary",
+    "Contents/Frameworks/MicrosoftCredui.framework/Versions/A/MicrosoftCredui",
+    "Contents/Frameworks/MicrosoftFBA.framework/Versions/A/MicrosoftFBA",
+    "Contents/Frameworks/MicrosoftFontLibrary.framework/Versions/A/MicrosoftFontLibrary",
+    "Contents/Frameworks/MicrosoftIvy.framework/Versions/A/MicrosoftIvy",
+    "Contents/Frameworks/MicrosoftPTLS.framework/Versions/A/MicrosoftPTLS",
+    "Contents/Frameworks/MicrosoftPTLS7.framework/Versions/A/MicrosoftPTLS7",
+    "Contents/Frameworks/MicrosoftProofing.framework/Versions/A/MicrosoftProofing",
+    "Contents/Frameworks/MicrosoftRichEdit.framework/Versions/A/MicrosoftRichEdit",
+    "Contents/Frameworks/MicrosoftWebServices.framework/Versions/A/MicrosoftWebServices",
+    "Contents/Frameworks/MsgrLibClient.framework/Versions/A/MsgrLibClient",
+    "Contents/Frameworks/MsoCF.framework/Versions/A/MsoCF",
+    "Contents/Frameworks/Netlib.framework/Versions/A/Netlib",
+    "Contents/Frameworks/OLE.framework/Versions/A/OLE",
+    "Contents/Frameworks/OLEAutomation.framework/Versions/A/OLEAutomation",
+    "Contents/Frameworks/OPF.framework/Versions/A/OPF",
+    "Contents/Frameworks/OPF.framework/Versions/A/Resources/OPF_Common.dylib",
+    "Contents/Frameworks/OcsClient.framework/Versions/A/OcsClient",
+    "Contents/Frameworks/OfficeAddressBook.framework/Versions/A/OfficeAddressBook",
+    "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt",
+    "Contents/Frameworks/Oimg.framework/Versions/A/Oimg",
+    "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+    "Contents/Frameworks/OutlookFoundation.framework/Versions/A/OutlookFoundation",
+    "Contents/Frameworks/OutlookRightsFramework.framework/Versions/A/OutlookRightsFramework",
+    "Contents/Frameworks/SmartArt.framework/Versions/A/SmartArt",
+    "Contents/Frameworks/Uniscribe.framework/Versions/A/Uniscribe",
+    "Contents/Frameworks/Visual Basic for Applications.framework/Versions/A/Visual Basic for Applications",
+    "Contents/Frameworks/WLMGraphicsDevice.framework/Versions/A/WLMGraphicsDevice",
+    "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+    "Contents/Frameworks/WLMUser.framework/Versions/A/WLMUser",
+    "Contents/Frameworks/WinCrypto.framework/Versions/A/WinCrypto",
+    "Contents/Frameworks/WordSDKShim.framework/Versions/A/WordSDKShim",
+    "Contents/Frameworks/XPG.framework/Versions/A/XPG",
+    "Contents/Frameworks/Xmllite.framework/Versions/A/Xmllite",
+    "Contents/Frameworks/ai.framework/Versions/A/Libraries/liblm.dylib",
+    "Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmcpu0.dylib",
+    "Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmcpu1.dylib",
+    "Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmcpu2.dylib",
+    "Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmcpu3.dylib",
+    "Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmcpu4.dylib",
+    "Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmgpu0.dylib",
+    "Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmgpu1.dylib",
+    "Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmgpu2.dylib",
+    "Contents/Frameworks/ai.framework/Versions/A/ai",
+    "Contents/Frameworks/dwrite10.framework/Versions/A/dwrite10",
+    "Contents/Frameworks/libmbupdx2009.dylib",
+    "Contents/Frameworks/mbuinstrument.framework/Versions/A/mbuinstrument",
+    "Contents/Frameworks/mbukernel.framework/Versions/A/mbukernel",
+    "Contents/Frameworks/mbulocale.framework/Versions/A/mbulocale",
+    "Contents/Frameworks/merp.framework/Versions/A/merp",
+    "Contents/Frameworks/molc.framework/Versions/A/molc",
+    "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+    "Contents/Frameworks/mso30.framework/Versions/A/mso30",
+    "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui",
+    "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+    "Contents/Frameworks/msospectre.framework/Versions/A/msospectre",
+    "Contents/Frameworks/osf.framework/Versions/A/osf",
+    "Contents/Frameworks/osfstorage2.framework/Versions/A/osfstorage2",
+    "Contents/Frameworks/rpcrt4.framework/Versions/A/rpcrt4",
+    "Contents/MacOS/Microsoft Word",
+    "Contents/PlugIns/WordPDE.plugin/Contents/MacOS/WordPDE",
+    "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac",
+    "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting",
+    "Contents/SharedSupport/Microsoft Relauncher",
+    "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel",
+    "Contents/SharedSupport/Proofing Tools/AfrikaansSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/ArabicGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/ArabicSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/ArabicThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/BasqueSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/BosnianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/BrazilianPortugueseGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/BrazilianPortugueseHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/BrazilianPortugueseSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/BrazilianPortugueseThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/BulgarianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/CatalanHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/CatalanSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/CatalanThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/CroatianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/CssEnglishSpeller.proofingtool/Contents/MacOS/Contextual Speller",
+    "Contents/SharedSupport/Proofing Tools/CssFrenchSpeller.proofingtool/Contents/MacOS/Contextual Speller",
+    "Contents/SharedSupport/Proofing Tools/CssGermanSpeller.proofingtool/Contents/MacOS/Contextual Speller",
+    "Contents/SharedSupport/Proofing Tools/CssSpanishSpeller.proofingtool/Contents/MacOS/Contextual Speller",
+    "Contents/SharedSupport/Proofing Tools/CzechGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/CzechHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/CzechSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/CzechThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/DanishGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/DanishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/DanishSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/DanishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/DutchGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/DutchHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/DutchSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/DutchThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/EnglishGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/EnglishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/EnglishSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/EnglishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/EstonianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/FarsiSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/FinnishGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/FinnishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/FinnishSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/FinnishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/FrenchGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/FrenchHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/FrenchSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/FrenchThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/GalicianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/GenericCssSpeller.proofingtool/Contents/MacOS/Contextual Speller",
+    "Contents/SharedSupport/Proofing Tools/GenericGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/GenericSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/GenericThesaurus7.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/GenericThesaurus8.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/GermanGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/GermanHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/GermanSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/GermanThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/GreekSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/GujaratiSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/HebrewSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/HebrewThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/HungarianGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/HungarianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/IberianPortugueseGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/IberianPortugueseHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/IberianPortugueseSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/IberianPortugueseThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/IndonesianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/IsiXhosaSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/IsiZuluSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/ItalianGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/ItalianHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/ItalianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/ItalianThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/JapaneseProofing.proofingtool/Contents/MacOS/JapaneseProofing",
+    "Contents/SharedSupport/Proofing Tools/KannadaSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/KazakhSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/KiswahiliSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/KoreanSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/LanguageIdentification.proofingtool/Contents/MacOS/LAD",
+    "Contents/SharedSupport/Proofing Tools/LatvianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/LithuanianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/MacedonianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/MalaySpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/MarathiSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/NorwegianBokmaalGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/NorwegianBokmaalHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/NorwegianBokmaalSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/NorwegianBokmaalThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/NorwegianNynorskHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/NorwegianNynorskSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/NorwegianNynorskThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/PolishGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/PolishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/PolishSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/PolishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/RomanianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/RussianGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/RussianHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/RussianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/RussianThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/SerbianCyrillicSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/SerbianLatinSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/SesothoSaLeboaSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/SetswanaSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/SlovakSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/SpanishGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/SpanishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/SpanishSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/SpanishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/SwedishGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/SwedishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/SwedishSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/SwedishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/TamilSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/ThaiSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/TurkishGrammar.proofingtool/Contents/MacOS/Grammar",
+    "Contents/SharedSupport/Proofing Tools/TurkishHyphenator.proofingtool/Contents/MacOS/GenericHyphenator",
+    "Contents/SharedSupport/Proofing Tools/TurkishSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Proofing Tools/TurkishThesaurus.proofingtool/Contents/MacOS/GenericThesaurus",
+    "Contents/SharedSupport/Proofing Tools/UkrainianSpeller.proofingtool/Contents/MacOS/Speller",
+    "Contents/SharedSupport/Text Converters/Microsoft Excel 2.x-11.bundle/Contents/MacOS/Microsoft Excel 2.x-11",
+    "Contents/SharedSupport/Text Converters/Recover Text Converter.bundle/Contents/MacOS/Recover Text Converter"
+  ],
+  "missing_libraries": {
+    "/System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable": {
+      "in_startup": true,
+      "strong_referrers": [
+        "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+        "Contents/MacOS/Microsoft Word",
+        "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+      ],
+      "weak_referrers": [],
+      "strong_symbols": {
+        "_$s10Foundation3URLV16CoreTransferable0D0ADMc": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ],
+        "_$s16CoreTransferable0B0Mp": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ],
+        "_$ss5NeverO16CoreTransferable0C0ACWP": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "weak_symbols": {}
+    },
+    "/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos": {
+      "in_startup": false,
+      "strong_referrers": [
+        "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting",
+        "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+      ],
+      "weak_referrers": [],
+      "strong_symbols": {},
+      "weak_symbols": {}
+    },
+    "/System/Library/Frameworks/NetFS.framework/Versions/A/NetFS": {
+      "in_startup": false,
+      "strong_referrers": [
+        "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+      ],
+      "weak_referrers": [],
+      "strong_symbols": {},
+      "weak_symbols": {}
+    },
+    "/System/Library/Frameworks/_StoreKit_SwiftUI.framework/Versions/A/_StoreKit_SwiftUI": {
+      "in_startup": true,
+      "strong_referrers": [
+        "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+      ],
+      "weak_referrers": [],
+      "strong_symbols": {
+        "_$s7SwiftUI4ViewP010_StoreKit_aB0E18refundRequestSheet3for11isPresented9onDismissQrs6UInt64V_AA7BindingVySbGys6ResultOy0dE011TransactionV06RefundG6StatusOAR0rG5ErrorOGcSgtF": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ],
+        "_$s7SwiftUI4ViewP010_StoreKit_aB0E18refundRequestSheet3for11isPresented9onDismissQrs6UInt64V_AA7BindingVySbGys6ResultOy0dE011TransactionV06RefundG6StatusOAR0rG5ErrorOGcSgtFQOMQ": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "weak_symbols": {}
+    },
+    "/usr/lib/libcurl.4.dylib": {
+      "in_startup": true,
+      "strong_referrers": [
+        "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+        "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+      ],
+      "weak_referrers": [],
+      "strong_symbols": {},
+      "weak_symbols": {}
+    },
+    "/usr/lib/libsqlite3.dylib": {
+      "in_startup": true,
+      "strong_referrers": [
+        "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+        "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+        "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+        "Contents/Frameworks/libmbupdx2009.dylib",
+        "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+        "Contents/MacOS/Microsoft Word",
+        "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting",
+        "Contents/SharedSupport/Proofing Tools/JapaneseProofing.proofingtool/Contents/MacOS/JapaneseProofing"
+      ],
+      "weak_referrers": [],
+      "strong_symbols": {
+        "_sqlite3_bind_blob": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_bind_double": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase"
+        ],
+        "_sqlite3_bind_int": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_bind_int64": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_bind_null": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_bind_parameter_index": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_bind_text": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_bind_text16": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel"
+        ],
+        "_sqlite3_busy_timeout": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel"
+        ],
+        "_sqlite3_changes": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_clear_bindings": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_close": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_close_v2": [
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_column_blob": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_column_bytes": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_column_bytes16": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel"
+        ],
+        "_sqlite3_column_count": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_column_double": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_column_int": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_column_int64": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_column_name": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_column_text": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_column_text16": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel"
+        ],
+        "_sqlite3_column_type": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_config": [
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel"
+        ],
+        "_sqlite3_create_function_v2": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_create_module": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_db_filename": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_declare_vtab": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_errmsg": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_exec": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_extended_errcode": [
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel"
+        ],
+        "_sqlite3_extended_result_codes": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_file_control": [
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel"
+        ],
+        "_sqlite3_finalize": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_free": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_get_auxdata": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_initialize": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_last_insert_rowid": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_malloc": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_open_v2": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_prepare_v2": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_profile": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_reset": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_result_null": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_result_text": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_set_auxdata": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_shutdown": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_soft_heap_limit64": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_sql": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_step": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_trace": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_value_blob": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_value_bytes": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_value_int": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_value_text": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_value_type": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_sqlite3_vfs_find": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ],
+        "_sqlite3_wal_checkpoint_v2": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ]
+      },
+      "weak_symbols": {}
+    },
+    "/usr/lib/libxml2.2.dylib": {
+      "in_startup": true,
+      "strong_referrers": [
+        "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+        "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+        "Contents/Frameworks/molc.framework/Versions/A/molc",
+        "Contents/Frameworks/msospectre.framework/Versions/A/msospectre"
+      ],
+      "weak_referrers": [],
+      "strong_symbols": {
+        "_xmlAllocOutputBuffer": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlBufContent": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlBufUse": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_xmlBufferCreate": [
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlBufferFree": [
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlCheckVersion": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlCleanupParser": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlCopyNode": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlCreatePushParserCtxt": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_xmlCtxtUseOptions": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_xmlDocGetRootElement": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_xmlEncodeSpecialChars": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlFreeDoc": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlFreeNode": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlFreeParserCtxt": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_xmlGetLastError": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_xmlGetNsList": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlGetProp": [
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlInitParser": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlNewParserCtxt": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlNodeDump": [
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlNodeDumpOutput": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlNodeListGetString": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_xmlOutputBufferClose": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlParseChunk": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_xmlParseMemory": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlReadDoc": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlReadFile": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_xmlReadMemory": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlSetStructuredErrorFunc": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlStopParser": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_xmlStrchr": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_xmlStringDecodeEntities": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices"
+        ],
+        "_xmlStrlen": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+        ],
+        "_xmlXPathEvalExpression": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlXPathFreeContext": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlXPathFreeObject": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlXPathIsInf": [
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlXPathIsNaN": [
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlXPathNewContext": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ],
+        "_xmlXPathRegisterNs": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/molc.framework/Versions/A/molc"
+        ]
+      },
+      "weak_symbols": {}
+    },
+    "/usr/lib/swift/libswiftCallKit.dylib": {
+      "in_startup": true,
+      "strong_referrers": [],
+      "weak_referrers": [
+        "Contents/MacOS/Microsoft Word",
+        "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+      ],
+      "strong_symbols": {},
+      "weak_symbols": {
+        "__swift_FORCE_LOAD_$_swiftCallKit": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      }
+    },
+    "/usr/lib/swift/libswiftCoreLocation.dylib": {
+      "in_startup": true,
+      "strong_referrers": [],
+      "weak_referrers": [
+        "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt",
+        "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+        "Contents/MacOS/Microsoft Word",
+        "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac",
+        "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+      ],
+      "strong_symbols": {},
+      "weak_symbols": {
+        "__swift_FORCE_LOAD_$_swiftCoreLocation": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt",
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      }
+    },
+    "/usr/lib/swift/libswiftIntents.dylib": {
+      "in_startup": true,
+      "strong_referrers": [],
+      "weak_referrers": [
+        "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+        "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+      ],
+      "strong_symbols": {},
+      "weak_symbols": {
+        "__swift_FORCE_LOAD_$_swiftIntents": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      }
+    },
+    "/usr/lib/swift/libswiftMapKit.dylib": {
+      "in_startup": true,
+      "strong_referrers": [],
+      "weak_referrers": [
+        "Contents/MacOS/Microsoft Word",
+        "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+      ],
+      "strong_symbols": {},
+      "weak_symbols": {
+        "__swift_FORCE_LOAD_$_swiftMapKit": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      }
+    },
+    "/usr/lib/swift/libswiftSpatial.dylib": {
+      "in_startup": true,
+      "strong_referrers": [],
+      "weak_referrers": [
+        "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI",
+        "Contents/Frameworks/FluentUI.framework/Versions/A/FluentUI",
+        "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt",
+        "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+        "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui",
+        "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+        "Contents/MacOS/Microsoft Word",
+        "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac",
+        "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+      ],
+      "strong_symbols": {},
+      "weak_symbols": {
+        "__swift_FORCE_LOAD_$_swiftSpatial": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI",
+          "Contents/Frameworks/FluentUI.framework/Versions/A/FluentUI",
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui",
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      }
+    }
+  },
+  "missing_strong_symbols_in_existing_libs": {
+    "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate": {
+      "_cblas_sgemm$NEWLAPACK$ILP64": {
+        "kind": "c_cpp",
+        "in_startup": false,
+        "referrers": [
+          "Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmgpu0.dylib",
+          "Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmgpu1.dylib",
+          "Contents/Frameworks/ai.framework/Versions/A/Libraries/liblmgpu2.dylib"
+        ]
+      },
+      "_vImageBoxConvolve_ARGB8888": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      },
+      "_vImageBuffer_InitWithCGImage": {
+        "kind": "c_cpp",
+        "in_startup": false,
+        "referrers": [
+          "Contents/Frameworks/msospectre.framework/Versions/A/msospectre"
+        ]
+      },
+      "_vImageDilate_ARGBFFFF": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      },
+      "_vImageHistogramCalculation_ARGB8888": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/Gfx.framework/Versions/A/Gfx"
+        ]
+      },
+      "_vImagePremultiplyData_RGBA8888": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/Oimg.framework/Versions/A/Oimg",
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      },
+      "_vImageScale_ARGB8888": {
+        "kind": "c_cpp",
+        "in_startup": false,
+        "referrers": [
+          "Contents/Frameworks/msospectre.framework/Versions/A/msospectre"
+        ]
+      },
+      "_vImageUnpremultiplyData_RGBA8888": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/Oimg.framework/Versions/A/Oimg",
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      },
+      "_vImageVerticalReflect_ARGB8888": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      },
+      "_vU128FullMultiply": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_vU256Add": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_vU256Divide": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility": {
+      "_$s10Foundation15AttributeScopesO13AccessibilityE0D10AttributesV012HeadingLevelB0O0fG0O2h1yA2JmFWC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO13AccessibilityE0D10AttributesV012HeadingLevelB0O0fG0O2h2yA2JmFWC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO13AccessibilityE0D10AttributesV012HeadingLevelB0O0fG0O2h3yA2JmFWC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO13AccessibilityE0D10AttributesV012HeadingLevelB0O0fG0OMa": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO13AccessibilityE0D10AttributesV012HeadingLevelB0O0fG0OMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO13AccessibilityE0D10AttributesV012HeadingLevelB0OAA19AttributedStringKeyADMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO13AccessibilityE0D10AttributesV012HeadingLevelB0ON": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s13Accessibility01_A13NotificationsPAAE4postyyF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s13Accessibility0A12NotificationO12AnnouncementVAA01_A13NotificationsAAWP": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word"
+        ]
+      },
+      "_$s13Accessibility0A12NotificationO12AnnouncementVMa": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word"
+        ]
+      },
+      "_$s13Accessibility0A12NotificationO12AnnouncementVyAESScfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word"
+        ]
+      },
+      "_$s13Accessibility0A12NotificationO13ScreenChangedVAA01_A13NotificationsAAWP": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s13Accessibility0A12NotificationO13ScreenChangedVMa": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s13Accessibility0A12NotificationO13ScreenChangedVyAEypSgcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents": {
+      "_$s10AppIntents15IntentParameterCA2A0A6Entity9ValueTypeRpzrlE5title11description7default07requestF6Dialog0k14DisambiguationL023inputConnectionBehaviorACyxG10Foundation23LocalizedStringResourceV_APSg09UnwrappedG0QzSgYtAA0cL0VSgAwA05InputoP0OYttcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit": {
+      "_$s10Foundation15AttributeScopesO6AppKitE03appE0AcDE0dE10AttributesVmvg": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV014ParagraphStyleB0OAA19AttributedStringKeyADMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV014ParagraphStyleB0OMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV014ParagraphStyleB0ON": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV014UnderlineColorB0OAA19AttributedStringKeyADMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV014UnderlineColorB0OMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV014UnderlineColorB0ON": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV014UnderlineStyleB0OAA19AttributedStringKeyADMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV014UnderlineStyleB0OMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV014UnderlineStyleB0ON": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV015ForegroundColorB0OAA19AttributedStringKeyADMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV015ForegroundColorB0OMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV015ForegroundColorB0ON": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV04FontB0OAA19AttributedStringKeyADMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV04FontB0OMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV04FontB0ON": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV06CursorB0OAA19AttributedStringKeyADMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV06CursorB0OMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV06CursorB0ON": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV14paragraphStyleAF09ParagraphhB0Ovg": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV14paragraphStyleAF09ParagraphhB0OvpMV": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV14underlineColorAF09UnderlinehB0Ovg": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV14underlineColorAF09UnderlinehB0OvpMV": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV14underlineStyleAF09UnderlinehB0Ovg": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV14underlineStyleAF09UnderlinehB0OvpMV": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV15foregroundColorAF010ForegroundhB0Ovg": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV15foregroundColorAF010ForegroundhB0OvpMV": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV4fontAF04FontB0Ovg": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV4fontAF04FontB0OvpMV": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV6cursorAF06CursorB0Ovg": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesV6cursorAF06CursorB0OvpMV": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesVAA0B5ScopeADMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesVMa": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation15AttributeScopesO6AppKitE0dE10AttributesVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_NSDrawNinePartImage": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI",
+          "Contents/Frameworks/MsgrLibClient.framework/Versions/A/MsgrLibClient"
+        ]
+      },
+      "_OBJC_CLASS_$_NSMediaLibraryBrowserController": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_OBJC_CLASS_$_NSScrubberFlowLayout": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_OBJC_CLASS_$_NSTextAttachmentViewProvider": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_OBJC_CLASS_$_NSTextLayoutFragment": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_OBJC_CLASS_$_NSTextLineFragment": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_OBJC_CLASS_$_NSTextParagraph": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_OBJC_METACLASS_$_NSTextAttachmentViewProvider": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_OBJC_METACLASS_$_NSTextLayoutFragment": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_OBJC_METACLASS_$_NSTextParagraph": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices": {
+      "_PMCopyPPDData": {
+        "kind": "c_cpp",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordPDE.plugin/Contents/MacOS/WordPDE"
+        ]
+      },
+      "_PMGetCollate": {
+        "kind": "c_cpp",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordPDE.plugin/Contents/MacOS/WordPDE"
+        ]
+      },
+      "_PMGetPageFormatExtendedData": {
+        "kind": "c_cpp",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordPDE.plugin/Contents/MacOS/WordPDE"
+        ]
+      },
+      "_PMPrinterCopyDescriptionURL": {
+        "kind": "c_cpp",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordPDE.plugin/Contents/MacOS/WordPDE"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork": {
+      "_CFReadStreamCreateForHTTPRequest": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mbukernel.framework/Versions/A/mbukernel"
+        ]
+      },
+      "_CFReadStreamCreateForStreamedHTTPRequest": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mbukernel.framework/Versions/A/mbukernel"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics": {
+      "_CGColorSpaceCreateIndexed": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/WLMGraphicsDevice.framework/Versions/A/WLMGraphicsDevice"
+        ]
+      },
+      "_CGDisplayGetDrawingContext": {
+        "kind": "c_cpp",
+        "in_startup": false,
+        "referrers": [
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_CGPathCreateCopyByDashingPath": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      },
+      "_CGPathCreateCopyByStrokingPath": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML": {
+      "_OBJC_CLASS_$_MLDictionaryFeatureProvider": {
+        "kind": "objc",
+        "in_startup": false,
+        "referrers": [
+          "Contents/Frameworks/ai.framework/Versions/A/ai"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices": {
+      "_LSOpenFSRef": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/MsgrLibClient.framework/Versions/A/MsgrLibClient"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation": {
+      "_$s10Foundation18PresentationIntentV11TableColumnV9AlignmentOSYAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation3URLV12bookmarkData7options30includingResourceValuesForKeys10relativeToAA0D0VSo28NSURLBookmarkCreationOptionsV_ShySo16NSURLResourceKeyaGSgACSgtKF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s10Foundation3URLV21resolvingBookmarkData7options10relativeTo08bookmarkE7IsStaleAcA0E0Vh_So30NSURLBookmarkResolutionOptionsVACSghSbztKcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$sSn10FoundationSS5IndexVRszrlE_2inSnyACGSgAA16AttributedStringV22MarkdownSourcePositionV_qd__tcSyRd__lufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO": {
+      "_CGImageSourceCreateIncremental": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/MetEx.framework/Versions/A/MetEx"
+        ]
+      },
+      "_CGImageSourceUpdateData": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/MetEx.framework/Versions/A/MetEx"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders": {
+      "_OBJC_CLASS_$_MPSImageAreaMax": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      },
+      "_OBJC_CLASS_$_MPSImageAreaMin": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      },
+      "_OBJC_CLASS_$_MPSImageBox": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      },
+      "_OBJC_CLASS_$_MPSImageConvolution": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL": {
+      "_glTextureRangeAPPLE": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/PDFKit.framework/Versions/A/PDFKit": {
+      "_OBJC_CLASS_$_PDFView": {
+        "kind": "objc",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordPDE.plugin/Contents/MacOS/WordPDE"
+        ]
+      },
+      "_OBJC_METACLASS_$_PDFView": {
+        "kind": "objc",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordPDE.plugin/Contents/MacOS/WordPDE"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/SecurityInterface.framework/Versions/A/SecurityInterface": {
+      "_OBJC_CLASS_$_SFCertificateTrustPanel": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/osf.framework/Versions/A/osf"
+        ]
+      },
+      "_OBJC_CLASS_$_SFChooseIdentityPanel": {
+        "kind": "objc",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/ADAL4.framework/Versions/A/ADAL4",
+          "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore",
+          "Contents/Frameworks/mso30.framework/Versions/A/mso30",
+          "Contents/Frameworks/osf.framework/Versions/A/osf"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/StoreKit.framework/Versions/A/StoreKit": {
+      "_$s8StoreKit11TransactionV9offerTypeAC05OfferE0VSgvg": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s8StoreKit7ProductV16SubscriptionInfoV07RenewalE0V9offerTypeAA11TransactionV05OfferH0VSgvg": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI": {
+      "_$s4Body7SwiftUI12WidgetBundlePTl": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s4Body7SwiftUI6WidgetPTl": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7Combine16ObservableObjectP7SwiftUIE16environmentStores15WritableKeyPathCyAD17EnvironmentValuesVxSgGvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI10AppStorageV12wrappedValue_5storeACyxGx_SSSo14NSUserDefaultsCSgtcSYRzSS03RawF0RtzlufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI10GridLayoutVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI11ToolbarItemVAAytRszrlE9placement7contentACyytq_GAA0cD9PlacementV_q_yXEtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI12MoveKeyframeVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI12MoveKeyframeVyACyxGxcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI12MoveKeyframeVyxGAA0D12TrackContentAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI12ProgressViewV13timerInterval10countsDown5label17currentValueLabelACyxq_GSNy10Foundation4DateVG_SbxyXEq_yXEtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI12SharePreviewVAAs5NeverORs_rlE_5imageACyxAEGqd___xtcSyRd__lufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI12SharePreviewVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI12WidgetBundleMp": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI12WidgetBundleP4BodyAC_AA0C0Tn": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI12WidgetBundleP4body4BodyQzvgTq": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI12WidgetBundlePxycfCTq": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI13CubicKeyframeVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI13CubicKeyframeV_8duration13startVelocity03endG0ACyxGx_SdxSgAHtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI13CubicKeyframeVyxGAA0D12TrackContentAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI13EquatableViewVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI13EquatableViewVyxGAA0D0AAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI13KeyEquivalentV7upArrowACvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI13KeyEquivalentV9downArrowACvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI13KeyframeTrackVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI13KeyframeTrackV_7contentACyxq_q0_Gs15WritableKeyPathCyxq_G_q0_yXEtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI13KeyframeTrackVyxq_q0_GAA9KeyframesAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI14LinearKeyframeVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI14LinearKeyframeV_8duration11timingCurveACyxGx_SdAA04UnitG0VtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI14LinearKeyframeVyxGAA0D12TrackContentAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI14NavigationLinkV11destination5labelACyxq_Gq__xyXEtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI14NavigationLinkVyxq_GAA4ViewAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI14NavigationViewV7contentACyxGxyXE_tcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI14NavigationViewVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI14NavigationViewVyxGAA0D0AAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI14OnMoveTraitKeyVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_$s7SwiftUI14SpringKeyframeVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI14SpringKeyframeV_8duration6spring13startVelocityACyxGx_SdSgAA0C0VxSgtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI14SpringKeyframeVyxGAA0D12TrackContentAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI15AngularGradientV8gradient6center10startAngle03endH0AcA0D0V_AA9UnitPointVAA0H0VAMtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI15AngularGradientV8gradient6center5angleAcA0D0V_AA9UnitPointVAA5AngleVtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI15AngularGradientVAA10ShapeStyleAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI15AngularGradientVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI15AngularGradientVN": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE19accessibilityAction5named_ACyxAEGAA4TextV_yyctF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE19accessibilityAction5named_ACyxAEGqd___yyctSyRd__lF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE25accessibilitySortPriorityyACyxAEGSdF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE38accessibilityRespondsToUserInteractionyACyxAEGSbF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI16KeyboardShortcutVSQAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_$s7SwiftUI16KeyframesBuilderV15buildExpressionyqd__qd__5ValueQyd__RszAA0C0Rd__lFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI16KeyframesBuilderV16buildFinalResultyqd__qd__5ValueQyd__RszAA0C0Rd__lFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI16KeyframesBuilderV17buildPartialBlock11accumulated4nextQrqd___qd_0_t5ValueQyd__RszAA0C0Rd__AaIRd_0_AGQyd_0_AHRSr0_lFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI16KeyframesBuilderV17buildPartialBlock11accumulated4nextQrqd___qd_0_t5ValueQyd__RszAA0C0Rd__AaIRd_0_AGQyd_0_AHRSr0_lFZQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI16KeyframesBuilderV17buildPartialBlock5firstqd__qd___t5ValueQyd__RszAA0C0Rd__lFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI16_TransformEffectVAA12ViewModifierAAWP": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI16_TransformEffectVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI17BorderedListStyleV24alternatesRowBackgroundsACSb_tcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI17EnvironmentObjectV5errors5NeverOyF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI17SwitchToggleStyleV4tintAcA5ColorV_tcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20"
+        ]
+      },
+      "_$s7SwiftUI17_SaturationEffectVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI19TupleToolbarContentVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI19TupleToolbarContentVyACyxGxcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI19TupleToolbarContentVyxGAA0dE0AAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI19WidgetBundleBuilderV10buildBlockyQrxAA0C0RzlFZ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19WidgetBundleBuilderV10buildBlockyQrxAA0C0RzlFZQOMQ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19WidgetConfigurationMp": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19_ConditionalContentVyxq_GAA07ToolbarD0A2aERzAaER_rlMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI20_TransactionModifierVAA04ViewD0AAWP": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI20_TransactionModifierVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI21DefaultShareLinkLabelVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI21ToolbarContentBuilderV10buildBlockyQrxAA0cD0RzlFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI21ToolbarContentBuilderV10buildBlockyQrxAA0cD0RzlFZQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI21ToolbarContentBuilderV11buildEither5firstAA012_ConditionalD0Vyxq_Gx_tAA0cD0RzAaIR_r0_lFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI21ToolbarContentBuilderV11buildEither6secondAA012_ConditionalD0Vyxq_Gq__tAA0cD0RzAaIR_r0_lFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI21ToolbarContentBuilderV7buildIfyxSgAeA0cD0RzlFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI23_GeometryActionModifierV5value6actionACyxGxAA0C5ProxyVc_yxctcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI27KeyframeTrackContentBuilderV10buildBlockQryFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI27KeyframeTrackContentBuilderV10buildBlockQryFZQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI27KeyframeTrackContentBuilderV11ConditionalVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI27KeyframeTrackContentBuilderV11ConditionalVyx_qd__qd_0_qd_1_GAA0cdE0AAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI27KeyframeTrackContentBuilderV11buildEither5firstAC11ConditionalVyx_xqd__qd_0_Gqd___t5ValueQyd__RszAA0cdE0Rd__AaKRd_0_AIQyd_0_AJRSr0_lFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI27KeyframeTrackContentBuilderV11buildEither6secondAC11ConditionalVyx_xqd__qd_0_Gqd_0__t5ValueQyd__RszAA0cdE0Rd__AaKRd_0_AIQyd_0_AJRSr0_lFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI27KeyframeTrackContentBuilderV15buildExpressionyqd__qd__5ValueQyd__RszAA0cdE0Rd__lFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI27KeyframeTrackContentBuilderV17buildPartialBlock11accumulated4nextQrqd___qd_0_t5ValueQyd__RszAA0cdE0Rd__AaIRd_0_AGQyd_0_AHRSr0_lFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI27KeyframeTrackContentBuilderV17buildPartialBlock11accumulated4nextQrqd___qd_0_t5ValueQyd__RszAA0cdE0Rd__AaIRd_0_AGQyd_0_AHRSr0_lFZQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI27KeyframeTrackContentBuilderV17buildPartialBlock5firstqd__qd___t5ValueQyd__RszAA0cdE0Rd__lFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI27ScrollDismissesKeyboardModeV11immediatelyACvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI27ScrollDismissesKeyboardModeV5neverACvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word"
+        ]
+      },
+      "_$s7SwiftUI28ContainerBackgroundPlacementVMa": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI4GridVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4GridVyxGAA4ViewAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4MenuV_7contentACyAA4TextVq_Gqd___q_yXEtcAFRszSyRd__lufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE10imageScaleyQrAA5ImageV0E0OF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE10onKeyPress4keys6phases6actionQrShyAA0E10EquivalentVG_AA0eF0V6PhasesVAL6ResultOALctF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE10onKeyPress4keys6phases6actionQrShyAA0E10EquivalentVG_AA0eF0V6PhasesVAL6ResultOALctFQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE10onKeyPress_6phases6actionQrAA0E10EquivalentV_AA0eF0V6PhasesVAJ6ResultOAJctF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE10onKeyPress_6phases6actionQrAA0E10EquivalentV_AA0eF0V6PhasesVAJ6ResultOAJctFQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE11contextMenu16forSelectionType4menu13primaryActionQrqd__m_qd_0_Shyqd__GcyAHcSgtSHRd__AaBRd_0_r0_lF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE11contextMenu16forSelectionType4menu13primaryActionQrqd__m_qd_0_Shyqd__GcyAHcSgtSHRd__AaBRd_0_r0_lFQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE11refreshable6actionQryyYaYbc_tF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE11refreshable6actionQryyYaYbc_tFQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE12fileImporter11isPresented19allowedContentTypes12onCompletionQrAA7BindingVySbG_Say22UniformTypeIdentifiers6UTTypeVGys6ResultOy10Foundation3URLVs5Error_pGctF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE12fileImporter11isPresented19allowedContentTypes12onCompletionQrAA7BindingVySbG_Say22UniformTypeIdentifiers6UTTypeVGys6ResultOy10Foundation3URLVs5Error_pGctFQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE12fileImporter11isPresented19allowedContentTypes23allowsMultipleSelection12onCompletionQrAA7BindingVySbG_Say22UniformTypeIdentifiers6UTTypeVGSbys6ResultOySay10Foundation3URLVGs5Error_pGctF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE12fileImporter11isPresented19allowedContentTypes23allowsMultipleSelection12onCompletionQrAA7BindingVySbG_Say22UniformTypeIdentifiers6UTTypeVGSbys6ResultOySay10Foundation3URLVGs5Error_pGctFQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE13colorMultiplyyQrAA5ColorVF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE16compositingGroupQryF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE16keyframeAnimator12initialValue7trigger7content9keyframesQrqd___qd_0_qd_1_AA018PlaceholderContentC0VyxG_qd__tYbcqd_2_qd__ct0G0Qyd_2_Rsd__SQRd_0_AaBRd_1_AA9KeyframesRd_2_r2_lF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE16keyframeAnimator12initialValue7trigger7content9keyframesQrqd___qd_0_qd_1_AA018PlaceholderContentC0VyxG_qd__tYbcqd_2_qd__ct0G0Qyd_2_Rsd__SQRd_0_AaBRd_1_AA9KeyframesRd_2_r2_lFQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE16privacySensitiveyQrSbF": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE16privacySensitiveyQrSbFQOMQ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE19accessibilityAction5named_AA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA4TextV_yyctF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE19containerBackground3for9alignment7contentQrAA09ContainerE9PlacementV_AA9AlignmentVqd__yXEtAaBRd__lF": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE19containerBackground3for9alignment7contentQrAA09ContainerE9PlacementV_AA9AlignmentVqd__yXEtAaBRd__lFQOMQ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE25accessibilitySortPriorityyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGSdF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE4task2id8priority_Qrqd___ScPyyYaYbctSQRd__lF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE4task8priority_QrScP_yyYaYbctF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI5ImageV16CoreTransferable0E0AAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt",
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI6SpringV8duration6bounceACSd_SdtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI6SpringVMa": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI6WidgetMp": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI6WidgetP4BodyAC_AA0C13ConfigurationTn": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI6WidgetP4body4BodyQzvgTq": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI6WidgetPxycfCTq": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI7GridRowVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI7GridRowVyxGAA4ViewAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI8GroupBoxVA2A9EmptyViewVRszrlE7contentACyAEq_Gq_yXE_tcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI8KeyPressV6PhasesV4downAEvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI8KeyPressV6PhasesV6repeatAEvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_$s7SwiftUI8KeyPressV6PhasesVMa": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI8KeyPressV6PhasesVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_$s7SwiftUI8KeyPressV6PhasesVs10SetAlgebraAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_$s7SwiftUI8KeyPressV9modifiersAA14EventModifiersVvg": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI9AnimationV19interpolatingSpring4mass9stiffness7damping15initialVelocityACSd_S3dtFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI9AnimationV6spring_13blendDurationAcA6SpringV_SdtFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI9ShareLinkV4item7subject7message7preview5labelACys15CollectionOfOneVyqd__Gq_q0_q1_Gqd___AA4TextVSgAoA0C7PreviewVyq_q0_Gq1_yXEtcAKRsz16CoreTransferable0P0Rd__lufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI9ShareLinkVA2A07DefaultcD5LabelVRs1_rlE4item7subject7message7previewACys15CollectionOfOneVyqd__Gq_q0_AEGqd___AA4TextVSgApA0C7PreviewVyq_q0_GtcALRsz16CoreTransferable0Q0Rd__lufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI9ShareLinkVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI9ShareLinkVyxq_q0_q1_GAA4ViewAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI9TextFieldVA2A0C0VRszrlE_4text16onEditingChanged0F6CommitACyAEGAA18LocalizedStringKeyV_AA7BindingVySSGySbcyyctcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI9TextFieldVA2A0C0VRszrlE_4text16onEditingChanged0F6CommitACyAEGqd___AA7BindingVySSGySbcyyctcSyRd__lufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI9TextFieldVA2A0C0VRszrlE_4text4axisACyAEGAA18LocalizedStringKeyV_AA7BindingVySSGAA4AxisOtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI9TextFieldVA2A0C0VRszrlE_4text6promptACyAEGAA18LocalizedStringKeyV_AA7BindingVySSGAESgtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI9TextFieldVA2A0C0VRszrlE_5value9formatter16onEditingChanged0G6CommitACyAEGAA18LocalizedStringKeyV_AA7BindingVyqd__GSo11NSFormatterCySbcyyctclufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20"
+        ]
+      },
+      "_$s7SwiftUI9UnitCurveV6linearACvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI9UnitCurveVMa": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$sSM7SwiftUIE4move11fromOffsets8toOffsety10Foundation8IndexSetV_SitF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt"
+        ]
+      },
+      "_$sxSg7SwiftUI14ToolbarContentA2bCRzlMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit": {
+      "_WebActionNavigationTypeKey": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_WebElementLinkURLKey": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/WidgetKit.framework/Versions/A/WidgetKit": {
+      "_$s5Entry9WidgetKit16TimelineProviderPTl": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI12WidgetBundleP0C3KitE4mainyyFZ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI17EnvironmentValuesV9WidgetKitE12widgetFamilyAD0eH0Ovg": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI17EnvironmentValuesV9WidgetKitE12widgetFamilyAD0eH0OvpMV": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI17EnvironmentValuesV9WidgetKitE19widgetRenderingModeAD0ehI0Vvg": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI17EnvironmentValuesV9WidgetKitE19widgetRenderingModeAD0ehI0VvpMV": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI17EnvironmentValuesV9WidgetKitE19widgetRenderingModeAD0ehI0Vvs": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19WidgetConfigurationP0C3KitE11descriptionyQrqd__SyRd__lF": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19WidgetConfigurationP0C3KitE11descriptionyQrqd__SyRd__lFQOMQ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19WidgetConfigurationP0C3KitE17supportedFamiliesyQrSayAD0C6FamilyOGF": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19WidgetConfigurationP0C3KitE17supportedFamiliesyQrSayAD0C6FamilyOGFQOMQ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19WidgetConfigurationP0C3KitE23_contentMarginsDisabledQryF": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19WidgetConfigurationP0C3KitE23_contentMarginsDisabledQryFQOMQ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19WidgetConfigurationP0C3KitE24configurationDisplayNameyQrqd__SyRd__lF": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19WidgetConfigurationP0C3KitE24configurationDisplayNameyQrqd__SyRd__lFQOMQ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19WidgetConfigurationP0C3KitE29_containerBackgroundRemovableyQrSbF": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI19WidgetConfigurationP0C3KitE29_containerBackgroundRemovableyQrSbFQOMQ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI28ContainerBackgroundPlacementV9WidgetKitE6widgetACvgZ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI4ViewP9WidgetKitE16widgetAccentableyQrSbF": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI4ViewP9WidgetKitE16widgetAccentableyQrSbFQOMQ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit0A13RenderingModeV2eeoiySbAC_ACtFZ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit0A13RenderingModeV7vibrantACvgZ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit0A13RenderingModeV8accentedACvgZ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit0A13RenderingModeVMa": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit0A13RenderingModeVMn": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit0A13RenderingModeVSQAAMc": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit13TimelineEntryMp": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit13TimelineEntryP4date10Foundation4DateVvgTq": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit13TimelineEntryP9relevanceAA0cD9RelevanceVSgvgTq": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit13TimelineEntryPAAE9relevanceAA0cD9RelevanceVSgvg": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit16TimelineProviderMp": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit16TimelineProviderP03getC02in10completionyAA0cD7ContextV_yAA0C0Vy5EntryQzGctFTq": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit16TimelineProviderP11getSnapshot2in10completionyAA0cD7ContextV_y5EntryQzctFTq": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit16TimelineProviderP11placeholder2in5EntryQzAA0cD7ContextV_tFTq": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit16TimelineProviderP5EntryAC_AA0cE0Tn": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit19StaticConfigurationV4kind8provider7contentACyxGSS_qd__x5EntryQyd__ctcAA16TimelineProviderRd__lufC": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit19StaticConfigurationVMn": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit19StaticConfigurationVyxG7SwiftUI0aD0AAMc": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit20TimelineReloadPolicyV5neverACvgZ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit20TimelineReloadPolicyVMa": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit23TimelineProviderContextV11displaySizeSo6CGSizeVvg": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit23TimelineProviderContextV9isPreviewSbvg": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit8TimelineV7entries6policyACyxGSayxG_AA0C12ReloadPolicyVtcfC": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit8TimelineVMn": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      }
+    },
+    "/usr/lib/libSystem.B.dylib": {
+      "__FE_DFL_ENV": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/Chart.framework/Versions/A/Chart",
+          "Contents/Frameworks/Visual Basic for Applications.framework/Versions/A/Visual Basic for Applications",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "__malloc_fork_parent": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/merp.framework/Versions/A/merp"
+        ]
+      },
+      "__malloc_fork_prepare": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/merp.framework/Versions/A/merp"
+        ]
+      },
+      "_backtrace_image_offsets": {
+        "kind": "c_cpp",
+        "in_startup": false,
+        "referrers": [
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_bsearch_b": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_fegetexceptflag": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI",
+          "Contents/Frameworks/OLEAutomation.framework/Versions/A/OLEAutomation",
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_fesetround": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/Chart.framework/Versions/A/Chart",
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_ftime": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/mbukernel.framework/Versions/A/mbukernel",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_iswascii": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/Hlink.framework/Versions/A/Hlink",
+          "Contents/Frameworks/WLMKernel.framework/Versions/A/WLMKernel"
+        ]
+      },
+      "_mach_msg_overwrite": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/rpcrt4.framework/Versions/A/rpcrt4"
+        ]
+      },
+      "_mach_vm_page_query": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/Visual Basic for Applications.framework/Versions/A/Visual Basic for Applications"
+        ]
+      },
+      "_preadv": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      },
+      "_pthread_yield_np": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/MicrosoftCloudServices.framework/Versions/A/MicrosoftCloudServices",
+          "Contents/Frameworks/mbukernel.framework/Versions/A/mbukernel",
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_pwritev": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      },
+      "_sys_icache_invalidate": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/Visual Basic for Applications.framework/Versions/A/Visual Basic for Applications"
+        ]
+      },
+      "_sys_nerr": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui"
+        ]
+      },
+      "_vm_page_mask": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/Visual Basic for Applications.framework/Versions/A/Visual Basic for Applications"
+        ]
+      },
+      "_vm_read": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mbuinstrument.framework/Versions/A/mbuinstrument",
+          "Contents/SharedSupport/Microsoft Error Reporting.app/Contents/MacOS/Microsoft Error Reporting"
+        ]
+      }
+    },
+    "/usr/lib/swift/libswiftCoreGraphics.dylib": {
+      "_$sSo10CGColorRefa12CoreGraphicsE5blackABvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/FluentUI.framework/Versions/A/FluentUI",
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$sSo10CGColorRefa12CoreGraphicsE5clearABvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$sSo10CGColorRefa12CoreGraphicsE5whiteABvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI",
+          "Contents/Frameworks/FluentUI.framework/Versions/A/FluentUI",
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$sSo12CGContextRefa12CoreGraphicsE11setLineDash5phase7lengthsyAC7CGFloatV_SayAHGtF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$sSo12CGContextRefa12CoreGraphicsE4move2toySo7CGPointV_tF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$sSo12CGContextRefa12CoreGraphicsE7addLine2toySo7CGPointV_tF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$sSo6CGRectVSQ12CoreGraphicsMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$sSo6CGSizeVSQ12CoreGraphicsMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      }
+    },
+    "/usr/lib/swift/libswiftQuartzCore.dylib": {
+      "_$sSo13CATransform3DV10QuartzCoreE19_bridgeToObjectiveCSo7NSValueCyF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      }
+    },
+    "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": {
+      "_$s22UniformTypeIdentifiers6UTTypeV4heifACvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      }
+    }
+  },
+  "missing_weak_symbols_in_existing_libs": {
+    "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit": {
+      "_NSAccessibilityHeadingRole": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/Metal.framework/Versions/A/Metal": {
+      "_OBJC_CLASS_$_MTLRenderPipelineReflection": {
+        "kind": "objc",
+        "in_startup": false,
+        "referrers": [
+          "Contents/Frameworks/msospectre.framework/Versions/A/msospectre"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI": {
+      "_$s7SwiftUI13NSHostingViewC5coder04rootD0ACyxGSgSo7NSCoderC_xtcfCTq": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_$s7SwiftUI14NavigationLinkVAAs5NeverORs_rlE5value5labelACyxAEGqd__Sg_xyXEtcSeRd__SERd__SHRd__lufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_$s7SwiftUI14NavigationLinkVyxq_GAA4ViewAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_$s7SwiftUI14ToolbarContentPAAE26sharedBackgroundVisibilityyQrAA0G0OF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI14ToolbarContentPAAE26sharedBackgroundVisibilityyQrAA0G0OFQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI18AnimatableModifierMp": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_$s7SwiftUI18AnimatableModifierPAA04ViewD0Tb": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_$s7SwiftUI18AnimatableModifierPAA0C0Tb": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_$s7SwiftUI18AnimatableModifierPAAE13_makeViewList8modifier6inputs4bodyAA01_fG7OutputsVAA11_GraphValueVyxG_AA01_fG6InputsVAiA01_L0V_ANtctFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_$s7SwiftUI18AnimatableModifierPAAE9_makeView8modifier6inputs4bodyAA01_F7OutputsVAA11_GraphValueVyxG_AA01_F6InputsVAiA01_K0V_ANtctFZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_$s7SwiftUI19NavigationSplitViewV7sidebar6detailACyxAA05EmptyE0Vq0_GxyXE_q0_yXEtcAGRs_rlufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_$s7SwiftUI19TabSearchActivationV06searchC9SelectionACvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI19TabSearchActivationVMa": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI19_ConditionalContentVA2A03TabD0RzAaDR_0E5ValueQy_AERtzrlE7storageACyxq_GAC7StorageOyxq__G_tcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI19_ConditionalContentVyxq_GAA03TabD0A2aERzAaER_0E5ValueQy_AFRtzrlMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI20GlassEffectContainerV7spacing7contentACyxG12CoreGraphics7CGFloatVSg_xyXEtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI20GlassEffectContainerVMa": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI20GlassEffectContainerVyxGAA4ViewAAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI23DefaultGlassEffectShapeVAA0F0AAMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI23DefaultGlassEffectShapeVACycfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI23DefaultGlassEffectShapeVMa": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI23DefaultGlassEffectShapeVMn": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI33LimitedAvailabilityToolbarContentV7erasingACx_tcAA0eF0RzlufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI33LimitedAvailabilityToolbarContentVAA0eF0AAWP": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI33LimitedAvailabilityToolbarContentVN": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE5value4role7contentACyxq_AA07DefaultC5LabelVGx_AA0C4RoleVSgq_yXEtcAIRs0_rlufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE5value7content5labelACyxq_q0_Gx_q_yXEq0_yXEtcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI3TabVyxq_q0_GAA0C7ContentAASHRzAA4ViewR_AaFR0_rlMc": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE03tabC16SearchActivationyQrAA03TabeF0VF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE03tabC16SearchActivationyQrAA03TabeF0VFQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE10searchable4text9placement6promptQrAA7BindingVySSG_AA20SearchFieldPlacementVAA4TextVSgtF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE10searchable4text9placement6promptQrAA7BindingVySSG_AA20SearchFieldPlacementVAA4TextVSgtFQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lFQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE24onScrollVisibilityChange9threshold_QrSd_ySbctF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI4ViewPAAE24onScrollVisibilityChange9threshold_QrSd_ySbctFQOMQ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI5GlassV11interactiveyACSbF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI5GlassV4tintyAcA5ColorVSgF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI5GlassV7regularACvgZ": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI5GlassVMa": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      },
+      "_$s7SwiftUI7ForEachVAA7Element_2IDQZRs_AA10TabContentR0_s12IdentifiableADRpzrlE_7contentACyxq_q0_Gx_q0_AIctc0G5ValueQy0_Rsd__lufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI7TabViewV9selection7contentACyxAA0C14ContentBuilderV0G0Vyx_qd__GGAA7BindingVyxG_qd__yXEtcAJRs_AA0cG0Rd__lufC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+        ]
+      },
+      "_$s7SwiftUI9TextFieldVA2A0C0VRszrlE_4text16onEditingChanged0F6CommitACyAEGAA18LocalizedStringKeyV_AA7BindingVySSGySbcyyctcfC": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      },
+      "_$sSM7SwiftUIE4move11fromOffsets8toOffsety10Foundation8IndexSetV_SitF": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI"
+        ]
+      }
+    },
+    "/System/Library/Frameworks/WidgetKit.framework/Versions/A/WidgetKit": {
+      "_$s7SwiftUI5ImageV9WidgetKitE27widgetAccentedRenderingModeyQrAD0dghI0VSgF": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s7SwiftUI5ImageV9WidgetKitE27widgetAccentedRenderingModeyQrAD0dghI0VSgFQOMQ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit0A21AccentedRenderingModeV11desaturatedACvgZ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit0A21AccentedRenderingModeV9fullColorACvgZ": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit0A21AccentedRenderingModeVMa": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit0A21AccentedRenderingModeVMn": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit0A6FamilyO20accessoryRectangularyA2CmFWC": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit16TimelineProviderP9relevanceAA0A9RelevanceVyytGyYaFTq": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit16TimelineProviderPAAE9relevanceAA0A9RelevanceVyytGyYaF": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      },
+      "_$s9WidgetKit16TimelineProviderPAAE9relevanceAA0A9RelevanceVyytGyYaFTu": {
+        "kind": "swift",
+        "in_startup": false,
+        "referrers": [
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac"
+        ]
+      }
+    },
+    "/usr/lib/swift/libswiftDarwin.dylib": {
+      "__swift_FORCE_LOAD_$_swift_Builtin_float": {
+        "kind": "swift",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/CocoaUI.framework/Versions/A/CocoaUI",
+          "Contents/Frameworks/FluentUI.framework/Versions/A/FluentUI",
+          "Contents/Frameworks/OfficeArt.framework/Versions/A/OfficeArt",
+          "Contents/Frameworks/mbuinstrument.framework/Versions/A/mbuinstrument",
+          "Contents/Frameworks/mbukernel.framework/Versions/A/mbukernel",
+          "Contents/Frameworks/mso20.framework/Versions/A/mso20",
+          "Contents/Frameworks/mso40ui.framework/Versions/A/mso40ui",
+          "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+          "Contents/MacOS/Microsoft Word",
+          "Contents/PlugIns/WordWidget_mac.appex/Contents/MacOS/WordWidget_mac",
+          "Contents/SharedSupport/Open XML for Excel.app/Contents/MacOS/Open XML for Excel"
+        ]
+      }
+    },
+    "@rpath/OLE.framework/Versions/A/OLE": {
+      "_CleanROTForApartment": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase"
+        ]
+      },
+      "_DragDropSetFDT": {
+        "kind": "c_cpp",
+        "in_startup": true,
+        "referrers": [
+          "Contents/Frameworks/COMBase.framework/Versions/A/COMBase"
+        ]
+      }
+    }
+  },
+  "runtime_framework_string_hints_not_in_sdk": {
+    "/System/Library/Frameworks/CoreTransferable.framework": [
+      "Contents/Frameworks/mso99.framework/Versions/A/mso99",
+      "Contents/MacOS/Microsoft Word"
+    ],
+    "/System/Library/Frameworks/Kerberos.framework": [
+      "Contents/Frameworks/OutlookCore.framework/Versions/A/OutlookCore"
+    ],
+    "/System/Library/Frameworks/PhotosUI.framework": [
+      "Contents/MacOS/Microsoft Word"
+    ],
+    "/System/Library/Frameworks/_StoreKit_SwiftUI.framework": [
+      "Contents/Frameworks/mso99.framework/Versions/A/mso99"
+    ]
+  }
+}

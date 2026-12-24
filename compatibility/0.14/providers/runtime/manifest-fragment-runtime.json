@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "file": "libOpenMacSharedCoreGraphics.dylib",
+      "target": "/usr/lib/libOpenMacSharedCoreGraphics.dylib",
+      "sha256": "2a3e2064194a1338465f6e1cc3f12dd97c7c78927c789655649a154c113ce95b"
+    },
+    {
+      "file": "libCoreGraphicsObjC.dylib",
+      "target": "/usr/lib/libCoreGraphicsObjC.dylib",
+      "sha256": "7a3bc5d97476f2ce97b9d19162b147274d298f8b33b53c4b2ecd8868d1b6d211",
+      "previous": "7e5eea7bc66786c0f09dee50faadfcabc4fdfe97001d3d22862d51d8b3d20f19"
+    },
+    {
+      "file": "libOpenMacSharedImageIO.dylib",
+      "target": "/usr/lib/libOpenMacSharedImageIO.dylib",
+      "sha256": "1d195c75f16d1a072eced4601c53d7930c9294da60603a25067665bfd715df31"
+    },
+    {
+      "file": "ImageIO",
+      "target": "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+      "sha256": "6129c048a696c1053dac3be88af88b8538f81141abdf8bcd2649cc9e2ef155ca",
+      "previous": "4835cda060441c39b70787f17993901961fd4ea07529fd52371702c6cda1692b"
+    },
+    {
+      "file": "libOpenMacSharedOpenGL.dylib",
+      "target": "/usr/lib/libOpenMacSharedOpenGL.dylib",
+      "sha256": "49eaef380f3b3cc2c9f62ae9b26d0dc44f844a73111c726ecf87b487072c38fd"
+    },
+    {
+      "file": "OpenGL",
+      "target": "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL",
+      "sha256": "cc6e4ad450cb9908fb8d4980c35d72a31df4efd5e006269bf4a15c2e7066c380",
+      "previous": "4f210e3ac65f02e0876e386223cba676a78c3e0e308e2eb8e076c0e35ab47f9f"
+    },
+    {
+      "file": "libOpenMacSharedAccelerate.dylib",
+      "target": "/usr/lib/libOpenMacSharedAccelerate.dylib",
+      "sha256": "1032cf21803d767b0bb1a31d712abc088b8d1754572479a6a5847d66cb662489"
+    },
+    {
+      "file": "Accelerate",
+      "target": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+      "sha256": "37e0782b8a3a0a20feec5c42f662e3563cb789fd3c5a45f98f10b8e1f0d31447",
+      "previous": "18842279d9a18495bb33f18dc4698b72899a602def248abccf2b651e499473ae"
+    },
+    {
+      "file": "libOpenMacSharedCFNetwork.dylib",
+      "target": "/usr/lib/libOpenMacSharedCFNetwork.dylib",
+      "sha256": "0de034ff9e8a511b7f2c706a2ce5da3be1e476bd36bf7735e0eb079919a5cb8c"
+    },
+    {
+      "file": "CFNetwork",
+      "target": "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork",
+      "sha256": "ae1319a732411331a9b89b76c510da4b9d10a9b079eb1e6ddd4c721efd5dece9",
+      "previous": "b3d3774ef23d25cbe9d9d657fd09ed391d022bbac7d0cab58985694e35344efd"
+    },
+    {
+      "file": "libOpenMacSharedCoreServices.dylib",
+      "target": "/usr/lib/libOpenMacSharedCoreServices.dylib",
+      "sha256": "8cc58c70b4a350c868e986a7c86753e36a108a3ef36d1f84e63f835778dc7b01"
+    },
+    {
+      "file": "CoreServices",
+      "target": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "sha256": "8daa288e414a4e3b6320a954355a3eed41dabab79046a0bee022623adcc689f7",
+      "previous": "e03c50dd336c74e7c6a84a0534f0efef064dd2a21be62f67b08841d8a6b19f4d"
+    },
+    {
+      "file": "libOpenMacSharedAppKit.dylib",
+      "target": "/usr/lib/libOpenMacSharedAppKit.dylib",
+      "sha256": "9ca28d9056caa667122c337863b95e4f6077301ca350951a324a32ce3f588112"
+    },
+    {
+      "file": "AppKit",
+      "target": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "sha256": "3b2aa44ea5654e932747701481e14b73c9d48e5eefca7cc20b6e3f8aa56381d2",
+      "previous": "785667c13cf0fbc1c0e73498e8ca0f89112c5fdc982caeaa7f4bfaa00ebff5a7"
+    },
+    {
+      "file": "libOpenMacSharedMPS.dylib",
+      "target": "/usr/lib/libOpenMacSharedMPS.dylib",
+      "sha256": "ceae87ac14940bf10cd9b1558ec8b3537dcd164b8b7f740e8d4487870843ed07"
+    },
+    {
+      "file": "MetalPerformanceShaders",
+      "target": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders",
+      "sha256": "71a61600d626bfaa44be810d56c48ff6b4d1d08d8d32f395c77a5b18d1849118",
+      "previous": "2f851ad16388aac6ec51199430457fabb09946fa5d5ae914e376f9e5c8df7080"
+    }
+  ]
+}

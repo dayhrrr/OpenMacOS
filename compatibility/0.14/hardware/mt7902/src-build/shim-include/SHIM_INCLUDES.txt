@@ -1,0 +1,29 @@
+# SHIM_INCLUDES.txt - headers the MT7902 kext build expects inside shim-include/.
+#
+# These headers belong to PureDarwin (IONetworkingFamily) and are NOT redistributed in
+# this repository. Each line is:  <path inside shim-include/> <- <path relative to the PureDarwin source root>
+#
+# Populate them from your own PureDarwin source checkout with:
+#   ./setup_shim_includes.sh /path/to/PureDarwin
+#
+# Lines starting with '#' and blank lines are ignored.
+IOKit/network/IOBasicOutputQueue.h <- src/Kernel/Extensions/IONetworkingFamily/IOBasicOutputQueue.h
+IOKit/network/IOEthernetController.h <- src/Kernel/Extensions/IONetworkingFamily/IOEthernetController.h
+IOKit/network/IOEthernetInterface.h <- src/Kernel/Extensions/IONetworkingFamily/IOEthernetInterface.h
+IOKit/network/IOEthernetStats.h <- src/Kernel/Extensions/IONetworkingFamily/IOEthernetStats.h
+IOKit/network/IOGatedOutputQueue.h <- src/Kernel/Extensions/IONetworkingFamily/IOGatedOutputQueue.h
+IOKit/network/IOKernelDebugger.h <- src/Kernel/Extensions/IONetworkingFamily/IOKernelDebugger.h
+IOKit/network/IOMbufMemoryCursor.h <- src/Kernel/Extensions/IONetworkingFamily/IOMbufMemoryCursor.h
+IOKit/network/IOMbufQueue.h <- src/Kernel/Extensions/IONetworkingFamily/IOMbufQueue.h
+IOKit/network/IONetworkController.h <- src/Kernel/Extensions/IONetworkingFamily/IONetworkController.h
+IOKit/network/IONetworkControllerPrivate.h <- src/Kernel/Extensions/IONetworkingFamily/IONetworkControllerPrivate.h
+IOKit/network/IONetworkData.h <- src/Kernel/Extensions/IONetworkingFamily/IONetworkData.h
+IOKit/network/IONetworkDebug.h <- src/Kernel/Extensions/IONetworkingFamily/IONetworkDebug.h
+IOKit/network/IONetworkInterface.h <- src/Kernel/Extensions/IONetworkingFamily/IONetworkInterface.h
+IOKit/network/IONetworkMedium.h <- src/Kernel/Extensions/IONetworkingFamily/IONetworkMedium.h
+IOKit/network/IONetworkStack.h <- src/Kernel/Extensions/IONetworkingFamily/IONetworkStack.h
+IOKit/network/IONetworkStats.h <- src/Kernel/Extensions/IONetworkingFamily/IONetworkStats.h
+IOKit/network/IONetworkTypesPrivate.h <- src/Kernel/Extensions/IONetworkingFamily/IONetworkTypesPrivate.h
+IOKit/network/IONetworkUserClient.h <- src/Kernel/Extensions/IONetworkingFamily/IONetworkUserClient.h
+IOKit/network/IOOutputQueue.h <- src/Kernel/Extensions/IONetworkingFamily/IOOutputQueue.h
+IOKit/network/IOPacketQueue.h <- src/Kernel/Extensions/IONetworkingFamily/IOPacketQueue.h

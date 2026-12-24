@@ -1,0 +1,312 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "file": "libsqlite3.dylib",
+      "target": "/usr/lib/libsqlite3.dylib",
+      "sha256": "c9b98ea9d30c704da8fe7012a30184293ac219a4e31b450a53058423e3613a9d"
+    },
+    {
+      "file": "libxml2.2.dylib",
+      "target": "/usr/lib/libxml2.2.dylib",
+      "sha256": "77f9173472b11c653bbe91efa8530b7d6480a1d197fed5d98a53918726b7d2cc"
+    },
+    {
+      "file": "MetricKit",
+      "target": "/System/Library/Frameworks/MetricKit.framework/Versions/A/MetricKit",
+      "sha256": "663f0183a0bd2dba9cb8cf62804672f321f61fe2b0df11043cc28d5acebd156b"
+    },
+    {
+      "file": "libcurl.4.dylib",
+      "target": "/usr/lib/libcurl.4.dylib",
+      "sha256": "1f7d88f009014386d956959a09a573a45928d0a25aa7fafe1ae1a4f1391b092f"
+    },
+    {
+      "file": "Kerberos",
+      "target": "/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos",
+      "sha256": "d4fe3fef9572841956dae5fae805f10b67cf532434592ac65d8d5805a4623feb"
+    },
+    {
+      "file": "NetFS",
+      "target": "/System/Library/Frameworks/NetFS.framework/Versions/A/NetFS",
+      "sha256": "ed88262e2856faa672e013b1f7dc9b4dab61d920798063532470ccc04b41a03d"
+    },
+    {
+      "file": "CoreTransferable",
+      "target": "/System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable",
+      "sha256": "02bde8a3a876511c8a6d9de1c68046d3ee29467c6d9fd8dbddae3f707d3fb321"
+    },
+    {
+      "file": "_StoreKit_SwiftUI",
+      "target": "/System/Library/Frameworks/_StoreKit_SwiftUI.framework/Versions/A/_StoreKit_SwiftUI",
+      "sha256": "5f80767828585aaa4ce6021d0dfc026b239fe25bcd20bbb68db3a8cc17f97314"
+    },
+    {
+      "file": "libswiftCallKit.dylib",
+      "target": "/usr/lib/swift/libswiftCallKit.dylib",
+      "sha256": "bd048377c7eaf6691fb4579e55622e954ec1c43d3d6118e4a48382a7cec72981"
+    },
+    {
+      "file": "libswiftCoreLocation.dylib",
+      "target": "/usr/lib/swift/libswiftCoreLocation.dylib",
+      "sha256": "2c89e327b65308b6d0d782dfed83ab7f6881aac704b47e23deee53efdb629468"
+    },
+    {
+      "file": "libswiftIntents.dylib",
+      "target": "/usr/lib/swift/libswiftIntents.dylib",
+      "sha256": "132128af473133f3d25ff382f183dfa4c977a47639c4d514fdc24403522c7909"
+    },
+    {
+      "file": "libswiftMapKit.dylib",
+      "target": "/usr/lib/swift/libswiftMapKit.dylib",
+      "sha256": "45ad52aceb76812799181b7dd9a02b27e517bebe7310ac6492c5ffd46efc16e5"
+    },
+    {
+      "file": "libswiftSpatial.dylib",
+      "target": "/usr/lib/swift/libswiftSpatial.dylib",
+      "sha256": "c5dfff6e4eb1c91ecb2208c596a984f670da00537df683397255f77c6be982d2"
+    },
+    {
+      "file": "libOMW_System.dylib",
+      "target": "/usr/lib/libOMW_System.dylib",
+      "sha256": "6e3715d2ca416bfa1d126570e896046724dca34bf45e17cc9a6065a384ecc606"
+    },
+    {
+      "file": "libSystem.B.dylib",
+      "target": "/usr/lib/libSystem.B.dylib",
+      "sha256": "b29091ecc21d3278690c581b60508ce001bfcb91a37488a5ff8ad9809ffa67eb",
+      "previous": "1a083b46cb0bf9863a37dbdb72bec96df3ff49ab8de151ebe214b40221fca1a3"
+    },
+    {
+      "file": "libOMW_Accelerate.dylib",
+      "target": "/usr/lib/libOMW_Accelerate.dylib",
+      "sha256": "ad46b68f7e51ae55face9773bdb2e5a6ef0dfccf2e299183c66eaba513e92851"
+    },
+    {
+      "file": "Accelerate",
+      "target": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+      "sha256": "7381fae5762d0a29a2859d78e72a6fc064a51063ec6e7cf9611450cef3100a98",
+      "previous": "18842279d9a18495bb33f18dc4698b72899a602def248abccf2b651e499473ae"
+    },
+    {
+      "file": "libOMW_AppKit.dylib",
+      "target": "/usr/lib/libOMW_AppKit.dylib",
+      "sha256": "c3701673b30ea2f9630ee79e382a96e54e8eecde95c84cf66468feb8f9c2151a"
+    },
+    {
+      "file": "AppKit",
+      "target": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "sha256": "e978601bc52442f3ac9fcee128d13eb97c7139783e331c7c376dd653817b9da4",
+      "previous": "785667c13cf0fbc1c0e73498e8ca0f89112c5fdc982caeaa7f4bfaa00ebff5a7"
+    },
+    {
+      "file": "libOMW_CoreGraphics.dylib",
+      "target": "/usr/lib/libOMW_CoreGraphics.dylib",
+      "sha256": "17476cce6c3d8716749f6035ba87007ac7ab66cdf46ad15a3a56865fa9f77118"
+    },
+    {
+      "file": "CoreGraphics",
+      "target": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "sha256": "72827eefbfcebc75dbad46d1d89ad3ac1184c965130bce9f4d28ca67932d2b5a",
+      "previous": "7e5eea7bc66786c0f09dee50faadfcabc4fdfe97001d3d22862d51d8b3d20f19"
+    },
+    {
+      "file": "libOMW_CFNetwork.dylib",
+      "target": "/usr/lib/libOMW_CFNetwork.dylib",
+      "sha256": "f51f8111e46bbec79e00bd0a6b6a42d4193f88485fcde1e958ae874638799081"
+    },
+    {
+      "file": "CFNetwork",
+      "target": "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork",
+      "sha256": "f4f580feab44f77618ae6aeb4d589fdda42f9a2d31171a91742b3b4ec72406ee",
+      "previous": "b3d3774ef23d25cbe9d9d657fd09ed391d022bbac7d0cab58985694e35344efd"
+    },
+    {
+      "file": "libOMW_ImageIO.dylib",
+      "target": "/usr/lib/libOMW_ImageIO.dylib",
+      "sha256": "226434432e0b9852d682d39b07f7384e8c53b7712854b425d8157704776bd1ce"
+    },
+    {
+      "file": "ImageIO",
+      "target": "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+      "sha256": "77e5619dafc4a455eb023300642083d4386615f3932f509c3df646616c2431b7",
+      "previous": "4835cda060441c39b70787f17993901961fd4ea07529fd52371702c6cda1692b"
+    },
+    {
+      "file": "libOMW_MPS.dylib",
+      "target": "/usr/lib/libOMW_MPS.dylib",
+      "sha256": "8b0a697d8c98c36629e70ca3d8fe567bf694e26a7329e72d6dfad129d50788d3"
+    },
+    {
+      "file": "MetalPerformanceShaders",
+      "target": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders",
+      "sha256": "d94d243ba7ddff6b893855d148425f47f0ca23939337c06a667fd45d5c4db66f",
+      "previous": "2f851ad16388aac6ec51199430457fabb09946fa5d5ae914e376f9e5c8df7080"
+    },
+    {
+      "file": "libOMW_WebKit.dylib",
+      "target": "/usr/lib/libOMW_WebKit.dylib",
+      "sha256": "588f9d3a5f4784e717d94e79a1d70b0ee3161e8ad5f1395ddd7a14b57197ee7d"
+    },
+    {
+      "file": "WebKit",
+      "target": "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit",
+      "sha256": "f97408159cec0bb01cd5e79338a72ea32b596076e78350c0353605f546f641d9",
+      "previous": "40159ff09598c65a78d940e412abeed4a5d870c1f6c4d1b47db467ae01980d48"
+    },
+    {
+      "file": "libOMW_CoreServices.dylib",
+      "target": "/usr/lib/libOMW_CoreServices.dylib",
+      "sha256": "45677d4eb7cc271890dafab93c8305b114b57f05a549d9dbd40036ae09194e3f"
+    },
+    {
+      "file": "CoreServices",
+      "target": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "sha256": "4e10c7de6d2f04f79e65eddbab4364aff367369f07a840249d6a428d9a10b83e",
+      "previous": "e03c50dd336c74e7c6a84a0534f0efef064dd2a21be62f67b08841d8a6b19f4d"
+    },
+    {
+      "file": "libOMW_OpenGL.dylib",
+      "target": "/usr/lib/libOMW_OpenGL.dylib",
+      "sha256": "70e4bd03317177ab39292357871815b4c8524d71dd5d1c80222e182f974d166d"
+    },
+    {
+      "file": "OpenGL",
+      "target": "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL",
+      "sha256": "22fb8e50b627b180f5de640594dc486693a463f4f1a60f3829ac930bde6fa482",
+      "previous": "4f210e3ac65f02e0876e386223cba676a78c3e0e308e2eb8e076c0e35ab47f9f"
+    },
+    {
+      "file": "libOMW_AppServices.dylib",
+      "target": "/usr/lib/libOMW_AppServices.dylib",
+      "sha256": "9ecd05069682b50db8ebf4769e7f73676c85778b9582e01bf6d2f2479086303b"
+    },
+    {
+      "file": "ApplicationServices",
+      "target": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "sha256": "f484cbc5a4b857cd11e7ff9be5a5f712f2c57a395e1ab8b019b81c5dc41af67f",
+      "previous": "73849226db53b8a2ed6b8a6cddb8e47f3f4f6508228156716ef06e311e668928"
+    },
+    {
+      "file": "libOMW_PDFKit.dylib",
+      "target": "/usr/lib/libOMW_PDFKit.dylib",
+      "sha256": "5f751fedf2570c717cb18945f0c436687bf3ee48d723c35c27a1f40ba83c95bf"
+    },
+    {
+      "file": "PDFKit",
+      "target": "/System/Library/Frameworks/PDFKit.framework/Versions/A/PDFKit",
+      "sha256": "a8a9d1daf8749992092087b84ec259aaaa1be6a60cc2778799cec42e7a7df7d8",
+      "previous": "96e51948e750a2a0a2ffd35b9349f98768a1d6080e1b6edc437e9089dcf1f0a9"
+    },
+    {
+      "file": "libOMW_CoreML.dylib",
+      "target": "/usr/lib/libOMW_CoreML.dylib",
+      "sha256": "5dacf34a30da9fe349bc8088e85c7b0e94dca33e2ffdbd2ce4bf5f8d3493566e"
+    },
+    {
+      "file": "CoreML",
+      "target": "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML",
+      "sha256": "8ebad9952176a4b49f0c46980a9f4da112e3988cee3bc8c74be507b6ea45bd40",
+      "previous": "06f56d073599999a52e07e6c46378c63ab346292e53c3ffd8a72a0ded461c309"
+    },
+    {
+      "file": "libOMW_A11y.dylib",
+      "target": "/usr/lib/libOMW_A11y.dylib",
+      "sha256": "edf5bdb80a31621a337867279d9a0a34dcb050641e85d28fc717a7a742252642"
+    },
+    {
+      "file": "Accessibility",
+      "target": "/System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility",
+      "sha256": "22c1f618c6fa54966d33cfdb18667d685767ae1db011edd8afe2ee7edcc20c57",
+      "previous": "49f5ed983c7500654bee8c08e5ba9f58d4656f6fcfeb5208495ba2acfe1c9323"
+    },
+    {
+      "file": "libOMW_Found.dylib",
+      "target": "/usr/lib/libOMW_Found.dylib",
+      "sha256": "0b5c660fd7cb0788350d44462c2b12edfc4b12318698734b057b1ad793624881"
+    },
+    {
+      "file": "Foundation",
+      "target": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "sha256": "0cc4b6aaaf360041206145292570e80cae2291d84c25e3d15c3f1bb7c9785623",
+      "previous": "622ea3a65c28aab2887a03c3c285f78a2c79d72bb9114f907ddeb45f6cd62863"
+    },
+    {
+      "file": "libOMW_StoreKit.dylib",
+      "target": "/usr/lib/libOMW_StoreKit.dylib",
+      "sha256": "bf345feaa7c1a6c702f35c715f0ecd89cadaa3d89f7a9eb2fc0dcb7394a26ef0"
+    },
+    {
+      "file": "StoreKit",
+      "target": "/System/Library/Frameworks/StoreKit.framework/Versions/A/StoreKit",
+      "sha256": "0988a28fa1ac81f51645d480c96a5bf4cb26b0653461a35aadb57f9ba5446a38",
+      "previous": "26549b12543b2bb3e26f0536bf62d67a57f5bbf2d1243132381e335b13055054"
+    },
+    {
+      "file": "libOMW_AppInt.dylib",
+      "target": "/usr/lib/libOMW_AppInt.dylib",
+      "sha256": "b765968e20a72f6f35d0456cede5c76b50d650d95a04710f50f3dbb5db7e13c3"
+    },
+    {
+      "file": "AppIntents",
+      "target": "/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents",
+      "sha256": "6296b1d89421eeb462ad540cffebc45eb617aa0003ca05458364587edfeb850d",
+      "previous": "1ab757498f1f290b11504e1f1bf40a4c76091478854b0b69e7f44e6633f3458b"
+    },
+    {
+      "file": "libOMW_SwiftCG.dylib",
+      "target": "/usr/lib/libOMW_SwiftCG.dylib",
+      "sha256": "2db30eea92700de8c6ed91982920f84485911ed1b881f80a2d5762cf8c575aff"
+    },
+    {
+      "file": "libswiftCoreGraphics.dylib",
+      "target": "/usr/lib/swift/libswiftCoreGraphics.dylib",
+      "sha256": "c4b21349f607b6a2933987478a3aeffccac03b108dd03acbc4991d5632743c51",
+      "previous": "ac52eff0bff99add7f6564ca10b5f1e40861b50a47960df5d415ae4e0e90d86e"
+    },
+    {
+      "file": "libOMW_SwiftQC.dylib",
+      "target": "/usr/lib/libOMW_SwiftQC.dylib",
+      "sha256": "fb71c885554c881d774407b155bf91c007f9282861fec7a520e0b4cb432e74cb"
+    },
+    {
+      "file": "libswiftQuartzCore.dylib",
+      "target": "/usr/lib/swift/libswiftQuartzCore.dylib",
+      "sha256": "23ce369cc308269c144366d16805b3097bdc0595a86f66e51a532bb4bc2925e3",
+      "previous": "791ab936c4ba18bc4024af10091b4da861efeae0113497ffbde6677303c0c25f"
+    },
+    {
+      "file": "libOMW_SwiftUT.dylib",
+      "target": "/usr/lib/libOMW_SwiftUT.dylib",
+      "sha256": "1c388416c0a8242e74dba1709911369d5fa178654c28292b05fedc6c4cdd0ff7"
+    },
+    {
+      "file": "libswiftUniformTypeIdentifiers.dylib",
+      "target": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+      "sha256": "febfd41d5fc8ce947cc962b088889ced87cac4c84000a19a76279d4ffdad4316",
+      "previous": "341a651ea3e0d0fb7d231ebfb05959c0ca3291f71fc3c4dad574b630399c95f6"
+    },
+    {
+      "file": "libOMW_SwiftUI.dylib",
+      "target": "/usr/lib/libOMW_SwiftUI.dylib",
+      "sha256": "c7c59ca6a163e8b7b7ec6c6ce023c4dcf87b6537cd6f1a28c703e96507d35953"
+    },
+    {
+      "file": "SwiftUI",
+      "target": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+      "sha256": "7e4a7aa95413fc506037615ffef5b42027f215c6255598791204f220af8b9722",
+      "previous": "e79bb198e8981923291165f5dbacee5657d436fa02aab29caa8e8bf9d452f046"
+    },
+    {
+      "file": "libOMW_WidgetKit.dylib",
+      "target": "/usr/lib/libOMW_WidgetKit.dylib",
+      "sha256": "c1d36de6a192049dc29b04cc6a1f7e6158f79eee5e3b2ce299af30001a47c46c"
+    },
+    {
+      "file": "WidgetKit",
+      "target": "/System/Library/Frameworks/WidgetKit.framework/Versions/A/WidgetKit",
+      "sha256": "326d930192edb2d3c6f4a744d78330f110946d6e30d1cb545432ed7896f8d70d",
+      "previous": "04ccbea020829def7122d8540282e84da91c591e9b2512a069dcd9cfeead007b"
+    }
+  ]
+}
