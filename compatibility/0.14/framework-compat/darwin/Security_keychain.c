@@ -36,6 +36,19 @@ int SecItemCopyMatching(CFDictionaryRef query, CFTypeRef *result) {
     return errSecSuccess;
 }
 
+int SecItemUpdate(CFDictionaryRef query, CFDictionaryRef attributes) {
+    if (!query || !attributes) return errSecParam;
+    CFStringRef svc = CFDictionaryGetValue(query, CFSTR("svce"));
+    CFStringRef acct = CFDictionaryGetValue(query, CFSTR("acct"));
+    CFDataRef data = CFDictionaryGetValue(attributes, CFSTR("v_Data"));
+    if (!svc || !acct || !data) return errSecParam;
+    char s[128], a[128];
+    CFStringGetCString(svc, s, sizeof(s), kCFStringEncodingUTF8);
+    CFStringGetCString(acct, a, sizeof(a), kCFStringEncodingUTF8);
+    return omw_keychain_update(s, a, CFDataGetBytePtr(data), (size_t)CFDataGetLength(data)) == 0
+        ? errSecSuccess : errSecItemNotFound;
+}
+
 int SecItemDelete(CFDictionaryRef query) {
     if (!query) return errSecParam;
     CFStringRef svc = CFDictionaryGetValue(query, CFSTR("svce"));

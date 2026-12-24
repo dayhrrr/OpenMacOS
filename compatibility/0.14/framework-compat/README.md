@@ -30,10 +30,20 @@ Portable C engines (`src/`) cover:
 - CoreVideo pixel buffers
 - Metal CPU buffers and blit copies
 - SceneKit node graphs
-- JavaScriptCore-lite arithmetic evaluation
+- JavaScriptCore arithmetic and string concatenation
+- CoreGraphics bitmap contexts and PDF page rendering
+- HTML parsing, NaturalLanguage, DataDetection, QuickLook thumbnails, ColorSync ICC
+- CoreMotion/CoreTelephony honest hardware status, notifications, GameplayKit RNG
+- ARM64 Mach-O loading, AArch64 interpretation, and x86_64 translation (`translate/`)
 
 Darwin Objective-C wrappers live in `darwin/` and compile to Mach-O dylibs against a
 PureDarwin sysroot.
+
+Run an ARM64 Darwin binary on this x86_64 host:
+
+```sh
+./build/host/omw-run path/to/arm64-macho
+```
 
 ## Status values
 

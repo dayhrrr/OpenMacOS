@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T06:56:12.179696+00:00",
+  "generated_at": "2026-12-24T07:01:24.808768+00:00",
   "status_legend": [
     "missing",
     "placeholder",
@@ -17,7 +17,7 @@
       "pd_exports": null,
       "notes": "Re-exports AVFoundation; 11 constants; AVAudioPlayer class not found in AVFAudio or AVFoundation exports.",
       "affected_apps": [],
-      "implementation_notes": "AVAudioPlayer parses PCM WAVE, reports duration, and tracks play/pause/stop time. No hardware output device."
+      "implementation_notes": "WAVE playback clock and PCM frame readback."
     },
     "AVFoundation": {
       "name": "AVFoundation",
@@ -178,7 +178,7 @@
     "BackgroundTasks": {
       "name": "BackgroundTasks",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -190,7 +190,8 @@
         "BGAppRefreshTaskRequest",
         "BGProcessingTaskRequest",
         "BGTask"
-      ]
+      ],
+      "implementation_notes": "Local task tokens."
     },
     "BusinessChat": {
       "name": "BusinessChat",
@@ -291,7 +292,8 @@
       "tier": 1,
       "pd_exports": null,
       "notes": "8 symbols (display UUID + profile keys); no profile matching engine verified.",
-      "affected_apps": []
+      "affected_apps": [],
+      "implementation_notes": "ICC header parsing."
     },
     "Combine": {
       "name": "Combine",
@@ -408,7 +410,7 @@
       "pd_exports": null,
       "notes": "",
       "affected_apps": [],
-      "implementation_notes": "Geometry, rect algebra, and affine transforms implemented in the portable engine."
+      "implementation_notes": "Geometry plus bitmap fill/stroke/text."
     },
     "CoreHaptics": {
       "name": "CoreHaptics",
@@ -477,7 +479,7 @@
     "CoreMotion": {
       "name": "CoreMotion",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -492,7 +494,8 @@
         "CMDeviceMotion",
         "CMAccelerometerData",
         "CMGyroData"
-      ]
+      ],
+      "implementation_notes": "Reports accelerometer unavailable."
     },
     "CoreServices": {
       "name": "CoreServices",
@@ -515,7 +518,7 @@
     "CoreTelephony": {
       "name": "CoreTelephony",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -525,7 +528,8 @@
         "CTTelephonyNetworkInfo",
         "CTCarrier",
         "CTCellularData"
-      ]
+      ],
+      "implementation_notes": "Reports no cellular radio."
     },
     "CoreText": {
       "name": "CoreText",
@@ -597,7 +601,7 @@
     "DataDetection": {
       "name": "DataDetection",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -609,7 +613,8 @@
         "DDMatchPhoneNumber",
         "DDMatchLink",
         "DDScannerResult"
-      ]
+      ],
+      "implementation_notes": "URL and email detection."
     },
     "DeveloperToolsSupport": {
       "name": "DeveloperToolsSupport",
@@ -834,7 +839,7 @@
     "GameplayKit": {
       "name": "GameplayKit",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -847,7 +852,8 @@
         "GKState",
         "GKRandomSource",
         "GKARC4RandomSource"
-      ]
+      ],
+      "implementation_notes": "Seeded RNG."
     },
     "HIServices": {
       "name": "HIServices",
@@ -1055,7 +1061,7 @@
       "pd_exports": null,
       "notes": "",
       "affected_apps": [],
-      "implementation_notes": "Arithmetic expression evaluator for smoke tests such as 6*7."
+      "implementation_notes": "Arithmetic and string concatenation."
     },
     "Kerberos": {
       "name": "Kerberos",
@@ -1078,7 +1084,7 @@
     "LinkPresentation": {
       "name": "LinkPresentation",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -1088,7 +1094,8 @@
         "LPLinkMetadata",
         "LPMetadataProvider",
         "LPLinkView"
-      ]
+      ],
+      "implementation_notes": "HTML title and description extraction."
     },
     "LocalAuthentication": {
       "name": "LocalAuthentication",
@@ -1324,7 +1331,7 @@
     "NaturalLanguage": {
       "name": "NaturalLanguage",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -1336,7 +1343,8 @@
         "NLTagger",
         "NLEmbedding",
         "NLModel"
-      ]
+      ],
+      "implementation_notes": "Language detection and tokenization."
     },
     "NearbyInteraction": {
       "name": "NearbyInteraction",
@@ -1516,7 +1524,7 @@
       "pd_exports": null,
       "notes": "Only PDFDocument class exported (2 symbols); PDFView supplied by overlay libOMW_PDFKit. No PDF rendering verified.",
       "affected_apps": [],
-      "implementation_notes": "PDFPage companion parses page boxes and extracts text, including FlateDecode. Native PDFDocument is preserved."
+      "implementation_notes": "Parser, text extraction, and bitmap page rendering."
     },
     "PHASE": {
       "name": "PHASE",
@@ -1637,13 +1645,14 @@
     "QuickLook": {
       "name": "QuickLook",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 1,
       "pd_exports": null,
       "notes": "",
       "affected_apps": [],
       "install_name": "/System/Library/Frameworks/QuickLook.framework/Versions/A/QuickLook",
-      "objc_classes": []
+      "objc_classes": [],
+      "implementation_notes": "Bitmap thumbnails for PDF/PNG/generic documents."
     },
     "QuickLookThumbnailing": {
       "name": "QuickLookThumbnailing",
@@ -2031,7 +2040,7 @@
     "UserNotificationsUI": {
       "name": "UserNotificationsUI",
       "audit_status": "missing",
-      "status": "placeholder",
+      "status": "partially implemented",
       "tier": 2,
       "pd_exports": null,
       "notes": "",
@@ -2040,7 +2049,8 @@
       "objc_classes": [
         "UNNotificationContentExtensionContext",
         "UNNotificationAttachment"
-      ]
+      ],
+      "implementation_notes": "Local notification store."
     },
     "VideoSubscriberAccount": {
       "name": "VideoSubscriberAccount",
@@ -2115,7 +2125,7 @@
       "pd_exports": null,
       "notes": "58 symbols / 16 classes; WKNavigationAction, WKScriptMessage, WKDownload, WKOpenPanelParameters not exported. Backed by WebKitGTK libs present in /usr/lib; behaviour not verified.",
       "affected_apps": [],
-      "implementation_notes": "Navigation history, back-forward items, WKNavigationAction/WKFrameInfo. No full web engine."
+      "implementation_notes": "History and HTML document parsing."
     },
     "WebKitLegacy": {
       "name": "WebKitLegacy",
@@ -46299,12 +46309,12 @@
     {
       "name": "host_unit_tests",
       "ok": true,
-      "output": "52 passed, 0 failed\nobjc foundation tests ok\nhost tests ok\n"
+      "output": "68 passed, 0 failed\nobjc foundation tests ok\nhello arm64\ntranslate tests ok\nfat=0 x86_64=0 arm64=1 entry=0x290\ntranslated mov x0,#42 -> 17 x86 bytes\nhello arm64\nexit=0 x0=0 stdout=hello arm64\n\nhost tests ok\n"
     },
     {
       "name": "darwin_macho_build",
       "ok": true,
-      "output": "JC_IVAR_$_AVAudioPlayer._pausedAt\n000000000000b5f0 S _OBJC_IVAR_$_AVAudioPlayer._playing\n000000000000b5f8 S _OBJC_IVAR_$_AVAudioPlayer._started\n000000000000b608 S _OBJC_IVAR_$_AVAudioPlayer._volume\n000000000000b170 S _OBJC_METACLASS_$_AVAudioPlayer\n== build/darwin/libOMW_FoundationGaps.dylib ==\n000000000000b4f8 S _OBJC_CLASS_$_NSExtensionContext\n000000000000b4a8 S _OBJC_CLASS_$_NSPersonNameComponentsFormatter\n000000000000b4d0 S _OBJC_METACLASS_$_NSExtensionContext\n000000000000b480 S _OBJC_METACLASS_$_NSPersonNameComponentsFormatter\n== build/darwin/libOMW_Keychain.dylib ==\n0000000000000790 T _SecItemAdd\n00000000000008b0 T _SecItemCopyMatching\n00000000000009d0 T _SecItemDelete\n== build/darwin/libOMW_PDFKitReal.dylib ==\n000000000000b148 S _OBJC_CLASS_$_PDFPage\n000000000000b380 S _OBJC_IVAR_$_PDFPage._data\n000000000000b388 S _OBJC_IVAR_$_PDFPage._doc\n000000000000b390 S _OBJC_IVAR_$_PDFPage._index\n000000000000b170 S _OBJC_METACLASS_$_PDFPage\n== build/darwin/libOMW_QuartzCoreReal.dylib ==\n000000000000b158 S _OBJC_CLASS_$_OMWCALayer\n000000000000b5c0 S _OBJC_IVAR_$_OMWCALayer._layer\n000000000000b5c8 S _OBJC_IVAR_$_OMWCALayer._subs\n000000000000b5d0 S _OBJC_IVAR_$_OMWCALayer._super\n000000000000b180 S _OBJC_METACLASS_$_OMWCALayer\n== build/darwin/libOMW_UTType.dylib ==\n000000000000b1a0 S _OBJC_CLASS_$_UTType\n000000000000b1c8 S _OBJC_METACLASS_$_UTType\n000000000000a030 S _UTTagClassFilenameExtension\n000000000000a038 S _UTTagClassMIMEType\n== build/darwin/libOMW_WebKitReal.dylib ==\n000000000000b1a8 S _OBJC_CLASS_$_WKBackForwardList\n000000000000b158 S _OBJC_CLASS_$_WKBackForwardListItem\n000000000000b248 S _OBJC_CLASS_$_WKFrameInfo\n000000000000b1f8 S _OBJC_CLASS_$_WKNavigationAction\n000000000000b950 S _OBJC_IVAR_$_WKBackForwardList._hist\n000000000000b958 S _OBJC_IVAR_$_WKBackForwardList._items\n000000000000b1d0 S _OBJC_METACLASS_$_WKBackForwardList\n000000000000b180 S _OBJC_METACLASS_$_WKBackForwardListItem\n000000000000b270 S _OBJC_METACLASS_$_WKFrameInfo\n000000000000b220 S _OBJC_METACLASS_$_WKNavigationAction\n== build/darwin/MapKit ==\n000000000000a040 S _MKErrorDomain\n0000000000000b10 T _MKMapPointsPerMeterAtLatitude\n000000000000a048 S _MKMapViewDefaultAnnotationViewReuseIdentifier\n000000000000a050 S _MKMapViewDefaultClusterAnnotationViewReuseIdentifier\n0000000000000b20 T _MKMetersPerMapPointAtLatitude\n000000000000bf58 S _OBJC_CLASS_$_MKLocalSearch\n000000000000bf08 S _OBJC_CLASS_$_MKLocalSearchRequest\n000000000000be18 S _OBJC_CLASS_$_MKMapItem\n000000000000be40 S _OBJC_CLASS_$_MKMapView\n000000000000bda0 S _OBJC_CLASS_$_MKPlacemark\n000000000000bd78 S _OBJC_CLASS_$_MKPointAnnotation\n000000000000be90 S _OBJC_CLASS_$_MKUserLocation\n000000000000bfb8 S _OBJC_IVAR_$_MKMapView._annotations\n000000000000bfc8 S _OBJC_IVAR_$_MKMapView._scrollEnabled\n000000000000bfc0 S _OBJC_IVAR_$_MKMapView._zoomEnabled\n000000000000bf30 S _OBJC_METACLASS_$_MKLocalSearch\n000000000000bee0 S _OBJC_METACLASS_$_MKLocalSearchRequest\n000000000000bdf0 S _OBJC_METACLASS_$_MKMapItem\n000000000000be68 S _OBJC_METACLASS_$_MKMapView\n000000000000bdc8 S _OBJC_METACLASS_$_MKPlacemark\n== build/darwin/SceneKit ==\n000000000000b2d8 S _OBJC_CLASS_$_SCNBox\n000000000000b3f0 S _OBJC_CLASS_$_SCNCamera\n000000000000b288 S _OBJC_CLASS_$_SCNGeometry\n000000000000b3c8 S _OBJC_CLASS_$_SCNLight\n000000000000b378 S _OBJC_CLASS_$_SCNMaterial\n000000000000b170 S _OBJC_CLASS_$_SCNNode\n000000000000b1c0 S _OBJC_CLASS_$_SCNScene\n000000000000b328 S _OBJC_CLASS_$_SCNSphere\n000000000000b238 S _OBJC_CLASS_$_SCNView\n000000000000c090 S _OBJC_IVAR_$_SCNNode._children\n000000000000c088 S _OBJC_IVAR_$_SCNNode._node\n000000000000b2b0 S _OBJC_METACLASS_$_SCNBox\n000000000000b418 S _OBJC_METACLASS_$_SCNCamera\n000000000000b260 S _OBJC_METACLASS_$_SCNGeometry\n000000000000b3a0 S _OBJC_METACLASS_$_SCNLight\n000000000000b350 S _OBJC_METACLASS_$_SCNMaterial\n000000000000b198 S _OBJC_METACLASS_$_SCNNode\n000000000000b1e8 S _OBJC_METACLASS_$_SCNScene\n000000000000b300 S _OBJC_METACLASS_$_SCNSphere\n000000000000b210 S _OBJC_METACLASS_$_SCNView\n"
+      "output": "00000dca0 S _OBJC_CLASS_$_QLThumbnailGenerator\n000000000000dcf0 S _OBJC_CLASS_$_UNMutableNotificationContent\n000000000000dd40 S _OBJC_CLASS_$_UNUserNotificationCenter\n000000000000dbd8 S _OBJC_METACLASS_$_CMMotionManager\n000000000000dc28 S _OBJC_METACLASS_$_CTTelephonyNetworkInfo\n000000000000dd90 S _OBJC_METACLASS_$_GKARC4RandomSource\n000000000000db88 S _OBJC_METACLASS_$_LPLinkMetadata\n000000000000dae8 S _OBJC_METACLASS_$_NLLanguageRecognizer\n000000000000db38 S _OBJC_METACLASS_$_NSDataDetector\n000000000000dc78 S _OBJC_METACLASS_$_QLThumbnailGenerator\n000000000000dcc8 S _OBJC_METACLASS_$_UNMutableNotificationContent\n000000000000dd18 S _OBJC_METACLASS_$_UNUserNotificationCenter\n== build/darwin/libOMW_PDFKitReal.dylib ==\n000000000000d158 S _OBJC_CLASS_$_PDFPage\n000000000000d390 S _OBJC_IVAR_$_PDFPage._data\n000000000000d398 S _OBJC_IVAR_$_PDFPage._doc\n000000000000d3a0 S _OBJC_IVAR_$_PDFPage._index\n000000000000d180 S _OBJC_METACLASS_$_PDFPage\n== build/darwin/libOMW_QuartzCoreReal.dylib ==\n000000000000d168 S _OBJC_CLASS_$_OMWCALayer\n000000000000d5d0 S _OBJC_IVAR_$_OMWCALayer._layer\n000000000000d5d8 S _OBJC_IVAR_$_OMWCALayer._subs\n000000000000d5e0 S _OBJC_IVAR_$_OMWCALayer._super\n000000000000d190 S _OBJC_METACLASS_$_OMWCALayer\n== build/darwin/libOMW_UTType.dylib ==\n000000000000d1b0 S _OBJC_CLASS_$_UTType\n000000000000d1d8 S _OBJC_METACLASS_$_UTType\n000000000000c030 S _UTTagClassFilenameExtension\n000000000000c038 S _UTTagClassMIMEType\n== build/darwin/libOMW_WebKitReal.dylib ==\n000000000000d1b8 S _OBJC_CLASS_$_WKBackForwardList\n000000000000d168 S _OBJC_CLASS_$_WKBackForwardListItem\n000000000000d258 S _OBJC_CLASS_$_WKFrameInfo\n000000000000d208 S _OBJC_CLASS_$_WKNavigationAction\n000000000000d960 S _OBJC_IVAR_$_WKBackForwardList._hist\n000000000000d968 S _OBJC_IVAR_$_WKBackForwardList._items\n000000000000d1e0 S _OBJC_METACLASS_$_WKBackForwardList\n000000000000d190 S _OBJC_METACLASS_$_WKBackForwardListItem\n000000000000d280 S _OBJC_METACLASS_$_WKFrameInfo\n000000000000d230 S _OBJC_METACLASS_$_WKNavigationAction\n== build/darwin/MapKit ==\n000000000000c040 S _MKErrorDomain\n0000000000000b10 T _MKMapPointsPerMeterAtLatitude\n000000000000c048 S _MKMapViewDefaultAnnotationViewReuseIdentifier\n000000000000c050 S _MKMapViewDefaultClusterAnnotationViewReuseIdentifier\n0000000000000b20 T _MKMetersPerMapPointAtLatitude\n000000000000df68 S _OBJC_CLASS_$_MKLocalSearch\n000000000000df18 S _OBJC_CLASS_$_MKLocalSearchRequest\n000000000000de28 S _OBJC_CLASS_$_MKMapItem\n000000000000de50 S _OBJC_CLASS_$_MKMapView\n000000000000ddb0 S _OBJC_CLASS_$_MKPlacemark\n000000000000dd88 S _OBJC_CLASS_$_MKPointAnnotation\n000000000000dea0 S _OBJC_CLASS_$_MKUserLocation\n000000000000dfc8 S _OBJC_IVAR_$_MKMapView._annotations\n000000000000dfd8 S _OBJC_IVAR_$_MKMapView._scrollEnabled\n000000000000dfd0 S _OBJC_IVAR_$_MKMapView._zoomEnabled\n000000000000df40 S _OBJC_METACLASS_$_MKLocalSearch\n000000000000def0 S _OBJC_METACLASS_$_MKLocalSearchRequest\n000000000000de00 S _OBJC_METACLASS_$_MKMapItem\n000000000000de78 S _OBJC_METACLASS_$_MKMapView\n000000000000ddd8 S _OBJC_METACLASS_$_MKPlacemark\n== build/darwin/SceneKit ==\n000000000000d2e8 S _OBJC_CLASS_$_SCNBox\n000000000000d400 S _OBJC_CLASS_$_SCNCamera\n000000000000d298 S _OBJC_CLASS_$_SCNGeometry\n000000000000d3d8 S _OBJC_CLASS_$_SCNLight\n000000000000d388 S _OBJC_CLASS_$_SCNMaterial\n000000000000d180 S _OBJC_CLASS_$_SCNNode\n000000000000d1d0 S _OBJC_CLASS_$_SCNScene\n000000000000d338 S _OBJC_CLASS_$_SCNSphere\n000000000000d248 S _OBJC_CLASS_$_SCNView\n000000000000e0a0 S _OBJC_IVAR_$_SCNNode._children\n000000000000e098 S _OBJC_IVAR_$_SCNNode._node\n000000000000d2c0 S _OBJC_METACLASS_$_SCNBox\n000000000000d428 S _OBJC_METACLASS_$_SCNCamera\n000000000000d270 S _OBJC_METACLASS_$_SCNGeometry\n000000000000d3b0 S _OBJC_METACLASS_$_SCNLight\n000000000000d360 S _OBJC_METACLASS_$_SCNMaterial\n000000000000d1a8 S _OBJC_METACLASS_$_SCNNode\n000000000000d1f8 S _OBJC_METACLASS_$_SCNScene\n000000000000d310 S _OBJC_METACLASS_$_SCNSphere\n000000000000d220 S _OBJC_METACLASS_$_SCNView\n"
     },
     {
       "name": "abi:EventKit",
@@ -46339,8 +46349,14 @@
     {
       "name": "abi:libOMW_Keychain.dylib",
       "ok": true,
-      "exports": 3,
+      "exports": 4,
       "install_name": "/usr/lib/libOMW_Keychain.dylib"
+    },
+    {
+      "name": "abi:libOMW_MoreFrameworks.dylib",
+      "ok": true,
+      "exports": 18,
+      "install_name": "/usr/lib/libOMW_MoreFrameworks.dylib"
     },
     {
       "name": "abi:libOMW_PDFKitReal.dylib",
@@ -46373,13 +46389,22 @@
     "objc_classes": 253,
     "swift_symbols": 1991,
     "apps": 2,
-    "tests": 12,
+    "tests": 13,
     "framework_status": {
       "missing": 3,
-      "placeholder": 74,
-      "partially implemented": 121,
+      "placeholder": 65,
+      "partially implemented": 130,
       "functionally implemented": 1,
       "runtime verified": 0
     }
+  },
+  "translator": {
+    "name": "omw-a64-x64",
+    "status": "partially implemented",
+    "notes": "Loads ARM64 Mach-O, interprets a working AArch64 subset, emulates Darwin write/exit, emits x86_64 for MOVZ/RET.",
+    "verified": [
+      "arm64 main returns 42",
+      "arm64 hello writes stdout via svc"
+    ]
   }
 }

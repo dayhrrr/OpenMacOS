@@ -305,6 +305,88 @@ const char *omw_scn_node_name(const omw_scn_node *node);
 
 /* ---------- JavaScriptCore-lite (arithmetic + string concat) ---------- */
 int omw_js_eval_number(const char *expr, double *out);
+int omw_js_eval_string(const char *expr, char *out, size_t cap);
+
+/* ---------- CoreGraphics bitmap context ---------- */
+typedef struct omw_cgctx omw_cgctx;
+omw_cgctx *omw_cg_bitmap_create(size_t width, size_t height);
+void omw_cg_bitmap_destroy(omw_cgctx *ctx);
+uint8_t *omw_cg_bitmap_pixels(omw_cgctx *ctx);
+size_t omw_cg_bitmap_width(const omw_cgctx *ctx);
+size_t omw_cg_bitmap_height(const omw_cgctx *ctx);
+void omw_cg_set_rgb(omw_cgctx *ctx, float r, float g, float b);
+void omw_cg_fill_rect(omw_cgctx *ctx, omw_rect r);
+void omw_cg_stroke_rect(omw_cgctx *ctx, omw_rect r);
+void omw_cg_draw_text(omw_cgctx *ctx, const char *text, omw_float x, omw_float y, omw_float size);
+
+/* ---------- PDF rendering ---------- */
+int omw_pdf_render_page(const omw_pdf *pdf, int page_index, omw_cgctx *ctx);
+
+/* ---------- AVFoundation PCM playback buffer ---------- */
+typedef struct omw_audio_player omw_audio_player;
+omw_audio_player *omw_audio_open_wav(const uint8_t *data, size_t len);
+void omw_audio_destroy(omw_audio_player *p);
+int omw_audio_play(omw_audio_player *p);
+void omw_audio_pause(omw_audio_player *p);
+void omw_audio_stop(omw_audio_player *p);
+int omw_audio_read_frames(omw_audio_player *p, int16_t *out, int frames);
+double omw_audio_duration(const omw_audio_player *p);
+double omw_audio_current_time(const omw_audio_player *p);
+
+/* ---------- HTML / WebKit document ---------- */
+typedef struct {
+    char title[128];
+    char *text; /* malloc'd visible text */
+} omw_html_doc;
+int omw_html_parse(const char *html, omw_html_doc *out);
+void omw_html_doc_free(omw_html_doc *doc);
+
+/* ---------- NaturalLanguage ---------- */
+int omw_nl_detect_language(const char *text, char *lang_out, size_t cap);
+int omw_nl_tokenize(const char *text, char *tokens_out, size_t cap);
+
+/* ---------- DataDetection ---------- */
+int omw_data_detect(const char *text, char *out, size_t cap);
+
+/* ---------- QuickLook thumbnail ---------- */
+int omw_ql_thumbnail_rgba(const char *path_or_uti, const uint8_t *data, size_t len,
+                          uint8_t *rgba, size_t width, size_t height);
+
+/* ---------- ColorSync ICC ---------- */
+typedef struct {
+    char magic[5];
+    char color_space[5];
+    uint32_t size;
+    uint32_t version;
+} omw_icc_info;
+int omw_icc_parse(const uint8_t *data, size_t len, omw_icc_info *out);
+
+/* ---------- CoreMotion / telephony honest hardware status ---------- */
+typedef struct {
+    bool available;
+    double x, y, z;
+} omw_accel;
+int omw_motion_accelerometer(omw_accel *out);
+int omw_telephony_available(void);
+
+/* ---------- LinkPresentation ---------- */
+int omw_link_metadata(const char *html, char *title, size_t tcap, char *desc, size_t dcap);
+
+/* ---------- GameplayKit RNG ---------- */
+typedef struct omw_gk_rng omw_gk_rng;
+omw_gk_rng *omw_gk_rng_create(uint64_t seed);
+void omw_gk_rng_destroy(omw_gk_rng *rng);
+uint64_t omw_gk_rng_next(omw_gk_rng *rng);
+int omw_gk_rng_int(omw_gk_rng *rng, int lo, int hi);
+
+/* ---------- Background task token ---------- */
+int omw_bgtask_begin(const char *name, uint64_t *token);
+int omw_bgtask_end(uint64_t token);
+
+/* ---------- User notifications local store ---------- */
+int omw_notify_post(const char *title, const char *body);
+int omw_notify_count(void);
+const char *omw_notify_title_at(int index);
 
 #ifdef __cplusplus
 }

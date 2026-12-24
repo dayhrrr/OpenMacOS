@@ -1,43 +1,55 @@
-# Framework compatibility status (Track: frameworks & symbols)
+# Framework compatibility status
 
 Baseline from the 0.14 audit (`2c163c4`): 179 standard frameworks, 72 missing, 74 compile-verified stubs, 1,979 SwiftUI imports across 249 Word/Chrome/Ghostty binaries.
 
-This wave upgrades high-impact APIs from default-return placeholders to real behaviour. Nothing here is marked `runtime verified` until it has been loaded in PureDarwin/QEMU.
+This tree implements real local behaviour for high-impact APIs and an ARM64 Mach-O runtime. Nothing is marked `runtime verified` until it has been loaded in PureDarwin/QEMU.
 
-## Upgraded from placeholder
+## Frameworks with real behaviour
 
-| Framework | New status | What is real now |
+| Framework | Status | What works now |
 |---|---|---|
-| EventKit | functionally implemented | Local calendar store: save, fetch by date, remove, change notifications |
-| MapKit | partially implemented | Map-point math, annotation lists, region containment |
-| SceneKit | partially implemented | Node tree, names, child lookup, geometry objects |
-| PDFKit | partially implemented | PDFPage parser: page boxes, text extraction, FlateDecode |
-| AVFAudio | partially implemented | AVAudioPlayer reads PCM WAVE, duration, play/pause clock |
-| WebKit | partially implemented | History, back/forward, navigation action/frame objects |
-| QuartzCore / CoreAnimation | partially implemented | Layer geometry, nested opacity, hit testing |
-| CoreGraphics | partially implemented | Rect algebra and affine transforms |
-| CoreText | partially implemented | Line wrapping and advance widths |
-| Foundation | partially implemented | Person-name formatter and NSExtensionContext |
-| Security | partially implemented | File-backed generic-password keychain |
+| EventKit | functionally implemented | Local calendar store: save, fetch, remove, notifications |
+| MapKit | partially implemented | Map-point math, annotations, regions |
+| SceneKit | partially implemented | Node tree, names, child lookup |
+| PDFKit | partially implemented | Parse, text extract, page render to bitmap |
+| AVFAudio | partially implemented | WAVE parse, play clock, PCM frame readback |
+| WebKit | partially implemented | History plus HTML title/text extraction |
+| QuartzCore / CoreAnimation | partially implemented | Layer geometry, opacity, hit testing |
+| CoreGraphics | partially implemented | Geometry, bitmap context, fill/stroke/text |
+| CoreText | partially implemented | Line wrap and a 5x7 bitmap text drawer |
+| Foundation | partially implemented | Name formatter, NSExtensionContext |
+| Security | partially implemented | File-backed keychain add/find/update/delete |
 | UniformTypeIdentifiers | partially implemented | UTType lookup and conformance |
-| Combine / Observation | partially implemented | Publisher/sink runtime and key-value observation |
-| SwiftUI | partially implemented | Stack/padding/frame layout engine; Swift ABI still incomplete |
-| CoreImage / CoreVideo / Metal | partially implemented | CPU filters, pixel buffers, CPU Metal buffers/blits |
-| JavaScriptCore | partially implemented | Arithmetic evaluator (`6*7` → 42) |
-| Accessibility / Network | partially implemented | AX tree hit testing; interface path snapshot |
+| Combine / Observation / SwiftUI | partially implemented | Publishers, observation, stack layout |
+| CoreImage / CoreVideo / Metal | partially implemented | CPU filters, pixel buffers, blit |
+| JavaScriptCore | partially implemented | Arithmetic and string concatenation |
+| NaturalLanguage | partially implemented | Language guess and tokenization |
+| DataDetection / LinkPresentation | partially implemented | URL/email detect, HTML title/description |
+| QuickLook | partially implemented | Bitmap thumbnails for PDF/PNG/generic docs |
+| ColorSync | partially implemented | ICC header parse (`acsp`) |
+| CoreMotion / CoreTelephony | partially implemented | Honest unavailable hardware status |
+| UserNotifications / BackgroundTasks | partially implemented | Local notification store and task tokens |
+| GameplayKit | partially implemented | Seeded RNG |
+| Accessibility / Network | partially implemented | AX hit testing; interface path snapshot |
 
-Default-return stubs for the remaining missing frameworks stay `placeholder`.
+## ARM64 to x86_64
+
+`translate/` loads ARM64 and fat Mach-O files, interprets a working AArch64 subset (moves, arithmetic, loads/stores, branches, SVC), emulates Darwin `write`/`exit`, and emits x86_64 bytes for MOVZ/RET.
+
+Verified on this host:
+- ARM64 `main` returning 42 runs and exits 42
+- ARM64 `hello` writes `hello arm64` through Darwin `svc #0x80`
+
+This is a translator/runtime for ARM64 Darwin binaries. Full Apple Silicon apps still need a larger instruction set, dyld binding, and the x86_64 framework stack.
 
 ## Verification
 
-- Host unit tests: 52 C checks + GNUstep Foundation smoke tests
-- Darwin Mach-O: EventKit, MapKit, SceneKit, and companions compile as x86_64 dylibs against the PureDarwin 2026.12 SDK
-- Updated MapKit stub exports real `MKMapPointsPerMeterAtLatitude` / `MKMetersPerMapPointAtLatitude`
+- Host unit tests: 68 C checks + GNUstep smoke tests + ARM64 translator tests
+- Darwin Mach-O: EventKit, MapKit, SceneKit, and companions including `libOMW_MoreFrameworks.dylib`
+- Regression: host + Darwin ABI checks
 
-## Next priorities
+## Limits
 
-1. Swift-built SwiftUI/SwiftUICore/Combine modules for the 1,979 imported Swift symbols
-2. Load the new EventKit/MapKit/PDFKit/AVAudioPlayer dylibs in QEMU
-3. Chain companions onto native frameworks without shadowing PureDarwin binaries
-4. PDF rendering and compressed audio codecs
-5. Web content engine behind WKWebView
+- SwiftUI/SwiftUICore still need Swift-built ABI modules for the 1,979 imported Swift symbols
+- CloudKit, Apple Maps search, APNs, and other Apple online services stay unavailable
+- The AArch64 runtime does not yet implement every instruction or dyld/libSystem

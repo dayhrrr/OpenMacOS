@@ -1,5 +1,6 @@
 #include "omw_compat.h"
 #include <ctype.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -75,4 +76,32 @@ int omw_js_eval_number(const char *expr, double *out) {
     if (parse_expr(&p, out) != 0) return -1;
     skip(&p);
     return p.s[p.i] == 0 ? 0 : -1;
+}
+
+int omw_js_eval_string(const char *expr, char *out, size_t cap) {
+    if (!expr || !out || cap == 0) return -1;
+    /* "a"+"b" concatenation, otherwise stringify a numeric expression. */
+    if (expr[0] == '"') {
+        size_t n = 0;
+        const char *p = expr;
+        while (*p) {
+            if (*p == '"') {
+                p++;
+                while (*p && *p != '"') {
+                    if (n + 1 >= cap) return -1;
+                    out[n++] = *p++;
+                }
+                if (*p == '"') p++;
+            } else if (*p == '+' || isspace((unsigned char)*p)) {
+                p++;
+            } else {
+                break;
+            }
+        }
+        if (*p == 0) { out[n] = 0; return 0; }
+    }
+    double v;
+    if (omw_js_eval_number(expr, &v) != 0) return -1;
+    snprintf(out, cap, "%g", v);
+    return 0;
 }

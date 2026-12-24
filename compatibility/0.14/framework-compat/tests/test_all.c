@@ -231,6 +231,60 @@ int main(void) {
     double js = 0;
     CHECK(omw_js_eval_number("6*7", &js) == 0 && js == 42, "js 6*7");
     CHECK(omw_js_eval_number("(1+2)*3", &js) == 0 && js == 9, "js parens");
+    char jsstr[32];
+    CHECK(omw_js_eval_string("\"ab\"+\"cd\"", jsstr, sizeof(jsstr)) == 0 && strcmp(jsstr, "abcd") == 0, "js concat");
+
+    /* CoreGraphics bitmap + PDF render */
+    omw_cgctx *ctx = omw_cg_bitmap_create(64, 32);
+    CHECK(ctx != NULL, "cg bitmap");
+    omw_cg_set_rgb(ctx, 1, 0, 0);
+    omw_cg_fill_rect(ctx, omw_rect_make(0, 0, 8, 8));
+    CHECK(omw_cg_bitmap_pixels(ctx)[0] == 255, "cg fill");
+    uint8_t *pdf2 = NULL; size_t pdf2n = 0;
+    omw_pdf_build_minimal("Hi", &pdf2, &pdf2n);
+    omw_pdf *pdfdoc = omw_pdf_open_mem(pdf2, pdf2n);
+    CHECK(omw_pdf_render_page(pdfdoc, 0, ctx) == 0, "pdf render");
+    omw_pdf_close(pdfdoc);
+    free(pdf2);
+    omw_cg_bitmap_destroy(ctx);
+
+    /* Audio readback */
+    uint8_t *wav2 = NULL; size_t wav2n = 0;
+    omw_wav_build_silence(1, 8000, 16, 0.1, &wav2, &wav2n);
+    omw_audio_player *ap = omw_audio_open_wav(wav2, wav2n);
+    CHECK(ap && omw_audio_play(ap) == 0, "audio play");
+    int16_t frames[16];
+    CHECK(omw_audio_read_frames(ap, frames, 16) == 16, "audio frames");
+    omw_audio_destroy(ap);
+    free(wav2);
+
+    /* HTML / NL / detect / QL / ICC / motion */
+    omw_html_doc hd;
+    CHECK(omw_html_parse("<html><title>T</title><body>Hello <b>web</b></body></html>", &hd) == 0 &&
+          strcmp(hd.title, "T") == 0 && strstr(hd.text, "Hello web"), "html parse");
+    omw_html_doc_free(&hd);
+    char lang[8];
+    CHECK(omw_nl_detect_language("The quick brown fox", lang, sizeof(lang)) == 0 && strcmp(lang, "en") == 0, "nl lang");
+    char det[128];
+    CHECK(omw_data_detect("see https://example.com now", det, sizeof(det)) == 0 && strstr(det, "url:"), "data detect");
+    uint8_t thumb[16 * 16 * 4];
+    CHECK(omw_ql_thumbnail_rgba("public.png", (const uint8_t *)"\x89PNG....", 8, thumb, 16, 16) == 0, "ql thumb");
+    uint8_t icc[128];
+    memset(icc, 0, sizeof(icc));
+    icc[3] = 128;
+    memcpy(icc + 36, "acsp", 4);
+    memcpy(icc + 16, "RGB ", 4);
+    omw_icc_info ii;
+    CHECK(omw_icc_parse(icc, 128, &ii) == 0, "icc parse");
+    omw_accel acc;
+    CHECK(omw_motion_accelerometer(&acc) == 0 && acc.available == false, "motion unavailable");
+    CHECK(omw_telephony_available() == 0, "telephony unavailable");
+    omw_gk_rng *rng = omw_gk_rng_create(42);
+    CHECK(omw_gk_rng_int(rng, 1, 6) >= 1, "gk rng");
+    omw_gk_rng_destroy(rng);
+    uint64_t tok = 0;
+    CHECK(omw_bgtask_begin("refresh", &tok) == 0 && omw_bgtask_end(tok) == 0, "bgtask");
+    CHECK(omw_notify_post("Hi", "Body") == 0 && omw_notify_count() >= 1, "notify");
 
     printf("%d passed, %d failed\n", g_pass, g_fail);
     return g_fail ? 1 : 0;

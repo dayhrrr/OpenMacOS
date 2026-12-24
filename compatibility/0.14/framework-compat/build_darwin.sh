@@ -98,6 +98,11 @@ clang-19 -target x86_64-apple-macos26.5 -O2 -fPIC -isysroot "$SDK" -Iinclude -D_
 link_dylib "$OUT/libOMW_Keychain.dylib" /usr/lib/libOMW_Keychain.dylib \
   "$OBJ/Security_keychain.o" "${ENGINE_OBJS[@]}" "$SDK/usr/lib/libCoreFoundation.dylib"
 
+# Additional frameworks companion
+compile_objc darwin/MoreFrameworks.m "$OBJ/MoreFrameworks.o"
+link_dylib "$OUT/libOMW_MoreFrameworks.dylib" /usr/lib/libOMW_MoreFrameworks.dylib \
+  "$OBJ/MoreFrameworks.o" "${ENGINE_OBJS[@]}" "$SDK/usr/lib/libobjc.A.dylib" "$SDK/usr/lib/libFoundation.dylib"
+
 echo "darwin builds:"
 ls -l "$OUT"
 for b in "$OUT"/*; do
