@@ -44,6 +44,8 @@ bool PDMT7902Controller::init(OSDictionary *properties) {
     fRxMcuMem = nullptr;
     fRxDataMem = nullptr;
     fFwdlScratchMem = nullptr;
+    fMcuTxMem = nullptr;
+    fMcuRxMem = nullptr;
     fAttached = false;
     memset(&fHw, 0, sizeof(fHw));
     return true;
@@ -98,11 +100,29 @@ bool PDMT7902Controller::allocateRings() {
         256 * 1024,
         0x00000000fffff000ULL);
 
+    fMcuTxMem = IOBufferMemoryDescriptor::inTaskWithPhysicalMask(
+        kernel_task, kIODirectionOut | kIOMemoryPhysicallyContiguous,
+        8192, 0x00000000fffff000ULL);
+    fMcuRxMem = IOBufferMemoryDescriptor::inTaskWithPhysicalMask(
+        kernel_task, kIODirectionIn | kIOMemoryPhysicallyContiguous,
+        2048, 0x00000000fffff000ULL);
+
     if (!fTxBand0Mem || !fTxMcuWmMem || !fTxFwdlMem ||
-        !fRxMcuMem || !fRxDataMem || !fFwdlScratchMem) {
+        !fRxMcuMem || !fRxDataMem || !fFwdlScratchMem ||
+        !fMcuTxMem || !fMcuRxMem) {
         releaseRings();
         return false;
     }
+
+    fMcuTxMem->prepare();
+    fMcuRxMem->prepare();
+    mt7902_attach_mcu_bufs(&fHw,
+                           static_cast<uint8_t *>(fMcuTxMem->getBytesNoCopy()),
+                           (uint32_t)fMcuTxMem->getPhysicalAddress(),
+                           8192,
+                           static_cast<uint8_t *>(fMcuRxMem->getBytesNoCopy()),
+                           (uint32_t)fMcuRxMem->getPhysicalAddress(),
+                           2048);
 
     mt7902_get_dma_layout(MT_CHIP_ID_MT7902, &fHw.layout);
 
@@ -135,6 +155,8 @@ void PDMT7902Controller::releaseRings() {
     rel(fRxMcuMem);
     rel(fRxDataMem);
     rel(fFwdlScratchMem);
+    rel(fMcuTxMem);
+    rel(fMcuRxMem);
 }
 
 void PDMT7902Controller::interruptTrampoline(OSObject *owner, IOInterruptEventSource *src, int count) {
@@ -157,6 +179,10 @@ void PDMT7902Controller::handleInterrupt(IOInterruptEventSource *src, int count)
         (void)mt7902_ring_reap(&fHw.tx_fwdl, 32U);
     if (sta & MT_INT_TX_DONE_BAND0)
         (void)mt7902_ring_reap(&fHw.tx_band0, 64U);
+    if (sta & MT_INT_RX_DONE_WM)
+        (void)mt7902_ring_reap(&fHw.rx_mcu, 32U);
+    if (sta & MT_INT_RX_DONE_DATA)
+        (void)mt7902_ring_reap(&fHw.rx_data, 64U);
 }
 
 bool PDMT7902Controller::setupInterrupts() {
@@ -215,6 +241,7 @@ bool PDMT7902Controller::start(IOService *provider) {
     fHw.bus.rr = &PDMT7902Controller::busRead32;
     fHw.bus.wr = &PDMT7902Controller::busWrite32;
     fHw.bus.udelay = &PDMT7902Controller::busUdelay;
+    fHw.bus.dma_ptr = nullptr;
     fHw.bus_ctx = this;
 
     if (!allocateRings() || !setupInterrupts()) {
@@ -222,13 +249,22 @@ bool PDMT7902Controller::start(IOService *provider) {
         return false;
     }
 
+    mt7902_status_t probe = mt7902_hw_probe(&fHw);
+    if (probe != MT7902_OK) {
+        IOLog("PDMT7902: hardware probe failed (%d)\n", (int)probe);
+        stop(provider);
+        return false;
+    }
+
     /*
-     * Firmware blobs (/Library/Firmware/mediatek/WIFI_MT7902_patch_mcu_1_1_hdr.bin
-     * and WIFI_RAM_CODE_MT7902_1.bin) must be loaded via PureDarwin's firmware helper
-     * or userland loader before calling mt7902_hw_init() with non-null buffers.
+     * Firmware blobs live in /Library/Firmware/mediatek and are not bundled.
+     * Full MCU download runs from mt7902_hw_init() once a kernel firmware
+     * helper supplies the patch + WM images. Probe-only success still publishes
+     * chip ID so pd-radio-check / ioreg can see the matched device.
      */
-    IOLog("PDMT7902: BAR0 mapped (%llu bytes), WFDMA0 rings allocated (TXQ_MCU_WM=%u, RX_MCU=%u)\n",
-          (unsigned long long)fMmioLength, fHw.layout.mcu_wm_txq, fHw.layout.mcu_rx_ring_size);
+    IOLog("PDMT7902: BAR0 mapped (%llu bytes), chip=0x%04x rev=0x%08x TXQ_MCU_WM=%u RX_MCU=%u\n",
+          (unsigned long long)fMmioLength, fHw.chip_id, fHw.hw_rev,
+          fHw.layout.mcu_wm_txq, fHw.layout.mcu_rx_ring_size);
 
     if (!attachInterface(reinterpret_cast<IONetworkInterface **>(&fNetIf), true)) {
         stop(provider);

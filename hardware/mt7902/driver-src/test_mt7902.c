@@ -6,6 +6,7 @@
  * MCU TXD + FWDL scatter framing, and end-to-end mt7902_hw_init() / deinit().
  */
 
+#define _DEFAULT_SOURCE
 #include "mt7902_hw.h"
 #include <assert.h>
 #include <stdio.h>
@@ -13,14 +14,26 @@
 #include <string.h>
 
 /* ---- Virtual MT7902 PCIe BAR0 + L1 Remap + WFDMA0 Simulator ---- */
+struct sim_dma_slot {
+    uint32_t dma;
+    uint8_t *ptr;
+    uint32_t len;
+};
+
 struct sim_mt7902 {
     uint32_t bar0[0x100000U / 4U];
     uint32_t lpctl_polls;
     uint32_t fw_ready_polls;
     uint32_t wfdma_tx_kicks;
     uint32_t l1_writes;
+    uint32_t mcu_cmds;
+    uint8_t  last_mcu_cid;
     struct mt7902_dev *dev_ref;
+    struct sim_dma_slot dma[8];
+    uint32_t ndma;
 };
+
+static void sim_complete_mcu(struct sim_mt7902 *sim);
 
 static uint32_t sim_rr(void *ctx, uint32_t bar_ofs) {
     struct sim_mt7902 *sim = (struct sim_mt7902 *)ctx;
@@ -69,6 +82,7 @@ static void sim_wr(void *ctx, uint32_t bar_ofs, uint32_t val) {
         uint32_t n = sim->dev_ref->tx_fwdl.ndesc;
         for (uint32_t i = 0; i < n; i++)
             sim->dev_ref->tx_fwdl.desc[i].ctrl |= MT_DMA_CTL_DMA_DONE;
+        sim_complete_mcu(sim);
     }
 
     /* LPCTL clear-own request */
@@ -84,6 +98,53 @@ static void sim_wr(void *ctx, uint32_t bar_ofs, uint32_t val) {
 static void sim_udelay(void *ctx, uint32_t usec) {
     (void)ctx;
     (void)usec;
+}
+
+static void sim_map(struct sim_mt7902 *sim, uint32_t dma, void *ptr, uint32_t len) {
+    assert(sim->ndma < 8U);
+    sim->dma[sim->ndma].dma = dma;
+    sim->dma[sim->ndma].ptr = (uint8_t *)ptr;
+    sim->dma[sim->ndma].len = len;
+    sim->ndma++;
+}
+
+static void *sim_dma_ptr(void *ctx, uint32_t dma_addr, uint32_t len) {
+    struct sim_mt7902 *sim = (struct sim_mt7902 *)ctx;
+    for (uint32_t i = 0; i < sim->ndma; i++) {
+        if (dma_addr >= sim->dma[i].dma &&
+            dma_addr + len <= sim->dma[i].dma + sim->dma[i].len)
+            return sim->dma[i].ptr + (dma_addr - sim->dma[i].dma);
+    }
+    return NULL;
+}
+
+static void sim_complete_mcu(struct sim_mt7902 *sim) {
+    if (!sim->dev_ref || !sim->dev_ref->tx_fwdl.desc || !sim->dev_ref->mcu_tx_buf)
+        return;
+    const struct mt76_connac2_mcu_txd *txd =
+        (const struct mt76_connac2_mcu_txd *)sim->dev_ref->mcu_tx_buf;
+    sim->mcu_cmds++;
+    sim->last_mcu_cid = txd->cid;
+
+    /* FW_SCATTER chunks are fire-and-forget; only command CIDs return MCU events. */
+    if (txd->cid != MCU_CMD_FW_SCATTER &&
+        sim->dev_ref->rx_mcu.desc && sim->dev_ref->rx_mcu_buf &&
+        sim->dev_ref->rx_mcu.queued > 0U) {
+        uint8_t *rx = sim->dev_ref->rx_mcu_buf;
+        memset(rx, 0, sim->dev_ref->rx_mcu_buf_len);
+        struct mt76_connac2_mcu_rxd *rxd = (struct mt76_connac2_mcu_rxd *)rx;
+        rxd->eid = txd->cid;
+        rxd->seq = txd->seq;
+        uint32_t status = 0U;
+        if (txd->cid == MCU_CMD_PATCH_SEM_CONTROL) {
+            uint32_t op = 0U;
+            memcpy(&op, sim->dev_ref->mcu_tx_buf + sizeof(*txd), sizeof(op));
+            status = (op == PATCH_SEM_GET) ? PATCH_NOT_DL_SEM_SUCCESS : 3U;
+        }
+        memcpy(rx + sizeof(*rxd), &status, sizeof(status));
+        uint32_t idx = sim->dev_ref->rx_mcu.tail;
+        sim->dev_ref->rx_mcu.desc[idx].ctrl |= MT_DMA_CTL_DMA_DONE;
+    }
 }
 
 static void put_be32(uint8_t *p, uint32_t v) {
@@ -264,6 +325,8 @@ static void test_firmware_parsers(void) {
     assert(fp.has_override_addr && fp.override_addr == 0x00400000U);
     assert(fp.regions[1].file_offset == r0_len);
     assert((fp.regions[1].dl_mode & DL_MODE_ENCRYPT) != 0U);
+    assert(fp.regions[0].non_dl == false);
+    assert(fp.regions[1].non_dl == false);
 
     /* Corrupt region length beyond buffer must be rejected */
     put_le32((uint8_t *)&regs[1].len, 999999U);
@@ -296,10 +359,19 @@ static void test_mcu_and_hw_init(void) {
     assert(txd->seq == 1U);
     assert(txd->pq_id == MT_TX_MCU_PORT_RX_Q0);
 
-    /* Program FWDL ring for end-to-end hw_init */
+    /* Program FWDL + MCU RX rings and attach bounce buffers for Connac2 MCU download. */
     struct mt76_desc fwdl_descs[MT7902_TX_FWDL_RING_SIZE];
+    struct mt76_desc rx_mcu_descs[MT7902_RX_MCU_RING_SIZE];
+    uint8_t mcu_tx[8192];
+    uint8_t mcu_rx[512];
     assert(mt7902_ring_program(&dev, &dev.tx_fwdl, MT_TX_RING_BASE, MT7902_TXQ_FWDL,
                                MT7902_TX_FWDL_RING_SIZE, fwdl_descs, 0x30000000ULL, false) == MT7902_OK);
+    assert(mt7902_ring_program(&dev, &dev.rx_mcu, MT_RX_EVENT_RING_BASE, MT7902_RXQ_MCU_WM,
+                               MT7902_RX_MCU_RING_SIZE, rx_mcu_descs, 0x31000000ULL, true) == MT7902_OK);
+    mt7902_attach_mcu_bufs(&dev, mcu_tx, 0x32000000U, sizeof(mcu_tx), mcu_rx, 0x33000000U, sizeof(mcu_rx));
+    sim_map(sim, 0x32000000U, mcu_tx, sizeof(mcu_tx));
+    sim_map(sim, 0x33000000U, mcu_rx, sizeof(mcu_rx));
+    dev.bus.dma_ptr = sim_dma_ptr;
 
     /* Build valid minimal patch (6000 bytes -> 2 FWDL chunks) + RAM FW (5000 bytes -> 2 FWDL chunks) */
     uint8_t patch_buf[sizeof(struct mt76_connac2_patch_hdr) +
@@ -334,7 +406,9 @@ static void test_mcu_and_hw_init(void) {
     assert(dev.layout.has_mcu_wa == false);
     assert(dev.dma_enabled == true);
     assert(dev.fw_ready == true);
-    assert(sim->wfdma_tx_kicks == 4U); /* 2 chunks for patch + 2 chunks for RAM FW */
+    /* MCU path: sem get/rel, patch start/scatter/finish, ram start/scatter, fw start. */
+    assert(sim->mcu_cmds >= 8U);
+    assert(sim->wfdma_tx_kicks == sim->mcu_cmds);
     assert(sim->bar0[MT_WFDMA0_HOST_INT_ENA / 4U] != 0U);
     assert(sim->bar0[MT_PCIE_MAC_INT_ENABLE / 4U] == 0xffU);
 
@@ -351,12 +425,61 @@ static void test_mcu_and_hw_init(void) {
     printf("[PASS] test_mcu_and_hw_init (MCU TXD + full simulated MT7902 bring-up & teardown)\n");
 }
 
+/* ---- Test 6: Bluetooth firmware header + USB ID + NON_DL skip ---- */
+static void test_bt_and_nondl(void) {
+    assert(mt7902_usb_bt_match(0x13d3U, 0x3594U));
+    assert(!mt7902_usb_bt_match(0x13d3U, 0x3585U));
+
+    uint8_t bt[2048];
+    memset(bt, 0, sizeof(bt));
+    memcpy(bt, "20250826211444", 14);
+    memcpy(bt + 16, "ALPS", 4);
+    assert(mt7902_parse_bt_fw(bt, sizeof(bt)) == MT7902_OK);
+    bt[16] = 'X';
+    assert(mt7902_parse_bt_fw(bt, sizeof(bt)) == MT7902_ERR_FW_FORMAT);
+
+    /* RAM image with a trailing NON_DL region must parse and mark the flag. */
+    const uint32_t r0_len = 128U, r1_len = 32U;
+    size_t fw_total = r0_len + r1_len +
+                      2U * sizeof(struct mt76_connac2_fw_region) +
+                      sizeof(struct mt76_connac2_fw_trailer);
+    uint8_t *fw_buf = (uint8_t *)calloc(1, fw_total);
+    struct mt76_connac2_fw_region *regs =
+        (struct mt76_connac2_fw_region *)(fw_buf + r0_len + r1_len);
+    put_le32((uint8_t *)&regs[0].addr, 0x00918400U);
+    put_le32((uint8_t *)&regs[0].len, r0_len);
+    regs[0].feature_set = FW_FEATURE_OVERRIDE_ADDR | FW_FEATURE_SET_ENCRYPT;
+    put_le32((uint8_t *)&regs[1].addr, 0U);
+    put_le32((uint8_t *)&regs[1].len, r1_len);
+    regs[1].feature_set = FW_FEATURE_NON_DL;
+    regs[1].type = 2U;
+    struct mt76_connac2_fw_trailer *tr =
+        (struct mt76_connac2_fw_trailer *)(fw_buf + fw_total - sizeof(*tr));
+    tr->n_region = 2U;
+    struct mt7902_fw_parsed fp;
+    assert(mt7902_parse_ram_fw(fw_buf, fw_total, &fp) == MT7902_OK);
+    assert(fp.regions[1].non_dl == true);
+    free(fw_buf);
+    printf("[PASS] test_bt_and_nondl (USB 13d3:3594, BT ALPS header, FW_FEATURE_NON_DL)\n");
+}
+
+/* ---- Test 7: firmware search without hardcoded author paths ---- */
+static void test_fw_search_missing(void) {
+    char path[256];
+    unsetenv("MT7902_FW_DIR");
+    mt7902_status_t st = mt7902_fw_search_paths("definitely-missing-mt7902.bin", path, sizeof(path));
+    assert(st == MT7902_ERR_NO_FW);
+    printf("[PASS] test_fw_search_missing (no /workspace fallback)\n");
+}
+
 int main(void) {
     test_pci_matching();
     test_reg_translation();
     test_wfdma_ring_math();
     test_firmware_parsers();
     test_mcu_and_hw_init();
-    printf("ALL 5 MT7902 HOST UNIT TEST SUITES PASSED!\n");
+    test_bt_and_nondl();
+    test_fw_search_missing();
+    printf("ALL 7 MT7902 HOST UNIT TEST SUITES PASSED!\n");
     return 0;
 }

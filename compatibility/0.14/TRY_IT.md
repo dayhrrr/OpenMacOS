@@ -149,8 +149,8 @@ overrides, and the defaults keep that original layout working:
 | `OPENMAC_LOGS` | `/workspace/openmacos-logs` | VM runner logs |
 | `OPENMAC_CHROME_DIR`, `OPENMAC_RUNTIME_FIXES_DIR`, `OPENMAC_GHOSTTY_DIR`, `OPENMAC_WORD_DIR` | the script's own directory | Provider source directories (both the repository layout and the original `parallel-*` layout are detected) |
 | `SWIFT_TOOLCHAIN_DIR`, `SWIFT_FRONTEND`, `SWIFT_DARWIN_RESOURCES` | `providers/word/swift-real/toolchain` | Swift 6.3.3 toolchain for `swift-real` |
-| `PUREDARWIN_SRC`, `PUREDARWIN_SDK` | unset / `$OPENMAC_WORK/sdk` | PureDarwin source/SDK for the MT7902 driver |
-| `MT7902_FW_DIR` | original author path | Directory holding the MT7902 firmware blobs for `verify_real_fw` |
+| `PUREDARWIN_SRC`, `PUREDARWIN_SDK` | unset | PureDarwin source/SDK for the MT7902 driver |
+| `MT7902_FW_DIR` | search `/Library/Firmware/mediatek`, `firmware/mediatek`, `/lib/firmware/mediatek` | Directory holding the MT7902 firmware blobs for `verify_real_fw` (never redistributed) |
 
 Build scripts and the main VM/merge/staging tools use these variables. Some
 analysis-only audit scripts (`providers/*/audit/*.py`, `providers/word/audit_word.py`,
@@ -175,6 +175,7 @@ paths; edit those paths or pass explicit arguments before using them elsewhere.
   `ddead0a` and apply `hardware/mt7902/patches/mt76-puredarwin.patch`. The firmware
   blobs come from upstream `linux-firmware` and are not included.
 - **MT7902 host unit tests**: `bash hardware/mt7902/driver-src/build-mt7902.sh`.
+- **Track 5 host tests** (MT7902, graphics compositor, GPT/ISO, touchpad gestures): `bash hardware/run-host-tests.sh`.
 
 ## 7. Running in QEMU
 
@@ -211,7 +212,7 @@ and the locally built overlay/snapshot files.
 | **Ghostty 1.4.0** | **Verified**: shell works and a second tab opens (`fast-ghostty-r41`, alive 165 s, zero crashes). | `evidence/r41-ghostty-echo.png`, `evidence/r41-ghostty-tab2.png`. Caveats: no visible tab bar strip, minor title-bar byte glitches, switching back to the first tab untested. |
 | **Google Chrome for Testing 158** | Rendered the local test page showing `42` (`r10`, in-process NetworkService, `-nic none`). | `evidence/r10-chrome-t80.png`. Live online browsing is **unverified**. |
 | **Microsoft Word 16.106** | **Active bring-up.** `r36` stayed alive for 420 s with zero crashes, exceptions or unrecognized selectors, and the main layout expanded (1120x720 root stack, split view, ribbon, message bar, status bar). | `evidence/r33-word-t300.png` is from an earlier run. Currently being fixed: `CUIRibbonTabBarView` growing to a 10002 px height, and a `NaN` width in `WDFlipView` that collapses the document layers to 0x0. Word does not paint its document yet. |
-| **MT7902 Wi-Fi kext** | Source committed; parked until the Word/Chrome boot work is done. | Needs building inside PureDarwin's kernel build and **physical testing on an Acer Aspire A315-24P**. Not tested on hardware. |
+| **MT7902 Wi-Fi kext** | Host core advanced: Connac2 MCU firmware download, NON_DL skip, BT header check, 7/7 unit tests. | Needs building inside PureDarwin's kernel build and **physical testing on an Acer Aspire A315-24P**. Not tested on hardware. See `hardware/INSTALL-ACER.md`. |
 
 ## 9. Why aren't `.app`, `.dylib`, `.kext`, or `.img` files in this repo?
 

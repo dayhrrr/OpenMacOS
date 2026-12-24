@@ -14,9 +14,17 @@ compatibility/0.14/hardware/mt7902/src-build/shim-include/IOKit/
 *.img
 *.qcow2
 *.img.zst
+*.iso
 *.app/
 *.dylib
 *.kext/
 *.o
 *.a
 *.so
+
+# Host test binaries and fetched firmware (linux-firmware blobs stay local)
+hardware/mt7902/driver-src/test_mt7902
+hardware/mt7902/driver-src/verify_real_fw
+hardware/mt7902/firmware/
+firmware/
+**/mediatek/*.bin

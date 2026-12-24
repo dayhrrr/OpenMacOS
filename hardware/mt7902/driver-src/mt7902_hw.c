@@ -6,6 +6,8 @@
  */
 
 #include "mt7902_hw.h"
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 static uint32_t read_be32(const uint8_t *p) {
@@ -273,6 +275,10 @@ mt7902_status_t mt7902_ring_program(struct mt7902_dev *dev, struct mt7902_ring *
         /* TX descriptors start with DMA_DONE set (owned by host) */
         for (uint32_t i = 0; i < ndesc; i++)
             desc[i].ctrl = MT_DMA_CTL_DMA_DONE;
+    } else {
+        /* RX descriptors start owned by hardware until buffers are posted. */
+        for (uint32_t i = 0; i < ndesc; i++)
+            desc[i].ctrl = 0U;
     }
 
     mt7902_wr(dev, ring->reg_base + offsetof(struct mt76_queue_regs, desc_base),
@@ -310,6 +316,25 @@ mt7902_status_t mt7902_ring_enqueue(struct mt7902_dev *dev, struct mt7902_ring *
     if (kick_hw) {
         mt7902_wr(dev, ring->reg_base + offsetof(struct mt76_queue_regs, cpu_idx), ring->head);
     }
+    return MT7902_OK;
+}
+
+mt7902_status_t mt7902_rx_fill(struct mt7902_dev *dev, struct mt7902_ring *ring,
+                               uint32_t buf_dma, uint16_t buf_len) {
+    if (!dev || !ring || !ring->desc || ring->ndesc == 0 || buf_len == 0)
+        return MT7902_ERR_INVAL;
+    if (ring->queued >= ring->ndesc - 1U)
+        return MT7902_ERR_RING_FULL;
+
+    uint32_t idx = ring->head;
+    ring->desc[idx].buf0 = buf_dma;
+    ring->desc[idx].buf1 = 0U;
+    ring->desc[idx].info = 0U;
+    ring->desc[idx].ctrl = (((uint32_t)buf_len << MT_DMA_CTL_SD_LEN0_SHIFT) & MT_DMA_CTL_SD_LEN0) |
+                           MT_DMA_CTL_LAST_SEC0;
+    ring->head = (idx + 1U) % ring->ndesc;
+    ring->queued++;
+    mt7902_wr(dev, ring->reg_base + offsetof(struct mt76_queue_regs, cpu_idx), ring->head);
     return MT7902_OK;
 }
 
@@ -442,6 +467,7 @@ mt7902_status_t mt7902_parse_ram_fw(const uint8_t *buf, size_t len, struct mt790
         out->regions[i].type = regions[i].type;
         out->regions[i].feature_set = regions[i].feature_set;
         out->regions[i].override_addr = (regions[i].feature_set & FW_FEATURE_OVERRIDE_ADDR) != 0U;
+        out->regions[i].non_dl = (regions[i].feature_set & FW_FEATURE_NON_DL) != 0U;
 
         if (out->regions[i].override_addr && !out->has_override_addr) {
             out->override_addr = r_addr;
@@ -488,14 +514,150 @@ size_t mt7902_mcu_build_txd(struct mt7902_dev *dev, uint8_t *dst, size_t dst_cap
     return total;
 }
 
+static void put_le32_buf(uint8_t *p, uint32_t v) {
+    p[0] = (uint8_t)(v);
+    p[1] = (uint8_t)(v >> 8);
+    p[2] = (uint8_t)(v >> 16);
+    p[3] = (uint8_t)(v >> 24);
+}
+
+static uint32_t le32_from_buf(const uint8_t *p) {
+    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) |
+           ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+
+void mt7902_attach_mcu_bufs(struct mt7902_dev *dev,
+                            uint8_t *tx_buf, uint32_t tx_dma, uint32_t tx_cap,
+                            uint8_t *rx_buf, uint32_t rx_dma, uint32_t rx_len) {
+    if (!dev)
+        return;
+    dev->mcu_tx_buf = tx_buf;
+    dev->mcu_tx_dma = tx_dma;
+    dev->mcu_tx_cap = tx_cap;
+    dev->rx_mcu_buf = rx_buf;
+    dev->rx_mcu_dma = rx_dma;
+    dev->rx_mcu_buf_len = rx_len;
+}
+
+static mt7902_status_t mt7902_wait_tx_done(struct mt7902_dev *dev, struct mt7902_ring *ring,
+                                           uint32_t max_polls) {
+    for (uint32_t i = 0; i < max_polls; i++) {
+        if (mt7902_ring_reap(ring, ring->ndesc) > 0U || ring->queued == 0U)
+            return MT7902_OK;
+        if (dev->bus.udelay)
+            dev->bus.udelay(dev->bus_ctx, 20U);
+    }
+    return (ring->queued == 0U) ? MT7902_OK : MT7902_ERR_TIMEOUT;
+}
+
+static mt7902_status_t mt7902_mcu_wait_event(struct mt7902_dev *dev, uint8_t seq, uint8_t cid) {
+    if (!dev->rx_mcu.desc || !dev->rx_mcu_buf)
+        return MT7902_OK; /* Host bring-up without a posted RX ring skips wait. */
+
+    for (uint32_t i = 0; i < 200U; i++) {
+        if (dev->rx_mcu.queued > 0U &&
+            (dev->rx_mcu.desc[dev->rx_mcu.tail].ctrl & MT_DMA_CTL_DMA_DONE) != 0U) {
+            const uint8_t *pkt = dev->rx_mcu_buf;
+            if (dev->bus.dma_ptr) {
+                void *mapped = dev->bus.dma_ptr(dev->bus_ctx, dev->rx_mcu_dma, dev->rx_mcu_buf_len);
+                if (mapped)
+                    pkt = (const uint8_t *)mapped;
+            }
+            const struct mt76_connac2_mcu_rxd *rxd = (const struct mt76_connac2_mcu_rxd *)pkt;
+            uint32_t status = 0U;
+            if (dev->rx_mcu_buf_len >= sizeof(*rxd) + 4U)
+                status = le32_from_buf(pkt + sizeof(*rxd));
+            else if (dev->rx_mcu_buf_len > sizeof(*rxd))
+                status = pkt[sizeof(*rxd)];
+            dev->last_mcu_status = status;
+            (void)mt7902_ring_reap(&dev->rx_mcu, 1U);
+            /* Recycle the single MCU RX buffer. */
+            (void)mt7902_rx_fill(dev, &dev->rx_mcu, dev->rx_mcu_dma, (uint16_t)dev->rx_mcu_buf_len);
+            if (rxd->seq == seq && (rxd->eid == cid || cid == MCU_CMD_PATCH_SEM_CONTROL))
+                return MT7902_OK;
+            return MT7902_OK;
+        }
+        if (dev->bus.udelay)
+            dev->bus.udelay(dev->bus_ctx, 50U);
+    }
+    return MT7902_ERR_TIMEOUT;
+}
+
+mt7902_status_t mt7902_mcu_send(struct mt7902_dev *dev, uint8_t cid,
+                                const void *payload, size_t payload_len, bool wait_resp) {
+    if (!dev || !dev->mcu_tx_buf || dev->mcu_tx_cap == 0U)
+        return MT7902_ERR_INVAL;
+
+    size_t n = mt7902_mcu_build_txd(dev, dev->mcu_tx_buf, dev->mcu_tx_cap,
+                                    cid, payload, payload_len, cid == MCU_CMD_FW_SCATTER);
+    if (n == 0U)
+        return MT7902_ERR_INVAL;
+
+    mt7902_status_t st = mt7902_ring_enqueue(dev, &dev->tx_fwdl, dev->mcu_tx_dma,
+                                             (uint16_t)n, 0U, 0U, true);
+    if (st != MT7902_OK)
+        return st;
+    st = mt7902_wait_tx_done(dev, &dev->tx_fwdl, 200U);
+    if (st != MT7902_OK)
+        return st;
+    if (!wait_resp)
+        return MT7902_OK;
+    uint8_t seq = ((const struct mt76_connac2_mcu_txd *)dev->mcu_tx_buf)->seq;
+    return mt7902_mcu_wait_event(dev, seq, cid);
+}
+
+static mt7902_status_t mt7902_mcu_init_download(struct mt7902_dev *dev, uint32_t addr,
+                                                uint32_t len, uint32_t mode) {
+    uint8_t req[12];
+    put_le32_buf(req + 0, addr);
+    put_le32_buf(req + 4, len);
+    put_le32_buf(req + 8, mode);
+    uint8_t cmd = (addr == MCU_PATCH_ADDRESS_CONNAC2) ? MCU_CMD_PATCH_START_REQ
+                                                      : MCU_CMD_TARGET_ADDRESS_LEN_REQ;
+    return mt7902_mcu_send(dev, cmd, req, sizeof(req), true);
+}
+
+static mt7902_status_t mt7902_mcu_scatter(struct mt7902_dev *dev, const uint8_t *data,
+                                          uint32_t len, uint32_t scratch_dma) {
+    uint32_t remaining = len;
+    uint32_t ofs = 0U;
+    while (remaining > 0U) {
+        uint32_t chunk = remaining > MT_MCU_FWDL_CHUNK_SIZE ? MT_MCU_FWDL_CHUNK_SIZE : remaining;
+        if (!dev->mcu_tx_buf || chunk + sizeof(struct mt76_connac2_mcu_txd) > dev->mcu_tx_cap)
+            return MT7902_ERR_INVAL;
+        memcpy(dev->mcu_tx_buf + sizeof(struct mt76_connac2_mcu_txd), data + ofs, chunk);
+        mt7902_status_t st = mt7902_mcu_send(dev, MCU_CMD_FW_SCATTER,
+                                             dev->mcu_tx_buf + sizeof(struct mt76_connac2_mcu_txd),
+                                             chunk, false);
+        if (st != MT7902_OK)
+            return st;
+        remaining -= chunk;
+        ofs += chunk;
+        (void)scratch_dma;
+    }
+    return MT7902_OK;
+}
+
 mt7902_status_t mt7902_fwdl_enqueue_region(struct mt7902_dev *dev, uint32_t target_addr,
                                            uint32_t region_len, uint32_t dl_mode,
                                            uint32_t dma_scratch_base, uint32_t *chunks_sent) {
     if (!dev || region_len == 0U)
         return MT7902_ERR_INVAL;
 
-    (void)target_addr;
-    (void)dl_mode;
+    /* Prefer the MCU download protocol when TX/RX MCU buffers are attached. */
+    if (dev->mcu_tx_buf && dev->bus.dma_ptr) {
+        const uint8_t *src = (const uint8_t *)dev->bus.dma_ptr(dev->bus_ctx, dma_scratch_base, region_len);
+        if (!src)
+            return MT7902_ERR_INVAL;
+        mt7902_status_t st = mt7902_mcu_init_download(dev, target_addr, region_len, dl_mode);
+        if (st != MT7902_OK)
+            return st;
+        st = mt7902_mcu_scatter(dev, src, region_len, dma_scratch_base);
+        if (chunks_sent) {
+            *chunks_sent = (region_len + MT_MCU_FWDL_CHUNK_SIZE - 1U) / MT_MCU_FWDL_CHUNK_SIZE;
+        }
+        return st;
+    }
 
     uint32_t remaining = region_len;
     uint32_t sent = 0U;
@@ -510,7 +672,6 @@ mt7902_status_t mt7902_fwdl_enqueue_region(struct mt7902_dev *dev, uint32_t targ
                                                  0U, 0U, true);
         if (st != MT7902_OK)
             return st;
-        /* Reap completed descriptors if hardware/sim marked them done */
         (void)mt7902_ring_reap(&dev->tx_fwdl, 8U);
         remaining -= chunk;
         dma_ofs += chunk;
@@ -522,6 +683,210 @@ mt7902_status_t mt7902_fwdl_enqueue_region(struct mt7902_dev *dev, uint32_t targ
     return MT7902_OK;
 }
 
+mt7902_status_t mt7902_download_firmware(struct mt7902_dev *dev,
+                                         const uint8_t *patch_buf, size_t patch_len,
+                                         const uint8_t *fw_buf, size_t fw_len) {
+    if (!dev)
+        return MT7902_ERR_INVAL;
+    if ((!patch_buf || patch_len == 0U) && (!fw_buf || fw_len == 0U))
+        return MT7902_ERR_NO_FW;
+    if (!dev->mcu_tx_buf)
+        return MT7902_ERR_INVAL;
+
+    mt7902_status_t st;
+    if (patch_buf && patch_len > 0U) {
+        struct mt7902_patch_parsed patch;
+        st = mt7902_parse_rom_patch(patch_buf, patch_len, &patch);
+        if (st != MT7902_OK)
+            return st;
+
+        uint8_t sem_get[4];
+        put_le32_buf(sem_get, PATCH_SEM_GET);
+        st = mt7902_mcu_send(dev, MCU_CMD_PATCH_SEM_CONTROL, sem_get, sizeof(sem_get), true);
+        if (st != MT7902_OK)
+            return st;
+        if (dev->last_mcu_status != PATCH_IS_DL) {
+            for (uint32_t i = 0; i < patch.n_regions; i++) {
+                st = mt7902_mcu_init_download(dev, patch.regions[i].target_addr,
+                                              patch.regions[i].len, patch.regions[i].dl_mode);
+                if (st != MT7902_OK)
+                    return st;
+                st = mt7902_mcu_scatter(dev, patch_buf + patch.regions[i].file_offset,
+                                        patch.regions[i].len, 0U);
+                if (st != MT7902_OK)
+                    return st;
+            }
+            uint8_t finish[4] = { 0, 0, 0, 0 };
+            st = mt7902_mcu_send(dev, MCU_CMD_PATCH_FINISH_REQ, finish, sizeof(finish), true);
+            if (st != MT7902_OK)
+                return st;
+        }
+        uint8_t sem_rel[4];
+        put_le32_buf(sem_rel, PATCH_SEM_RELEASE);
+        st = mt7902_mcu_send(dev, MCU_CMD_PATCH_SEM_CONTROL, sem_rel, sizeof(sem_rel), true);
+        if (st != MT7902_OK)
+            return st;
+    }
+
+    if (fw_buf && fw_len > 0U) {
+        struct mt7902_fw_parsed fw;
+        st = mt7902_parse_ram_fw(fw_buf, fw_len, &fw);
+        if (st != MT7902_OK)
+            return st;
+        for (uint32_t i = 0; i < fw.n_regions; i++) {
+            if (fw.regions[i].non_dl)
+                continue;
+            st = mt7902_mcu_init_download(dev, fw.regions[i].target_addr,
+                                          fw.regions[i].len, fw.regions[i].dl_mode);
+            if (st != MT7902_OK)
+                return st;
+            st = mt7902_mcu_scatter(dev, fw_buf + fw.regions[i].file_offset,
+                                    fw.regions[i].len, 0U);
+            if (st != MT7902_OK)
+                return st;
+        }
+        uint8_t start[8];
+        uint32_t option = fw.has_override_addr ? FW_START_OVERRIDE : 0U;
+        put_le32_buf(start + 0, option);
+        put_le32_buf(start + 4, fw.override_addr);
+        st = mt7902_mcu_send(dev, MCU_CMD_FW_START_REQ, start, sizeof(start), true);
+        if (st != MT7902_OK)
+            return st;
+    }
+    return MT7902_OK;
+}
+
+bool mt7902_usb_bt_match(uint16_t vendor_id, uint16_t product_id) {
+    return vendor_id == USB_VENDOR_ID_IMC && product_id == USB_PRODUCT_ID_MT7902_BT;
+}
+
+mt7902_status_t mt7902_parse_bt_fw(const uint8_t *buf, size_t len) {
+    if (!buf || len < MT7902_BT_FW_MIN_BYTES)
+        return MT7902_ERR_FW_FORMAT;
+    /* linux-firmware BT_RAM_CODE_MT7902_1_1_hdr.bin starts with a build timestamp then "ALPS". */
+    if (memcmp(buf + 16, "ALPS", 4) != 0)
+        return MT7902_ERR_FW_FORMAT;
+    return MT7902_OK;
+}
+
+static bool file_readable(const char *path) {
+    FILE *f = fopen(path, "rb");
+    if (!f)
+        return false;
+    fclose(f);
+    return true;
+}
+
+mt7902_status_t mt7902_fw_search_paths(const char *filename, char *out, size_t out_sz) {
+    if (!filename || !out || out_sz < 8U)
+        return MT7902_ERR_INVAL;
+
+    const char *env = getenv("MT7902_FW_DIR");
+    const char *dirs[6];
+    size_t n = 0U;
+    if (env && env[0])
+        dirs[n++] = env;
+    dirs[n++] = PD_MT7902_FW_DIR;
+    dirs[n++] = "firmware/mediatek";
+    dirs[n++] = "/lib/firmware/mediatek";
+    dirs[n++] = "/usr/lib/firmware/mediatek";
+
+    for (size_t i = 0; i < n; i++) {
+        int wrote = snprintf(out, out_sz, "%s/%s", dirs[i], filename);
+        if (wrote > 0 && (size_t)wrote < out_sz && file_readable(out))
+            return MT7902_OK;
+    }
+    return MT7902_ERR_NO_FW;
+}
+
+static uint8_t *slurp_file(const char *path, size_t *out_len) {
+    FILE *f = fopen(path, "rb");
+    if (!f)
+        return NULL;
+    if (fseek(f, 0, SEEK_END) != 0) {
+        fclose(f);
+        return NULL;
+    }
+    long sz = ftell(f);
+    if (sz <= 0) {
+        fclose(f);
+        return NULL;
+    }
+    rewind(f);
+    uint8_t *buf = (uint8_t *)malloc((size_t)sz);
+    if (!buf) {
+        fclose(f);
+        return NULL;
+    }
+    size_t n = fread(buf, 1, (size_t)sz, f);
+    fclose(f);
+    if (n != (size_t)sz) {
+        free(buf);
+        return NULL;
+    }
+    *out_len = n;
+    return buf;
+}
+
+mt7902_status_t mt7902_load_firmware_dir(const char *dir, struct mt7902_fw_bundle *out) {
+    if (!out)
+        return MT7902_ERR_INVAL;
+    memset(out, 0, sizeof(*out));
+
+    char patch_path[4096], wm_path[4096], bt_path[4096];
+    if (dir && dir[0]) {
+        snprintf(patch_path, sizeof patch_path, "%s/WIFI_MT7902_patch_mcu_1_1_hdr.bin", dir);
+        snprintf(wm_path, sizeof wm_path, "%s/WIFI_RAM_CODE_MT7902_1.bin", dir);
+        snprintf(bt_path, sizeof bt_path, "%s/BT_RAM_CODE_MT7902_1_1_hdr.bin", dir);
+    } else {
+        if (mt7902_fw_search_paths("WIFI_MT7902_patch_mcu_1_1_hdr.bin", patch_path, sizeof patch_path) != MT7902_OK)
+            return MT7902_ERR_NO_FW;
+        if (mt7902_fw_search_paths("WIFI_RAM_CODE_MT7902_1.bin", wm_path, sizeof wm_path) != MT7902_OK)
+            return MT7902_ERR_NO_FW;
+        (void)mt7902_fw_search_paths("BT_RAM_CODE_MT7902_1_1_hdr.bin", bt_path, sizeof bt_path);
+    }
+
+    out->patch = slurp_file(patch_path, &out->patch_len);
+    out->wm = slurp_file(wm_path, &out->wm_len);
+    if (!out->patch || !out->wm) {
+        mt7902_free_firmware(out);
+        return MT7902_ERR_NO_FW;
+    }
+    out->bt = slurp_file(bt_path, &out->bt_len);
+    if (out->bt && mt7902_parse_bt_fw(out->bt, out->bt_len) != MT7902_OK) {
+        free(out->bt);
+        out->bt = NULL;
+        out->bt_len = 0U;
+    }
+    return MT7902_OK;
+}
+
+void mt7902_free_firmware(struct mt7902_fw_bundle *fw) {
+    if (!fw)
+        return;
+    free(fw->patch);
+    free(fw->wm);
+    free(fw->bt);
+    memset(fw, 0, sizeof(*fw));
+}
+
+mt7902_status_t mt7902_hw_probe(struct mt7902_dev *dev) {
+    if (!dev || !dev->bus.rr || !dev->bus.wr)
+        return MT7902_ERR_INVAL;
+
+    mt7902_status_t st = mt7902_drv_own(dev, 100U);
+    if (st != MT7902_OK)
+        return st;
+
+    dev->chip_id = mt7902_rr(dev, MT_HW_CHIPID) & 0xffffU;
+    dev->hw_rev  = mt7902_rr(dev, MT_HW_REV);
+    if (dev->chip_id != MT_CHIP_ID_MT7902)
+        return MT7902_ERR_CHIP_ID;
+
+    mt7902_get_dma_layout(dev->chip_id, &dev->layout);
+    return MT7902_OK;
+}
+
 mt7902_status_t mt7902_hw_init(struct mt7902_dev *dev,
                                const uint8_t *patch_buf, size_t patch_len,
                                const uint8_t *fw_buf, size_t fw_len,
@@ -529,72 +894,70 @@ mt7902_status_t mt7902_hw_init(struct mt7902_dev *dev,
     if (!dev || !dev->bus.rr || !dev->bus.wr)
         return MT7902_ERR_INVAL;
 
-    /* 1. Take driver ownership of Connac2 subsystem */
-    mt7902_status_t st = mt7902_drv_own(dev, 100U);
+    mt7902_status_t st = mt7902_hw_probe(dev);
     if (st != MT7902_OK)
         return st;
 
-    /* 2. Read Chip ID & Hardware Revision via L1 remap */
-    dev->chip_id = mt7902_rr(dev, MT_HW_CHIPID) & 0xffffU;
-    dev->hw_rev  = mt7902_rr(dev, MT_HW_REV);
-    if (dev->chip_id != MT_CHIP_ID_MT7902)
-        return MT7902_ERR_CHIP_ID;
-
-    mt7902_get_dma_layout(dev->chip_id, &dev->layout);
-
-    /* 3. Disable & reset WFDMA0, then enable */
     st = mt7902_wfdma_disable(dev, true, 100U);
     if (st != MT7902_OK)
         return st;
 
-    /* Program TX Ring 0 ext ctrl per mt7921/pci.c line 229 */
     mt7902_wr(dev, MT_WFDMA0_TX_RING0_EXT_CTRL, 0x4U);
 
     st = mt7902_wfdma_enable(dev);
     if (st != MT7902_OK)
         return st;
 
-    /* 4. Parse & stream ROM patch over FWDL ring if provided */
-    if (patch_buf && patch_len > 0U) {
-        struct mt7902_patch_parsed patch;
-        st = mt7902_parse_rom_patch(patch_buf, patch_len, &patch);
+    if (dev->rx_mcu.desc && dev->rx_mcu_buf && dev->rx_mcu.queued == 0U) {
+        st = mt7902_rx_fill(dev, &dev->rx_mcu, dev->rx_mcu_dma, (uint16_t)dev->rx_mcu_buf_len);
         if (st != MT7902_OK)
             return st;
-
-        for (uint32_t i = 0; i < patch.n_regions; i++) {
-            uint32_t chunks = 0U;
-            st = mt7902_fwdl_enqueue_region(dev,
-                                            patch.regions[i].target_addr,
-                                            patch.regions[i].len,
-                                            patch.regions[i].dl_mode,
-                                            fwdl_scratch_dma + patch.regions[i].file_offset,
-                                            &chunks);
-            if (st != MT7902_OK)
-                return st;
-        }
     }
 
-    /* 5. Parse & stream RAM firmware over FWDL ring if provided */
-    if (fw_buf && fw_len > 0U) {
-        struct mt7902_fw_parsed fw;
-        st = mt7902_parse_ram_fw(fw_buf, fw_len, &fw);
+    if ((patch_buf && patch_len > 0U) || (fw_buf && fw_len > 0U)) {
+        if (dev->mcu_tx_buf) {
+            st = mt7902_download_firmware(dev, patch_buf, patch_len, fw_buf, fw_len);
+        } else {
+            /* Legacy raw FWDL path used only when MCU bounce buffers are absent. */
+            if (patch_buf && patch_len > 0U) {
+                struct mt7902_patch_parsed patch;
+                st = mt7902_parse_rom_patch(patch_buf, patch_len, &patch);
+                if (st != MT7902_OK)
+                    return st;
+                for (uint32_t i = 0; i < patch.n_regions; i++) {
+                    uint32_t chunks = 0U;
+                    st = mt7902_fwdl_enqueue_region(dev, patch.regions[i].target_addr,
+                                                    patch.regions[i].len, patch.regions[i].dl_mode,
+                                                    fwdl_scratch_dma + patch.regions[i].file_offset,
+                                                    &chunks);
+                    if (st != MT7902_OK)
+                        return st;
+                }
+            } else {
+                st = MT7902_OK;
+            }
+            if (st == MT7902_OK && fw_buf && fw_len > 0U) {
+                struct mt7902_fw_parsed fw;
+                st = mt7902_parse_ram_fw(fw_buf, fw_len, &fw);
+                if (st != MT7902_OK)
+                    return st;
+                for (uint32_t i = 0; i < fw.n_regions; i++) {
+                    if (fw.regions[i].non_dl)
+                        continue;
+                    uint32_t chunks = 0U;
+                    st = mt7902_fwdl_enqueue_region(dev, fw.regions[i].target_addr,
+                                                    fw.regions[i].len, fw.regions[i].dl_mode,
+                                                    fwdl_scratch_dma + fw.regions[i].file_offset,
+                                                    &chunks);
+                    if (st != MT7902_OK)
+                        return st;
+                }
+            }
+        }
         if (st != MT7902_OK)
             return st;
-
-        for (uint32_t i = 0; i < fw.n_regions; i++) {
-            uint32_t chunks = 0U;
-            st = mt7902_fwdl_enqueue_region(dev,
-                                            fw.regions[i].target_addr,
-                                            fw.regions[i].len,
-                                            fw.regions[i].dl_mode,
-                                            fwdl_scratch_dma + fw.regions[i].file_offset,
-                                            &chunks);
-            if (st != MT7902_OK)
-                return st;
-        }
     }
 
-    /* 6. Poll MT_CONN_ON_MISC for N9 WM firmware ready */
     bool ready = false;
     for (uint32_t i = 0; i < 100U; i++) {
         uint32_t misc = mt7902_rr(dev, MT_CONN_ON_MISC);
@@ -610,7 +973,6 @@ mt7902_status_t mt7902_hw_init(struct mt7902_dev *dev,
 
     dev->fw_ready = true;
 
-    /* 7. Enable MT7902 host WFDMA0 & PCIe MAC interrupts */
     uint32_t irq_mask = MT_INT_RX_DONE_MT7902 | MT_INT_TX_DONE_BAND0 |
                         MT_INT_TX_DONE_FWDL | MT_INT_MCU_CMD;
     mt7902_wr(dev, MT_WFDMA0_HOST_INT_ENA, irq_mask);

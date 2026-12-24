@@ -206,9 +206,19 @@
 
 #define FW_FEATURE_SET_ENCRYPT          MT_BIT(0)
 #define FW_FEATURE_SET_KEY_IDX_MASK     MT_GENMASK(2, 1)
+#define FW_FEATURE_ENCRY_MODE           MT_BIT(4)
 #define FW_FEATURE_OVERRIDE_ADDR        MT_BIT(5)
+#define FW_FEATURE_NON_DL               MT_BIT(6)
 
 #define FW_START_OVERRIDE               MT_BIT(0)
+
+#define MCU_PATCH_ADDRESS_CONNAC2       0x00900000U
+#define PATCH_REL_SEM_SUCCESS           3U
+
+/* Bluetooth combo (Acer A315-24P probe 64dddef2fa: USB 13d3:3594) */
+#define USB_VENDOR_ID_IMC               0x13d3U
+#define USB_PRODUCT_ID_MT7902_BT        0x3594U
+#define MT7902_BT_FW_MIN_BYTES          1024U
 
 /* Hardware structures (packed, wire-format) */
 struct mt76_desc {
@@ -274,6 +284,20 @@ struct mt76_connac2_patch_sec {
         } info;
     };
 } __attribute__((packed));
+
+/* Connac2 MCU RX descriptor (mt76_connac_mcu.h). Event payload follows tlv. */
+struct mt76_connac2_mcu_rxd {
+    uint32_t rxd[6];
+    uint16_t len;
+    uint16_t pkt_type_id;
+    uint8_t  eid;
+    uint8_t  seq;
+    uint8_t  option;
+    uint8_t  rsv;
+    uint8_t  ext_eid;
+    uint8_t  rsv1[2];
+    uint8_t  s2d_index;
+} __attribute__((packed, aligned(4)));
 
 /* Connac2 RAM firmware trailer & region header (little-endian on disk, mt76_connac_mcu.h lines 180-204) */
 struct mt76_connac2_fw_trailer {
